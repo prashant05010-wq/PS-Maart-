@@ -202,6 +202,7 @@ input{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px;width:
     <button class="tab" onclick="showSection('referralSection',this);adminRefInit()">🤝 Referral</button>
 
     <button class="tab" onclick="showSection('rewardsSection',this);adminCrInit()">🎁 Customer Rewards</button>
+    <button class="tab" onclick="showSection('customerWalletSection',this);adminWlInit()">👛 Customer Wallet</button>
 
     <button class="tab" onclick="showSection('sellerRewardsSection',this);adminSrInit()">🏅 Seller Rewards</button>
     <button class="tab" onclick="showSection('couponsSection',this);adminCouponsInit()">🎟️ Coupons</button>
@@ -421,6 +422,11 @@ input{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px;width:
   <div id="assuredSection" class="section hidden">
     <h2>PS MART ASSURED</h2>
     <div id="assuredRoot">Loading...</div>
+  </div>
+
+  <div id="customerWalletSection" class="section hidden">
+    <h2>👛 Customer Wallet (balances, cashback, adjustments)</h2>
+    <div id="wlRoot">Loading...</div>
   </div>
 
   <div id="rewardsSection" class="section hidden">
@@ -2574,6 +2580,7 @@ async function sendGiftCardToCustomer() {
 <script src="admin-delivery.js"></script>
 <script src="admin-commission.js"></script>
 <script src="admin-rewards.js"></script>
+<script src="admin-wallet.js"></script>
 <script src="admin-seller-rewards.js"></script>
 <script src="admin-coupons.js"></script>
 <script src="no-zoom.js"></script>

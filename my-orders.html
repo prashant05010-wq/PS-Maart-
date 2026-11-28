@@ -152,6 +152,7 @@ function paymentInfo(o){
   var utr=o.upi_utr||((m.match(/UTR\s*(\d{12})/)||[])[1])||"";
   if(/^COD/i.test(m)) return {cls:"pay-cod",text:"💵 Delivery par "+inr(o.total_amount)+" dijiye",utr:""};
   if(/gift/i.test(m)) return {cls:"pay-ok",text:"🎁 Gift Card se paid",utr:""};
+  if(/wallet/i.test(m)) return {cls:"pay-ok",text:"👛 Wallet se paid",utr:""};
   if(/^ONLINE/i.test(m)){
     if(st==="paid") return {cls:"pay-ok",text:"✅ Online payment ho gaya",utr:""};
     return {cls:"pay-wait",text:"⏳ Payment baaki hai",utr:""};

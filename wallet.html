@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="dp-style.css">
+<title>My Wallet | PS Mart</title>
+<style>
+:root{--w-brown:#3B2416;--w-gold:#C9922E;--w-cream:#F7F1E8}
+.w-hero{background:linear-gradient(135deg,#3B2416,#6b3f1f);color:#f0bd50;border-radius:20px;padding:22px 18px;margin-bottom:14px;position:relative;overflow:hidden;animation:wIn .4s ease both}
+.w-hero:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(201,146,46,.18)}
+.w-hero small{color:#ead9b8;font-size:13px;letter-spacing:.4px}
+.w-hero .big{font:700 38px Georgia,serif;margin:4px 0 2px;color:#fff3cf}
+.w-split{display:flex;gap:10px;margin-top:12px;position:relative;z-index:1}
+.w-split div{flex:1;background:rgba(255,255,255,.1);border-radius:12px;padding:9px 10px}
+.w-split b{display:block;font:700 18px Georgia,serif;color:#fff3cf}
+.w-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:640px){.w-grid{grid-template-columns:repeat(3,1fr)}}
+.w-card{background:#fff;border:1px solid #e6dac3;border-radius:14px;padding:12px;animation:wIn .4s ease both}
+.w-card .ic{font-size:22px}.w-card small{display:block;color:#7c6a58;font-size:12px;margin-top:2px}
+.w-card b{font:700 20px Georgia,serif;color:var(--w-brown)}
+.w-card.gold{background:#fff4d8;border-color:var(--w-gold)}
+.w-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.w-chip{flex:0 0 auto;border:1px solid #d9c9a8;background:#fff;color:var(--w-brown);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.w-chip.on{background:var(--w-brown);color:#f0bd50;border-color:var(--w-brown)}
+.w-tx{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee3cc}
+.w-tx:last-child{border:0}
+.w-tx .ti{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 40px}
+.w-tx .ti.cr{background:#e6f4e6}.w-tx .ti.db{background:#fbe9e7}
+.w-tx .mid{flex:1;min-width:0}.w-tx .mid b{display:block;font-size:14px;color:var(--w-brown)}
+.w-tx .mid span{display:block;font-size:12px;color:#7c6a58;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-tx .amt{font:700 16px Georgia,serif;white-space:nowrap}.w-tx .amt.cr{color:#1b7a2f}.w-tx .amt.db{color:#b3261e}
+.w-empty{text-align:center;padding:28px 12px;color:#7c6a58}.w-empty .e{font-size:44px}
+.w-bar{height:12px;background:#eadcc1;border-radius:999px;overflow:hidden;margin:8px 0}.w-bar i{display:block;height:100%;background:linear-gradient(90deg,#C9922E,#f0bd50);border-radius:999px;transition:width .6s}
+.w-skel{height:84px;border-radius:14px;background:linear-gradient(90deg,#efe5d2,#f7f1e8,#efe5d2);background-size:200% 100%;animation:wSk 1.2s infinite;margin-bottom:10px}
+@keyframes wSk{to{background-position:-200% 0}}@keyframes wIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="no-zoom.js"></script>
+</head>
+<body class="dp">
+<div class="dp-top"><b>👛 My Wallet</b><div><a href="profile.html">My Account</a> <a href="index.html">Home</a></div></div>
+<div class="dp-wrap">
+  <div id="msg"></div>
+  <div id="main"><div class="w-skel"></div><div class="w-skel"></div><div class="w-skel"></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script src="dp-common.js"></script>
+<script>
+var UID=null,S=null,R=null,FILTER="all",ROWS=[],PAGE=30,MORE=false;
+var TYPE={order_reward:["🏆","Order reward"],referral_reward:["🤝","Referral reward"],cashback:["💰","Cashback"],order_refund:["↩️","Order refund"],
+  wallet_debit:["🛍️","Wallet payment"],wallet_credit:["➕","Wallet credit"],promo_bonus:["🎁","Promotional bonus"],admin_adjustment:["🛠️","PS Mart adjustment"],reward_reversal:["⚠️","Reward reversed"]};
+var FILTERS=[["all","All"],["credits","Credits"],["debits","Debits"],["cashback","Cashback"],["rewards","Rewards"],["referrals","Referrals"],["refunds","Refunds"]];
+function esc(v){return dpEsc(v);}
+function login(){document.getElementById("main").innerHTML='<div class="dp-card" style="text-align:center"><h2>My Wallet</h2><p>Apna wallet dekhne ke liye login karein.</p><a class="dp-btn gold" href="login.html">Login / Sign up</a></div>';}
+
+async function boot(){
+  var au=await supabaseClient.auth.getUser();
+  if(!au.data||!au.data.user){login();return;}
+  UID=au.data.user.id;
+  try{
+    var res=await Promise.all([dpRpc("wallet_summary"),dpRpc("customer_rewards_info").catch(function(){return null;})]);
+    S=res[0];R=res[1];
+    if(S&&S.error)throw new Error(S.error);
+    draw();await loadTx(true);
+  }catch(e){document.getElementById("main").innerHTML='<div class="dp-msg bad">'+esc(e.message)+'</div><button class="dp-btn gold" onclick="location.reload()">Dobara try karein</button>';}
+}
+
+function draw(){
+  var h='<div class="w-hero"><small>Available Wallet Balance</small><div class="big">'+dpInr(S.available)+'</div>'
+   +'<small>Checkout par use ke liye taiyaar'+(Number(S.held)>0?' · '+dpInr(S.held)+' abhi order ke liye hold par':'')+'</small>'
+   +'<div class="w-split"><div><small>Cash Balance</small><b>'+dpInr(S.cash_balance)+'</b></div><div><small>Reward Balance</small><b>'+dpInr(S.reward_balance)+'</b></div></div></div>';
+  var cards=[["⏳","Pending Balance",S.pending,"gold"],["📈","Total Earnings",S.total_earnings,""],["💰","Total Cashback Received",S.total_cashback,""],
+             ["🛍️","Total Wallet Spending",S.total_spending,""],["↩️","Total Refunds Received",S.total_refunds,""]];
+  h+='<div class="w-grid">'+cards.map(function(c,i){return '<div class="w-card '+c[3]+'" style="animation-delay:'+(i*40)+'ms"><div class="ic">'+c[0]+'</div><small>'+c[1]+'</small><b>'+dpInr(c[2])+'</b></div>';}).join("")+'</div>';
+  if(Number(S.pending)>0)h+='<div class="dp-hint" style="margin:-4px 0 12px">Pending = refer & earn ke woh rewards jo abhi order poora hone/hold period me hain (anumaan). Ye abhi balance me nahi judte.</div>';
+  if(S.holds&&S.holds.length)h+='<div class="dp-card" style="padding:12px"><b>🔒 Hold par</b><div class="dp-hint">'+S.holds.map(function(x){return 'Order #'+esc(x.order_id)+': '+dpInr(x.amount);}).join(" · ")+'. Payment poora hone par kategi, order cancel hone par wapas free ho jayegi.</div></div>';
+  h+=progressHtml();
+  h+='<div class="dp-row" style="margin:6px 0 14px"><a class="dp-btn gold" href="refer-earn.html">🤝 Refer &amp; Earn</a><a class="dp-btn line" href="cart.html">🛒 Shop karein</a></div>';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-family:Georgia,serif;margin:6px 0">Transactions</h3><button class="dp-btn line sm" onclick="statement()">⬇️ Statement (CSV)</button></div>'
+   +'<div class="w-chips" id="chips">'+FILTERS.map(function(f){return '<button class="w-chip'+(f[0]===FILTER?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join("")+'</div>'
+   +'<div class="dp-card" id="txBox" style="padding:4px 14px"></div><div id="moreBox" style="text-align:center;margin:10px 0"></div>'
+   +'<div class="dp-hint" style="margin:14px 0">Wallet balance sirf PS Mart par shopping ke liye hai. Bank/UPI me nikalna abhi available nahi hai.</div>';
+  document.getElementById("main").innerHTML=h;
+  document.querySelectorAll(".w-chip").forEach(function(b){b.onclick=function(){FILTER=b.dataset.f;document.querySelectorAll(".w-chip").forEach(function(x){x.classList.toggle("on",x===b);});loadTx(true);};});
+}
+
+function progressHtml(){
+  if(!R||!R.rules||!R.rules.levels_enabled||!R.levels||!R.levels.length)return "";
+  var n=Number(R.completed_orders||0),nx=R.next;
+  var h='<div class="dp-card"><b>🏆 Order milestone rewards</b>';
+  if(nx){
+    var pct=Math.min(100,Math.round(n/nx.orders_needed*100));
+    h+='<div class="w-bar"><i style="width:'+pct+'%"></i></div><div style="font-weight:700">'+n+'/'+esc(nx.orders_needed)+' orders · '+(nx.remaining===1?'Bas 1 order baaki':'Bas '+esc(nx.remaining)+' orders baaki')+'</div>'
+     +'<div class="dp-hint">'+esc(nx.name)+': '+(nx.reward_type==="wallet"?dpInr(nx.amount)+' wallet me':esc(nx.gift_name||"Gift"))+'</div>';
+  }else h+='<div class="w-bar"><i style="width:100%"></i></div><div style="font-weight:700">🎉 Aap sabse upar ke milestone par hain</div>';
+  h+='<div class="dp-hint">Sirf deliver ho chuke, bina cancel/return waale orders gine jaate hain. Reward apne aap wallet me aata hai.</div></div>';
+  return h;
+}
+
+function filterQuery(q){
+  switch(FILTER){
+    case "credits":return q.eq("direction","credit");
+    case "debits":return q.eq("direction","debit");
+    case "cashback":return q.eq("txn_type","cashback");
+    case "rewards":return q.in("txn_type",["order_reward","promo_bonus"]);
+    case "referrals":return q.eq("txn_type","referral_reward");
+    case "refunds":return q.eq("txn_type","order_refund");
+  }return q;
+}
+async function loadTx(reset){
+  var box=document.getElementById("txBox");
+  if(reset){ROWS=[];box.innerHTML='<div class="w-skel" style="margin:10px 0"></div><div class="w-skel" style="margin:10px 0"></div>';}
+  var q=supabaseClient.from("wallet_transactions").select("*").eq("user_id",UID).order("id",{ascending:false}).limit(PAGE+1);
+  q=filterQuery(q);
+  if(!reset&&ROWS.length)q=q.lt("id",ROWS[ROWS.length-1].id);
+  var r=await q;
+  if(r.error){box.innerHTML='<div class="dp-msg bad">'+esc(r.error.message)+'</div>';return;}
+  var d=r.data||[];MORE=d.length>PAGE;ROWS=ROWS.concat(d.slice(0,PAGE));
+  drawTx();
+}
+function drawTx(){
+  var box=document.getElementById("txBox");
+  if(!ROWS.length){box.innerHTML='<div class="w-empty"><div class="e">👛</div><b>Abhi koi transaction nahi</b><div>Order poore karein ya dosto ko refer karein, rewards yahin dikhenge.</div></div>';document.getElementById("moreBox").innerHTML="";return;}
+  box.innerHTML=ROWS.map(function(t){
+    var ty=TYPE[t.txn_type]||["👛",t.txn_type],cr=t.direction==="credit";
+    var meta=[dpDate(t.created_at),t.order_id?'Order #'+t.order_id:'',t.status!=="completed"?dpStatusLabel(t.status):''].filter(Boolean).join(" · ");
+    return '<div class="w-tx"><div class="ti '+(cr?'cr':'db')+'">'+ty[0]+'</div><div class="mid"><b>'+esc(ty[1])+'</b><span>'+esc(t.description||"")+'</span><span>'+esc(meta)+' · '+esc(t.txn_code)+'</span></div>'
+      +'<div class="amt '+(cr?'cr':'db')+'">'+(cr?'+':'−')+dpInr(t.amount)+'</div></div>';}).join("");
+  document.getElementById("moreBox").innerHTML=MORE?'<button class="dp-btn line" onclick="loadTx(false)">Aur dikhayein</button>':"";
+}
+
+async function statement(){
+  try{
+    var all=[],last=null;
+    for(var i=0;i<20;i++){            /* max 20 x 500 rows */
+      var q=supabaseClient.from("wallet_transactions").select("*").eq("user_id",UID).order("id",{ascending:false}).limit(500);
+      if(last)q=q.lt("id",last);
+      var r=await q;if(r.error)throw new Error(r.error.message);
+      all=all.concat(r.data||[]);if(!r.data||r.data.length<500)break;last=r.data[r.data.length-1].id;
+    }
+    if(!all.length){dpMsg("msg","Statement ke liye abhi koi transaction nahi hai.","info");return;}
+    var cell=function(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+    var rows=[["Date","Transaction ID","Type","Credit/Debit","Amount (INR)","Status","Order","Description","Balance after"]].concat(all.map(function(t){
+      return [new Date(t.created_at).toLocaleString("en-IN"),t.txn_code,(TYPE[t.txn_type]||[0,t.txn_type])[1],t.direction,t.amount,t.status,t.order_id||"",t.description||"",t.balance_after];}));
+    var csv="\ufeff"+rows.map(function(r){return r.map(cell).join(",");}).join("\r\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+    a.download="ps-mart-wallet-statement.csv";document.body.appendChild(a);a.click();a.remove();
+    dpMsg("msg","Statement download ho gaya ✓","ok");
+  }catch(e){dpMsg("msg",e.message,"bad");}
+}
+boot();
+</script>
+</body></html>

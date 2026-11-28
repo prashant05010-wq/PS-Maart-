@@ -61,7 +61,7 @@ function draw(){
     +'<div class="dp-card"><div class="re-code"><small>Aapka Referral Code</small><br><span>'+esc(D.code)+'</span></div>'
     +'<div class="dp-row"><button class="dp-btn gold" id="bCopy">📋 Link copy</button><button class="dp-btn green" id="bWa">WhatsApp</button></div><button class="dp-btn line" id="bShare" style="display:none">Aur tareeke se share karein</button>'
     +'<div class="re-steps"><div><b>1️⃣</b>Dost ko link bhejein</div><div><b>2️⃣</b>Dost sign up karke ₹'+esc(R.min_order)+'+ ka order kare</div><div><b>3️⃣</b>Order poora hote hi dono ko ₹ reward</div></div>'
-    +'<div class="dp-hint">Reward gift card ke roop me milta hai, checkout par use hota hai ('+esc(R.valid_days)+' din valid). Order deliver hone ke '+esc(R.hold_days)+' din baad (return window) bina cancel/return ke reward milta hai. Ek customer se max '+esc(R.cap)+' referrals par reward.</div></div>'
+    +'<div class="dp-hint">Reward seedha aapke <a href="wallet.html" style="color:#C9922E;font-weight:700">PS Mart Wallet</a> me jama hota hai, checkout par use hota hai. Order deliver hone ke '+esc(R.hold_days)+' din baad (return window) bina cancel/return ke reward milta hai. Ek customer se max '+esc(R.cap)+' referrals par reward.</div></div>'
     +'<div class="dp-grid"><div class="dp-stat"><small>Friends</small><b>'+D.stats.total+'</b></div><div class="dp-stat"><small>Order poora</small><b>'+D.stats.completed+'</b></div><div class="dp-stat"><small>Pending</small><b>'+D.stats.pending+'</b></div><div class="dp-stat gold"><small>Aapki kamayi</small><b>'+dpInr(D.stats.earned)+'</b></div></div>';
     h+='<h3 style="font-family:Georgia,serif;margin:14px 0 8px">Mere Friends</h3>'+(D.referrals.length?D.referrals.map(function(r){return '<div class="dp-card" style="padding:12px;display:flex;justify-content:space-between;align-items:center"><div><b>'+esc(r.name)+'</b><div class="dp-hint">Judne ki tarikh: '+dpDay(r.registered_at)+(r.completed_at?' · Order poora: '+dpDay(r.completed_at):'')+'</div></div>'+(r.status==="completed"?dpBadge("paid"):r.flagged?dpBadge("pending"):r.status==="blocked"?dpBadge("suspended"):dpBadge("pending"))+'</div>';}).join(""):'<div class="dp-card">Abhi koi friend nahi judha. Link share karein!</div>');
   }
@@ -75,10 +75,12 @@ function draw(){
   }
   h+='<h3 style="font-family:Georgia,serif;margin:18px 0 8px">🎟️ Mere Rewards</h3>';
   h+=D.rewards.length?D.rewards.map(function(r){
-    var title=r.reward_type==="wallet"?'₹'+esc(r.amount)+' gift card':esc(r.gift_name||"Gift");
+    var title=r.reward_type==="wallet"?'₹'+esc(r.amount)+(r.gift_code?' gift card':' wallet reward'):esc(r.gift_name||"Gift");
     var src={referral_friend:"Welcome reward",referral_referrer:"Refer & Earn",level:"Level "+(r.level_no||"")+" reward",admin:"PS Mart bonus"}[r.source]||r.source;
     var body='<div class="dp-hint">'+esc(src)+' · '+dpDay(r.created_at)+'</div>';
-    if(r.reward_type==="wallet"){
+    if(r.reward_type==="wallet"&&!r.gift_code){
+      body+='<div class="dp-hint">Wallet me jama ho gaya ✓ <a href="wallet.html" style="color:#C9922E;font-weight:700">Wallet dekhein</a></div>';
+    }else if(r.reward_type==="wallet"){
       body+='<div class="dp-kv"><b>Gift card code</b><span style="font:700 18px Georgia,serif;letter-spacing:1px">'+esc(r.gift_code)+'</span> <button class="copy-sm" data-code="'+esc(r.gift_code)+'">Copy</button></div><div class="dp-hint">Balance: '+dpInr(r.balance)+' · Valid: '+dpDay(r.expires_at)+'<br>Checkout par "gift card" box me ye code daalein.</div>';
     }else{
       var lab={unlocked:"Claim karein",claimed:"Claim ho gaya, jaldi pack hoga",packed:"Pack ho gaya",shipped:"Bhej diya gaya 🚚",delivered:"Deliver ho gaya 🎉",cancelled:"Cancel"}[r.status]||r.status;

@@ -136,8 +136,8 @@ async function loadInvoice(){
   var total=isCustomer?Number(order.total_amount||sub):sub;
   var disc=Math.max(0,sub-total);
 
-  var m=String(order.payment_method||""),paid=order.payment_status==="paid"||/gift/i.test(m),cod=/^COD/i.test(m);
-  var payTxt=cod?"Cash on Delivery":/^UPI/i.test(m)?"UPI":/^ONLINE/i.test(m)?"Online":/gift/i.test(m)?"Gift Card":(m||"—");
+  var m=String(order.payment_method||""),paid=order.payment_status==="paid"||/gift|wallet/i.test(m),cod=/^COD/i.test(m);
+  var payTxt=cod?"Cash on Delivery":/^UPI/i.test(m)?"UPI":/^ONLINE/i.test(m)?"Online":/gift/i.test(m)?"Gift Card":/wallet/i.test(m)?"PS Mart Wallet":(m||"—");
   var status=cod?{t:"Delivery par payment",w:true}:paid?{t:"Paid",w:false}:{t:"Payment baaki",w:true};
   var date=order.created_at?new Date(order.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}):"—";
   var invNo="INV-"+String(order.id).replace(/-/g,"").slice(0,8).toUpperCase();
