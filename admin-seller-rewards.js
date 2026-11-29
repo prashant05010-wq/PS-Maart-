@@ -3,7 +3,7 @@
 (function(){
   var ROOT, S=null, FILTER="", SEARCH="";
   var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  var ST={pending:"Pending",achieved:"Badge only",credited:"Credited",rejected:"Rejected",investigating:"Investigating",revoked:"Revoked"};
+  var ST={awaiting_sales:"Bikri ka intezaar",pending:"Pending",achieved:"Badge only",credited:"Credited",rejected:"Rejected",investigating:"Investigating",revoked:"Revoked"};
   function e(v){return dpEsc(v);}
   function toast(t,ok){var m=document.getElementById("srAdMsg");if(m)dpMsg(m,t,ok?"ok":"bad");}
   async function act(fn,okText){try{var r=await fn();toast(okText||"Ho gaya",true);await load();return r;}catch(x){toast(x.message,false);}}
@@ -25,10 +25,10 @@
   function draw(sellers,ms,au){
     var s=S.settings,t=S.totals,h='<div id="srAdMsg"></div>';
     h+='<div class="dp-card"><h3>Liability / Budget</h3><div class="dp-grid">'
-      +st("Budget",dpInr(t.budget_total))+st("Budget bacha",dpInr(t.budget_left),1)+st("Pending approval",dpInr(t.pending_amount)+" ("+t.pending_count+")")
+      +st("Budget",dpInr(t.budget_total))+st("Budget bacha",dpInr(t.budget_left),1)+st("Bikri ka intezaar (locked)",dpInr(t.awaiting_amount))+st("Pending approval",dpInr(t.pending_amount)+" ("+t.pending_count+")")
       +st("Jaanch me",dpInr(t.investigating_amount))+st("Wallet me credit",dpInr(t.credited_amount))+st("Abhi unpaid",dpInr(t.unpaid_in_wallet))
       +st("Paid (UTR ke saath)",dpInr(t.paid_amount))+st("Max liability",dpInr(t.max_liability))+'</div>'
-      +'<div class="dp-hint">Max liability = credit ho chuka + pending/jaanch wale rewards. Budget poora hone par approve block ho jata hai.</div></div>';
+      +'<div class="dp-hint">Max liability = credit ho chuka + locked (bikri ke intezaar wale) + pending/jaanch wale rewards. Reward tab pending banta hai jab seller ke products ek-ek baar bik jayein. Budget poora hone par approve block ho jata hai.</div></div>';
 
     h+='<div class="dp-card"><h3>Program settings</h3>'
       +chk("srEn","Founding Seller Program chalu (ON hone par sellers ko rewards dikhenge)",s.enabled)
@@ -49,9 +49,9 @@
       +'</table></div></div>';
 
     h+='<div class="dp-card"><h3>Seller-wise progress</h3><input class="dp-in" id="srSearch" placeholder="Seller / shop naam khojein" value="'+e(SEARCH)+'" onkeydown="if(event.key===\'Enter\')adminSrSearch()"><button class="dp-btn" onclick="adminSrSearch()">Search</button>'
-      +'<div style="overflow-x:auto;margin-top:8px"><table class="dp-table" style="width:100%;font-size:13px"><tr><th>Shop</th><th>Approved</th><th>Eligible</th><th>Level</th><th>Pending</th><th>Credited</th><th>Paid</th><th>Featured</th></tr>'
-      +(sellers.length?sellers.map(function(x){return '<tr><td>'+e(x.shop_name)+'</td><td>'+x.approved+'</td><td>'+x.eligible+'</td><td>'+e(x.level_name||"—")+'</td><td>'+dpInr(x.pending)+'</td><td>'+dpInr(x.credited)+'</td><td>'+dpInr(x.paid)+'</td>'
-        +'<td><button onclick="adminSrFeature(\''+e(x.seller_id)+'\','+(!x.featured)+')">'+(x.featured?"Hatayein":"Feature karein")+'</button></td></tr>';}).join(""):'<tr><td colspan="8">Koi seller nahi mila</td></tr>')+'</table></div></div>';
+      +'<div style="overflow-x:auto;margin-top:8px"><table class="dp-table" style="width:100%;font-size:13px"><tr><th>Shop</th><th>Approved</th><th>Eligible</th><th>Bik chuke</th><th>Level</th><th>Pending</th><th>Credited</th><th>Paid</th><th>Featured</th></tr>'
+      +(sellers.length?sellers.map(function(x){return '<tr><td>'+e(x.shop_name)+'</td><td>'+x.approved+'</td><td>'+x.eligible+'</td><td>'+x.sold+'</td><td>'+e(x.level_name||"—")+'</td><td>'+dpInr(x.pending)+'</td><td>'+dpInr(x.credited)+'</td><td>'+dpInr(x.paid)+'</td>'
+        +'<td><button onclick="adminSrFeature(\''+e(x.seller_id)+'\','+(!x.featured)+')">'+(x.featured?"Hatayein":"Feature karein")+'</button></td></tr>';}).join(""):'<tr><td colspan="9">Koi seller nahi mila</td></tr>')+'</table></div></div>';
 
     h+='<div class="dp-card"><h3>Reward transactions</h3><select class="dp-in" id="srFilter" onchange="adminSrFilter()"><option value="">Sabhi</option>'
       +Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k==FILTER?" selected":"")+'>'+ST[k]+'</option>';}).join("")+'</select>'
@@ -62,7 +62,7 @@
         if(m.status==="pending")b.push(btn(m.id,"investigate","Jaanch"));
         if(m.status==="investigating")b.push(btn(m.id,"release","Release"));
         if(m.status==="rejected")b.push(btn(m.id,"reopen","Reopen"));
-        if(["achieved","pending","investigating","credited"].indexOf(m.status)>-1)b.push(btn(m.id,"revoke","Revoke"));
+        if(["achieved","awaiting_sales","pending","investigating","credited"].indexOf(m.status)>-1)b.push(btn(m.id,"revoke","Revoke"));
         return '<tr><td>'+m.id+'</td><td>'+e(m.shop_name||m.seller_id)+'</td><td>'+e(m.tier_name)+' ('+m.products_required+')</td><td>'+dpInr(m.reward_amount)+'</td><td>'+e(ST[m.status]||m.status)+(m.admin_note?'<br><small>'+e(m.admin_note)+'</small>':"")+'</td><td>'+e(m.wallet_status||"—")+(m.txn_ref?'<br><small>UTR '+e(m.txn_ref)+'</small>':"")+'</td><td>'+dpDate(m.achieved_at)+'</td><td>'+b.join(" ")+'</td></tr>';}).join(""):'<tr><td colspan="8">Koi record nahi</td></tr>')
       +'</table></div><div class="dp-hint">Paisa bhejna aur "Paid" mark karna Referral tab ke Payouts me hota hai (UTR zaruri). Yahan se sirf reward approve/reject hota hai.</div></div>';
 
