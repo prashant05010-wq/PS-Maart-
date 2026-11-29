@@ -78,7 +78,7 @@ function draw(){
   if(S.holds&&S.holds.length)h+='<div class="dp-card" style="padding:12px"><b>🔒 Hold par</b><div class="dp-hint">'+S.holds.map(function(x){return 'Order #'+esc(x.order_id)+': '+dpInr(x.amount);}).join(" · ")+'. Payment poora hone par kategi, order cancel hone par wapas free ho jayegi.</div></div>';
   h+=progressHtml();
   h+='<div class="dp-row" style="margin:6px 0 14px"><a class="dp-btn gold" href="refer-earn.html">🤝 Refer &amp; Earn</a><a class="dp-btn line" href="cart.html">🛒 Shop karein</a></div>';
-  h+='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-family:Georgia,serif;margin:6px 0">Transactions</h3><button class="dp-btn line sm" onclick="statement()">⬇️ Statement (CSV)</button></div>'
+  h+='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-family:Georgia,serif;margin:6px 0">Transactions</h3><button class="dp-btn line sm" id="stBtn" onclick="statement()">⬇️ Statement (PDF)</button></div>'
    +'<div class="w-chips" id="chips">'+FILTERS.map(function(f){return '<button class="w-chip'+(f[0]===FILTER?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join("")+'</div>'
    +'<div class="dp-card" id="txBox" style="padding:4px 14px"></div><div id="moreBox" style="text-align:center;margin:10px 0"></div>'
    +'<div class="dp-hint" style="margin:14px 0">Wallet balance sirf PS Mart par shopping ke liye hai. Bank/UPI me nikalna abhi available nahi hai.</div>';
@@ -131,7 +131,9 @@ function drawTx(){
   document.getElementById("moreBox").innerHTML=MORE?'<button class="dp-btn line" onclick="loadTx(false)">Aur dikhayein</button>':"";
 }
 
+function loadScript(src){return new Promise(function(res,rej){var x=document.createElement("script");x.src=src;x.onload=res;x.onerror=function(){rej(new Error("PDF tool load nahi hua. Internet check karke dobara try karein."));};document.head.appendChild(x);});}
 async function statement(){
+  var btn=document.getElementById("stBtn");if(btn){btn.disabled=true;btn.textContent="PDF ban rahi hai...";}
   try{
     var all=[],last=null;
     for(var i=0;i<20;i++){            /* max 20 x 500 rows */
@@ -141,14 +143,44 @@ async function statement(){
       all=all.concat(r.data||[]);if(!r.data||r.data.length<500)break;last=r.data[r.data.length-1].id;
     }
     if(!all.length){dpMsg("msg","Statement ke liye abhi koi transaction nahi hai.","info");return;}
-    var cell=function(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
-    var rows=[["Date","Transaction ID","Type","Credit/Debit","Amount (INR)","Status","Order","Description","Balance after"]].concat(all.map(function(t){
-      return [new Date(t.created_at).toLocaleString("en-IN"),t.txn_code,(TYPE[t.txn_type]||[0,t.txn_type])[1],t.direction,t.amount,t.status,t.order_id||"",t.description||"",t.balance_after];}));
-    var csv="\ufeff"+rows.map(function(r){return r.map(cell).join(",");}).join("\r\n");
-    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-    a.download="ps-mart-wallet-statement.csv";document.body.appendChild(a);a.click();a.remove();
-    dpMsg("msg","Statement download ho gaya ✓","ok");
+    if(!(window.jspdf&&window.jspdf.jsPDF)){
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
+    }
+    var jsPDF=window.jspdf.jsPDF,doc=new jsPDF({orientation:"landscape",unit:"pt",format:"a4"});
+    var lat=function(v){return String(v==null?"":v).replace(/[^\x20-\x7E]/g,"?");};     /* PDF ke standard font me sirf English akshar */
+    var rs=function(n){return "Rs. "+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});};
+    var u=(await supabaseClient.auth.getUser()).data.user||{},name="";
+    try{var p=await supabaseClient.from("profiles").select("full_name").eq("id",UID).maybeSingle();name=(p.data&&p.data.full_name)||"";}catch(e){}
+    var W=doc.internal.pageSize.getWidth();
+    doc.setFillColor(59,36,22);doc.rect(0,0,W,64,"F");
+    doc.setTextColor(240,189,80);doc.setFont("helvetica","bold");doc.setFontSize(20);doc.text("PS Mart",36,30);
+    doc.setFontSize(12);doc.setTextColor(255,243,207);doc.text("Wallet Statement",36,49);
+    doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(59,36,22);
+    doc.text("Customer: "+lat(name||u.email||UID),36,86);
+    doc.text("Email: "+lat(u.email||"-"),36,100);
+    doc.text("Generated: "+new Date().toLocaleString("en-IN"),W-36,86,{align:"right"});
+    doc.text("Transactions: "+all.length,W-36,100,{align:"right"});
+    if(S)doc.text("Current balance - Available: "+rs(S.available)+"   Cash: "+rs(S.cash_balance)+"   Reward: "+rs(S.reward_balance),36,118);
+    var body=all.map(function(t){
+      var cr=t.direction==="credit";
+      return [new Date(t.created_at).toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}),
+        lat(t.txn_code),lat((TYPE[t.txn_type]||[0,t.txn_type])[1])+(t.status!=="completed"?" ("+lat(t.status)+")":""),
+        lat((t.order_id?"Order #"+t.order_id+" - ":"")+(t.description||"")),
+        cr?rs(t.amount):"",cr?"":rs(t.amount),rs(t.balance_after)];
+    });
+    doc.autoTable({startY:132,head:[["Date","Transaction ID","Type","Description","Credit","Debit","Balance after"]],body:body,
+      styles:{fontSize:8,cellPadding:4,textColor:[59,36,22],overflow:"linebreak"},
+      headStyles:{fillColor:[59,36,22],textColor:[240,189,80]},alternateRowStyles:{fillColor:[247,241,232]},
+      columnStyles:{0:{cellWidth:90},1:{cellWidth:90},2:{cellWidth:100},4:{halign:"right",cellWidth:70,textColor:[27,122,47]},5:{halign:"right",cellWidth:70,textColor:[179,38,30]},6:{halign:"right",cellWidth:80}},
+      margin:{left:36,right:36,bottom:36}});
+    var n=doc.internal.getNumberOfPages(),H=doc.internal.pageSize.getHeight();
+    for(var pg=1;pg<=n;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(124,106,88);
+      doc.text("PS Mart Wallet - balance sirf PS Mart par shopping ke liye hai.",36,H-16);doc.text("Page "+pg+" of "+n,W-36,H-16,{align:"right"});}
+    doc.save("ps-mart-wallet-statement.pdf");
+    dpMsg("msg","Statement PDF download ho gayi ✓","ok");
   }catch(e){dpMsg("msg",e.message,"bad");}
+  finally{if(btn){btn.disabled=false;btn.textContent="⬇️ Statement (PDF)";}}
 }
 boot();
 </script>
