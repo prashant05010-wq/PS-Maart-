@@ -11,7 +11,26 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="dp-style.css">
-<link rel="stylesheet" href="seller-rewards.css">
+<style>
+/* ===== Refer & Earn page ===== */
+.rf-hero{background:#fff;border:1px solid #e6dac3;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(59,36,22,.06)}
+.rf-hero h2{margin:0 0 4px;font:700 22px Georgia,serif;color:#3B2416}
+.rf-who{background:#fff4d8;border:1px solid #C9922E;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;color:#3B2416;line-height:1.5}
+.rf-steps{list-style:none;margin:10px 0 0;padding:0;counter-reset:s}
+.rf-steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #e6dac3}
+.rf-steps li:last-child{border:0}
+.rf-steps .n{flex:0 0 38px;height:38px;border-radius:50%;background:#3B2416;color:#f0bd50;display:flex;align-items:center;justify-content:center}
+.rf-steps b{display:block;color:#3B2416;font-size:14.5px}.rf-steps span{font-size:13px;color:#6b5a48;line-height:1.45}
+.rf-prog{background:#fff;border:1px solid #e6dac3;border-radius:14px;padding:12px;margin-bottom:10px}
+.rf-prog .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rf-bar{height:10px;border-radius:99px;background:#eadfcb;overflow:hidden;margin:5px 0 2px}.rf-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C9922E,#f0bd50);transition:width .6s}
+.rf-bar.done i{background:linear-gradient(90deg,#2e9e4f,#6bd488)}
+.rf-lab{font-size:12.5px;color:#6b5a48;display:flex;justify-content:space-between}
+.rf-chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:#eee;color:#555}
+.rf-chip.ok{background:#e3f4e7;color:#188038}.rf-chip.wait{background:#fff4d8;color:#8a5a00}.rf-chip.bad{background:#fde8e8;color:#c62828}
+.rf-sec{font:700 18px Georgia,serif;color:#3B2416;margin:18px 0 8px}
+
+</style>
 <title>Seller Refer &amp; Earn | PS Mart</title>
 <script src="no-zoom.js"></script>
 </head>
@@ -19,7 +38,6 @@
 <div class="dp-top"><b>🎁 Refer &amp; Earn</b><div><a href="seller-dashboard.html">Dashboard</a> <a href="seller-wallet.html">Wallet</a></div></div>
 <div class="dp-wrap">
   <div id="msg"></div>
-  <div id="rewardOptions"></div>
   <div id="offer"></div>
 
   <div class="dp-card" id="refCard">Loading...</div>
@@ -33,10 +51,22 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 <script src="dp-common.js"></script>
-<script src="seller-reward-options.js"></script>
 <script>
 var BASE=location.origin+location.pathname.replace(/[^\/]*$/,"");
 var INFO=null;
+(function(){
+  var IC={
+    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
+    bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    wallet:'<path d="M20 12V8a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4h12"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+    trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/>',
+    share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>'
+  };
+  window.psIcon=function(n,size,color){return '<svg width="'+(size||22)+'" height="'+(size||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+(color||"currentColor")+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||"")+'</svg>';};
+
+})();
 function esc(v){return dpEsc(v);}
 async function boot(){
   var au=await supabaseClient.auth.getUser();
@@ -45,7 +75,6 @@ async function boot(){
     INFO=await dpRpc("seller_cm_info");
     if(INFO.error)throw new Error(INFO.error);
     drawOffer();drawRates();drawRecent();
-    psRewardOptions("refer");
     await loadRef();
   }catch(e){document.querySelector(".dp-wrap").innerHTML='<div class="dp-msg bad">Ye page sirf registered seller ke liye hai. ('+esc(e.message)+')</div>';}
 }
@@ -113,13 +142,13 @@ async function loadRef(){
     h+=d.referred.length?d.referred.map(function(r){return '<div class="rf-prog"><div class="row"><b>'+esc(r.name)+'</b>'+dpBadge(r.status==="blocked"?"suspended":r.status==="approved"?"approved":"pending")+'</div><div class="dp-hint">Register: '+dpDay(r.registered_at)+'<br>Approved products: <b>'+r.approved_products+'</b> · Milestone: '+(r.milestone_at?'✅ '+dpDay(r.milestone_at):'abhi nahi')+'</div></div>';}).join(""):'<div class="dp-card">Abhi koi referral nahi. Upar se link share karein!</div>';
   }
 
-  h+='<div class="rf-sec">Rewards Wallet (Refer &amp; Earn + Growth Levels)</div><div class="dp-grid">'
+  h+='<div class="rf-sec">Rewards Wallet</div><div class="dp-grid">'
    +st("Available Balance",dpInr(w.available),1)+st("Pending",dpInr(w.pending))+st("Refer & Earn (₹"+rew+")",dpInr(w.milestone))+(Number(R.share_percent)>0?st(R.share_percent+"% Commission Share",dpInr(w.share)):"")+st("Adjustments",dpInr(w.adjustments))+st("Paid",dpInr(w.paid))+st("Total Earned",dpInr(w.total_earned),1)+st("Payout process me",dpInr(w.in_payout))+'</div>'
    +'<div class="dp-card" style="margin-top:12px"><h3>Payout request</h3><div id="pm"></div><label class="dp-l" for="upi">Aapki UPI ID</label><input class="dp-in" id="upi" maxlength="60" placeholder="naam@bank"><button class="dp-btn gold" id="bPay">Available balance ('+dpInr(w.available)+') nikalein</button><div class="dp-hint">Kam se kam ₹'+esc(R.min_payout)+' available hona chahiye. "Paid" tabhi dikhega jab admin payment karke UTR/reference daal de.</div></div>';
 
   h+='<div class="rf-sec">Referral Transactions</div>';
   h+=d.transactions.length?d.transactions.map(function(x){
-    var k={milestone:"Refer & Earn reward (₹"+rew+")",share:R.share_percent+"% Commission share",adjustment:"Adjustment",upload_reward:"Growth Level reward"}[x.kind]||x.kind;
+    var k={milestone:"Refer & Earn reward (₹"+rew+")",share:R.share_percent+"% Commission share",adjustment:"Adjustment",upload_reward:"Reward"}[x.kind]||x.kind;
     return '<div class="dp-card" style="padding:12px"><div style="display:flex;justify-content:space-between"><b>'+esc(k)+'</b><b>'+dpInr(x.amount)+'</b></div><div class="dp-hint">ID #'+x.id+' · '+dpDate(x.created_at)+(x.referred_name?' · '+esc(x.referred_name):'')+(x.order_id?' · Order #'+esc(x.order_id):'')+(x.note?'<br>'+esc(x.note):'')+'<br>'+dpBadge(x.status)+'</div></div>';}).join(""):'<div class="dp-card">Abhi koi transaction nahi.</div>';
   h+='<div class="rf-sec">Payment History</div>';
   h+=d.payouts.length?d.payouts.map(function(p){return '<div class="dp-card" style="padding:12px"><div style="display:flex;justify-content:space-between"><b>'+dpInr(p.amount)+'</b>'+dpBadge(p.status==="processing"?"pending":p.status)+'</div><div class="dp-hint">#'+p.id+' · '+dpDate(p.created_at)+(p.status==="paid"?'<br>Paid: '+dpDate(p.paid_at)+' · Ref: <b>'+esc(p.txn_ref)+'</b>':'<br>Status: '+esc(p.status))+'</div></div>';}).join(""):'<div class="dp-card">Abhi koi payout nahi.</div>';
