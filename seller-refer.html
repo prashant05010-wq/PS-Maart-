@@ -11,13 +11,15 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="dp-style.css">
-<title>Commission &amp; Refer &amp; Earn | PS Mart</title>
+<link rel="stylesheet" href="seller-rewards.css">
+<title>Seller Refer &amp; Earn | PS Mart</title>
 <script src="no-zoom.js"></script>
 </head>
 <body class="dp">
 <div class="dp-top"><b>🎁 Refer &amp; Earn</b><div><a href="seller-dashboard.html">Dashboard</a> <a href="seller-wallet.html">Wallet</a></div></div>
 <div class="dp-wrap">
   <div id="msg"></div>
+  <div id="rewardOptions"></div>
   <div id="offer"></div>
 
   <div class="dp-card" id="refCard">Loading...</div>
@@ -31,6 +33,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 <script src="dp-common.js"></script>
+<script src="seller-reward-options.js"></script>
 <script>
 var BASE=location.origin+location.pathname.replace(/[^\/]*$/,"");
 var INFO=null;
@@ -42,6 +45,7 @@ async function boot(){
     INFO=await dpRpc("seller_cm_info");
     if(INFO.error)throw new Error(INFO.error);
     drawOffer();drawRates();drawRecent();
+    psRewardOptions("refer");
     await loadRef();
   }catch(e){document.querySelector(".dp-wrap").innerHTML='<div class="dp-msg bad">Ye page sirf registered seller ke liye hai. ('+esc(e.message)+')</div>';}
 }
@@ -65,34 +69,59 @@ function drawRecent(){
 }
 
 async function loadRef(){
-  var d=await dpRpc("my_referral_info"),card=document.getElementById("refCard"),body=document.getElementById("refBody");
-  if(!d.approved){card.innerHTML='<h2>Refer a Seller &amp; Earn</h2><div class="dp-msg info">'+esc(d.message||"Admin approval ke baad referral code milega.")+'</div>';body.innerHTML="";return;}
-  var link=BASE+"seller-register.html?ref="+encodeURIComponent(d.code),R=d.rules,w=d.wallet,s=d.stats;
-  card.innerHTML='<h2>Refer a Seller &amp; Earn</h2>'
-   +'<div class="dp-kv"><b>Mera Referral Code</b><span style="font:700 26px Georgia,serif;letter-spacing:2px">'+esc(d.code)+'</span></div>'
-   +'<div class="dp-kv"><b>Mera Referral Link</b><span id="lnk" style="font-size:13px">'+esc(link)+'</span></div>'
+  var res=await Promise.all([dpRpc("my_referral_info"),dpRpc("seller_refer_progress").catch(function(){return null;})]);
+  var d=res[0],P=(res[1]&&!res[1].error)?res[1]:null,card=document.getElementById("refCard"),body=document.getElementById("refBody");
+  if(!d.approved){card.innerHTML='<h2>Seller Refer &amp; Earn</h2><div class="dp-msg info">'+esc(d.message||"Admin approval ke baad referral code milega.")+'</div>';body.innerHTML="";return;}
+  var R=d.rules,w=d.wallet,s=d.stats,link=BASE+"seller-register.html?ref="+encodeURIComponent(d.code);
+  var need=(P&&P.needed)||R.milestone_products,rew=(P&&P.reward)||R.reward;
+  card.className="rf-hero";
+  card.innerHTML='<h2>'+psIcon("users",24,"#C9922E")+' Seller Refer &amp; Earn: ₹'+esc(rew)+'</h2>'
+   +'<div class="rf-who"><b>₹'+esc(rew)+' us seller ko milta hai jisne referral link share kiya</b> (yaani aapko), naye seller ko nahi.<br><small>The seller who shares the link earns the reward, not the newly registered seller.</small></div>'
+   +'<ol class="rf-steps">'
+   +'<li><span class="n">'+psIcon("share",18,"#f0bd50")+'</span><div><b>1. Link share karein</b><span>Apna referral link kisi dusre seller ko bhejein.</span></div></li>'
+   +'<li><span class="n">'+psIcon("users",18,"#f0bd50")+'</span><div><b>2. Naya seller is link se register kare</b><span>Registration ke 7 din ke andar referral lagna zaroori hai.</span></div></li>'
+   +'<li><span class="n">'+psIcon("box",18,"#f0bd50")+'</span><div><b>3. '+esc(need)+' alag products live ho jayein</b><span>Naya seller kam se kam '+esc(need)+' alag (different) products upload kare aur Admin sabko approve kare, sab Live hon.</span></div></li>'
+   +'<li><span class="n">'+psIcon("bag",18,"#f0bd50")+'</span><div><b>4. Har product kam se kam ek baar bike</b><span>Sale tabhi ginti hai jab order deliver ho jaye. Cancelled ya returned order ginti me nahi aata.</span></div></li>'
+   +'<li><span class="n">'+psIcon("wallet",18,"#f0bd50")+'</span><div><b>5. Aapko ₹'+esc(rew)+' wallet me</b><span>Sab shart poori hone par aapke Rewards Wallet me aata hai (Admin verification ke baad available). Ek referred seller par sirf ek baar.</span></div></li></ol>'
+   +'<div class="dp-kv" style="margin-top:12px"><b>Mera Referral Code</b><span style="font:700 26px Georgia,serif;letter-spacing:2px">'+esc(d.code)+'</span></div>'
+   +'<div class="dp-kv"><b>Mera Referral Link</b><span id="lnk" style="font-size:13px;word-break:break-all">'+esc(link)+'</span></div>'
    +'<div class="dp-row"><button class="dp-btn gold" id="bCopy">📋 Link copy karein</button><button class="dp-btn green" id="bWa">WhatsApp par share</button></div>'
    +'<button class="dp-btn line" id="bShare" style="display:none">Aur tareeke se share karein</button>'
-   +'<div class="dp-hint" style="margin-top:10px"><b>Niyam:</b> Aapka refer kiya hua seller jab '+R.milestone_products+' asli (admin se approved aur live) products daalega, aapko <b>₹'+R.reward+'</b> milenge (ek baar). Saath hi, uski normal commission shuru hone ke baad pehle '+R.share_days+' din tak PS Mart ki commission ka <b>'+R.share_percent+'%</b> aapko milega. Ye paisa PS Mart ki apni commission me se hai, referred seller se alag se kuch nahi katta. '+R.intro_days+' din ke 0% offer me commission nahi hoti, isliye us dauran reward ₹0 hota hai. Cancel/return par reward wapas hota hai. Reward '+R.hold_days+' din rukne ke baad Available hota hai.</div>';
+   +(Number(R.share_percent)>0?'<details style="margin-top:10px"><summary style="cursor:pointer;color:#C9922E;font-weight:700;font-size:13px">Extra: commission share (alag niyam)</summary><div class="dp-hint">Referred seller ki normal commission shuru hone ke baad pehle '+esc(R.share_days)+' din tak PS Mart ki commission ka <b>'+esc(R.share_percent)+'%</b> bhi aapko milta hai. Ye paisa PS Mart ki apni commission me se hai, referred seller ki kamayi me se nahi kata jata.</div></details>':'');
   document.getElementById("bCopy").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(link).then(function(){dpMsg("msg","Link copy ho gaya ✓","ok");},function(){prompt("Link copy karein:",link);});if(!navigator.clipboard)prompt("Link copy karein:",link);};
   var txt="PS Mart par seller banein! Pehle "+R.intro_days+" din 0% commission. Mere link se register karein: "+link;
   document.getElementById("bWa").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener");};
   if(navigator.share){var b=document.getElementById("bShare");b.style.display="block";b.onclick=function(){navigator.share({title:"PS Mart Seller",text:txt,url:link}).catch(function(){});};}
 
-  var h='<h3 style="font-family:Georgia,serif;margin:6px 0 8px">Referral Statistics</h3><div class="dp-grid">'
-   +st("Total Referrals",s.total)+st("Pending",s.pending)+st("Approved",s.approved)+st("50 Products Complete",s.milestone_done)+st("Eligible ₹"+R.reward+" Rewards",s.eligible_rewards)+'</div>'
-   +'<h3 style="font-family:Georgia,serif;margin:16px 0 8px">Rewards Wallet (Referral + Upload)</h3><div class="dp-grid">'
-   +st("Available Balance",dpInr(w.available),1)+st("Pending",dpInr(w.pending))+st("₹"+R.reward+" Milestone",dpInr(w.milestone))+st(R.share_percent+"% Commission Share",dpInr(w.share))+st("Adjustments",dpInr(w.adjustments))+st("Paid",dpInr(w.paid))+st("Total Earned",dpInr(w.total_earned),1)+st("Payout process me",dpInr(w.in_payout))+'</div>'
-   +'<div class="dp-card" style="margin-top:12px"><h3>Payout request</h3><div id="pm"></div><label class="dp-l" for="upi">Aapki UPI ID</label><input class="dp-in" id="upi" maxlength="60" placeholder="naam@bank"><button class="dp-btn gold" id="bPay">Available balance ('+dpInr(w.available)+') nikalein</button><div class="dp-hint">Kam se kam ₹'+R.min_payout+' available hona chahiye. "Paid" tabhi dikhega jab admin payment ka transaction reference save kare.</div></div>';
-  h+='<h3 style="font-family:Georgia,serif;margin:16px 0 8px">Referred Sellers</h3>';
-  h+=d.referred.length?d.referred.map(function(r){return '<div class="dp-card" style="padding:12px"><div style="display:flex;justify-content:space-between"><b>'+esc(r.name)+'</b>'+dpBadge(r.status==="blocked"?"suspended":r.status==="approved"?"approved":"pending")+'</div>'
-     +'<div class="dp-hint">Register: '+dpDay(r.registered_at)+'<br>Approved products: <b>'+r.approved_products+'</b> (genuine '+r.genuine_products+'/'+R.milestone_products+') · Milestone: '+(r.milestone_at?'✅ '+dpDay(r.milestone_at):'abhi nahi')
-     +'<br>'+R.share_days+' din ka program: '+(r.share_start?dpDay(r.share_start)+' – '+dpDay(r.share_end):'pehli commission wali sale par shuru hoga')
-     +'<br>Eligible commission: '+dpInr(r.commission_generated)+' · Aapki kamayi: <b>'+dpInr(r.earned)+'</b></div></div>';}).join(""):'<div class="dp-card">Abhi koi referral nahi. Link share karein!</div>';
-  h+='<h3 style="font-family:Georgia,serif;margin:16px 0 8px">Referral Transactions</h3>';
-  h+=d.transactions.length?d.transactions.map(function(x){var k={milestone:"₹"+R.reward+" Milestone",share:R.share_percent+"% Share",adjustment:"Adjustment",upload_reward:"Upload Reward"}[x.kind]||x.kind;
-     return '<div class="dp-card" style="padding:12px"><div style="display:flex;justify-content:space-between"><b>'+esc(k)+'</b><b>'+dpInr(x.amount)+'</b></div><div class="dp-hint">ID #'+x.id+' · '+dpDate(x.created_at)+(x.referred_name?' · '+esc(x.referred_name):'')+(x.order_id?' · Order #'+esc(x.order_id):'')+'<br>'+dpBadge(x.status)+'</div></div>';}).join(""):'<div class="dp-card">Abhi koi transaction nahi.</div>';
-  h+='<h3 style="font-family:Georgia,serif;margin:16px 0 8px">Payment History</h3>';
+  var h='<div class="rf-sec">Referral Statistics</div><div class="dp-grid">'
+   +st("Total Referrals",s.total)+st("Pending",s.pending)+st("Approved",s.approved)+st(need+" Products Complete",s.milestone_done)+st("Eligible ₹"+rew+" Rewards",s.eligible_rewards)+'</div>';
+
+  h+='<div class="rf-sec">Referred Sellers ka progress</div>';
+  if(P&&P.referred){
+    h+=P.referred.length?P.referred.map(function(r){
+      var lp=Math.min(100,Math.round(r.live_products/need*100)),sp=Math.min(100,Math.round(r.sold_products/need*100));
+      var rs={pending:["wait","Admin verification pending"],approved:["ok","Wallet me available"],available:["ok","Wallet me available"],paid:["ok","Paid"],reversed:["bad","Reverse hua"]}[r.reward_status]||["wait","Abhi eligible nahi"];
+      var todo=[];if(r.live_products<need)todo.push((need-r.live_products)+" aur alag product live karwana baaki");
+      if(r.sold_products<need)todo.push((need-r.sold_products)+" products ki bikri baaki");
+      return '<div class="rf-prog"><div class="row"><b>'+esc(r.name)+'</b>'+dpBadge(r.status==="blocked"?"suspended":r.status==="approved"?"approved":"pending")+'</div>'
+       +'<div class="dp-hint" style="margin:2px 0 8px">Register: '+dpDay(r.registered_at)+'</div>'
+       +'<div class="rf-lab"><span>Live products (alag-alag)</span><b>'+r.live_products+'/'+esc(need)+'</b></div><div class="rf-bar'+(lp>=100?' done':'')+'"><i style="width:'+lp+'%"></i></div>'
+       +'<div class="rf-lab" style="margin-top:6px"><span>Bike hue products</span><b>'+r.sold_products+'/'+esc(need)+'</b></div><div class="rf-bar'+(sp>=100?' done':'')+'"><i style="width:'+sp+'%"></i></div>'
+       +'<div style="margin-top:8px"><span class="rf-chip '+rs[0]+'">'+(r.reward_amount!=null?'₹'+esc(r.reward_amount)+' · ':'')+rs[1]+'</span></div>'
+       +(todo.length&&!r.reward_status?'<div class="dp-hint">'+esc(todo.join(" · "))+'</div>':'')+'</div>';}).join(""):'<div class="dp-card">Abhi koi referral nahi. Upar se link share karein!</div>';
+  }else{    /* naya SQL abhi nahi chala: purana view */
+    h+=d.referred.length?d.referred.map(function(r){return '<div class="rf-prog"><div class="row"><b>'+esc(r.name)+'</b>'+dpBadge(r.status==="blocked"?"suspended":r.status==="approved"?"approved":"pending")+'</div><div class="dp-hint">Register: '+dpDay(r.registered_at)+'<br>Approved products: <b>'+r.approved_products+'</b> · Milestone: '+(r.milestone_at?'✅ '+dpDay(r.milestone_at):'abhi nahi')+'</div></div>';}).join(""):'<div class="dp-card">Abhi koi referral nahi. Upar se link share karein!</div>';
+  }
+
+  h+='<div class="rf-sec">Rewards Wallet (Refer &amp; Earn + Growth Levels)</div><div class="dp-grid">'
+   +st("Available Balance",dpInr(w.available),1)+st("Pending",dpInr(w.pending))+st("Refer & Earn (₹"+rew+")",dpInr(w.milestone))+(Number(R.share_percent)>0?st(R.share_percent+"% Commission Share",dpInr(w.share)):"")+st("Adjustments",dpInr(w.adjustments))+st("Paid",dpInr(w.paid))+st("Total Earned",dpInr(w.total_earned),1)+st("Payout process me",dpInr(w.in_payout))+'</div>'
+   +'<div class="dp-card" style="margin-top:12px"><h3>Payout request</h3><div id="pm"></div><label class="dp-l" for="upi">Aapki UPI ID</label><input class="dp-in" id="upi" maxlength="60" placeholder="naam@bank"><button class="dp-btn gold" id="bPay">Available balance ('+dpInr(w.available)+') nikalein</button><div class="dp-hint">Kam se kam ₹'+esc(R.min_payout)+' available hona chahiye. "Paid" tabhi dikhega jab admin payment karke UTR/reference daal de.</div></div>';
+
+  h+='<div class="rf-sec">Referral Transactions</div>';
+  h+=d.transactions.length?d.transactions.map(function(x){
+    var k={milestone:"Refer & Earn reward (₹"+rew+")",share:R.share_percent+"% Commission share",adjustment:"Adjustment",upload_reward:"Growth Level reward"}[x.kind]||x.kind;
+    return '<div class="dp-card" style="padding:12px"><div style="display:flex;justify-content:space-between"><b>'+esc(k)+'</b><b>'+dpInr(x.amount)+'</b></div><div class="dp-hint">ID #'+x.id+' · '+dpDate(x.created_at)+(x.referred_name?' · '+esc(x.referred_name):'')+(x.order_id?' · Order #'+esc(x.order_id):'')+(x.note?'<br>'+esc(x.note):'')+'<br>'+dpBadge(x.status)+'</div></div>';}).join(""):'<div class="dp-card">Abhi koi transaction nahi.</div>';
+  h+='<div class="rf-sec">Payment History</div>';
   h+=d.payouts.length?d.payouts.map(function(p){return '<div class="dp-card" style="padding:12px"><div style="display:flex;justify-content:space-between"><b>'+dpInr(p.amount)+'</b>'+dpBadge(p.status==="processing"?"pending":p.status)+'</div><div class="dp-hint">#'+p.id+' · '+dpDate(p.created_at)+(p.status==="paid"?'<br>Paid: '+dpDate(p.paid_at)+' · Ref: <b>'+esc(p.txn_ref)+'</b>':'<br>Status: '+esc(p.status))+'</div></div>';}).join(""):'<div class="dp-card">Abhi koi payout nahi.</div>';
   body.innerHTML=h;
   document.getElementById("bPay").onclick=async function(){
