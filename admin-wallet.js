@@ -67,7 +67,7 @@
       +'<label class="dp-l" for="adA">Amount (₹)</label><input class="dp-in" id="adA" type="number" min="1" max="5000" step="0.01">'
       +'<label class="dp-l" for="adR">Wajah (zaroori)</label><input class="dp-in" id="adR" maxlength="200" placeholder="Jaise: delivery me deri ka compensation, ticket #123">'
       +'<button class="dp-btn gold" id="adGo" onclick="adminWlAdjust()">Confirm</button></div>'
-      +'<h4>Transactions</h4>'+txTable(tx);
+      +'<div style="margin:10px 0">'+btn("⬇️ Is customer ka PDF","adminWlUserPdf",[],"line")+'</div><h4>Transactions</h4>'+txTable(tx);
     return h;
   }
   window.adminWlAdjust=async function(){
@@ -91,14 +91,45 @@
     var F=[["all","All"],["credits","Credits"],["debits","Debits"],["cashback","Cashback"],["rewards","Rewards"],["referrals","Referrals"],["refunds","Refunds"],["admin","Admin adj."]];
     var r=await dpRpc("admin_wallet_txns",{p_user:null,p_filter:FILTER,p_limit:300});
     return '<div class="dp-pills" style="flex-wrap:wrap;gap:6px">'+F.map(function(f){return '<button style="flex:0 0 auto;padding:6px 10px" class="'+(f[0]===FILTER?"on":"")+'" onclick="adminWlFilter(\''+f[0]+'\')">'+f[1]+'</button>';}).join("")+'</div>'
-      +'<div style="margin:10px 0">'+btn("⬇️ CSV export (max 5000)","adminWlExport",[],"gold")+'</div>'+txTable(r);
+      +'<div style="margin:10px 0">'+btn("⬇️ PDF export (latest 2000)","adminWlExport",[],"gold")+'</div>'+txTable(r);
   }
   window.adminWlFilter=function(f){FILTER=f;draw();};
+  function loadScript(src){return new Promise(function(res,rej){var x=document.createElement("script");x.src=src;x.onload=res;x.onerror=function(){rej(new Error("PDF tool load nahi hua. Internet check karein."));};document.head.appendChild(x);});}
+  async function pdf(fileName,title,sub,r){
+    if(!(window.jspdf&&window.jspdf.jsPDF)){
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
+    }
+    var doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"pt",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+    var lat=function(v){return String(v==null?"":v).replace(/[^\x20-\x7E]/g,"?");};
+    var rs=function(n){return "Rs. "+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});};
+    doc.setFillColor(59,36,22);doc.rect(0,0,W,60,"F");
+    doc.setTextColor(240,189,80);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text("PS Mart - "+lat(title),36,28);
+    doc.setFontSize(10);doc.setTextColor(255,243,207);doc.setFont("helvetica","normal");doc.text(lat(sub),36,46);
+    doc.text("Generated: "+new Date().toLocaleString("en-IN")+"  |  Rows: "+r.length,W-36,46,{align:"right"});
+    var cr=0,db=0;r.forEach(function(x){if(x.status==="completed"||x.status==="reversed"){if(x.direction==="credit")cr+=Number(x.amount);else db+=Number(x.amount);}});
+    doc.setTextColor(59,36,22);doc.setFontSize(10);doc.text("Total credits: "+rs(cr)+"     Total debits: "+rs(db),36,80);
+    doc.autoTable({startY:90,head:[["Date","Txn ID","Customer","Type","Credit","Debit","Status","Order","Description"]],
+      body:r.map(function(x){var c=x.direction==="credit";return [new Date(x.created_at).toLocaleString("en-IN",{day:"2-digit",month:"short",year:"2-digit",hour:"2-digit",minute:"2-digit"}),lat(x.txn_code),lat(x.full_name||x.email||x.user_id),
+        lat(TYPES[x.txn_type]||x.txn_type)+" ("+lat(x.bucket)+")",c?rs(x.amount):"",c?"":rs(x.amount),lat(x.status),x.order_id||"",lat(x.description||"")];}),
+      styles:{fontSize:7,cellPadding:3,textColor:[59,36,22],overflow:"linebreak"},headStyles:{fillColor:[59,36,22],textColor:[240,189,80]},alternateRowStyles:{fillColor:[247,241,232]},
+      columnStyles:{0:{cellWidth:68},1:{cellWidth:72},4:{halign:"right",cellWidth:58,textColor:[27,122,47]},5:{halign:"right",cellWidth:58,textColor:[179,38,30]},7:{cellWidth:36}},margin:{left:36,right:36,bottom:34}});
+    var n=doc.internal.getNumberOfPages();
+    for(var p=1;p<=n;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(124,106,88);doc.text("Confidential - PS Mart admin report",36,H-14);doc.text("Page "+p+" of "+n,W-36,H-14,{align:"right"});}
+    doc.save(fileName);
+  }
   window.adminWlExport=async function(){
     try{
-      var r=await dpRpc("admin_wallet_txns",{p_user:null,p_filter:FILTER,p_limit:5000});
-      dl("ps-mart-wallet-transactions-"+FILTER+".csv",[["Txn ID","Customer ID","Name","Email","Type","Bucket","Credit/Debit","Amount","Status","Order","Campaign","Description","Balance after","By","Date"]]
-        .concat(r.map(function(x){return [x.txn_code,x.user_id,x.full_name,x.email,x.txn_type,x.bucket,x.direction,x.amount,x.status,x.order_id,x.campaign_id,x.description,x.balance_after,x.created_by,x.created_at];})));
+      var r=await dpRpc("admin_wallet_txns",{p_user:null,p_filter:FILTER,p_limit:2000});
+      if(!r.length)return alert("Export ke liye koi transaction nahi hai.");
+      await pdf("ps-mart-wallet-transactions-"+FILTER+".pdf","Wallet Transactions Report","Filter: "+FILTER+" (latest 2000 tak)",r);
+    }catch(e){err(e);}
+  };
+  window.adminWlUserPdf=async function(){
+    try{
+      var r=await dpRpc("admin_wallet_txns",{p_user:USER.id,p_filter:"all",p_limit:2000});
+      if(!r.length)return alert("Is customer ka koi transaction nahi hai.");
+      await pdf("wallet-statement-"+USER.id.slice(0,8)+".pdf","Customer Wallet Statement","Customer: "+USER.name+" ("+USER.id+")",r);
     }catch(e){err(e);}
   };
 

@@ -48,7 +48,7 @@
 <script src="app.js"></script>
 <script src="dp-common.js"></script>
 <script>
-var UID=null,S=null,R=null,FILTER="all",ROWS=[],PAGE=30,MORE=false;
+var UID=null,S=null,R=null,OP=null,FILTER="all",ROWS=[],PAGE=30,MORE=false;
 var TYPE={order_reward:["🏆","Order reward"],referral_reward:["🤝","Referral reward"],cashback:["💰","Cashback"],order_refund:["↩️","Order refund"],
   wallet_debit:["🛍️","Wallet payment"],wallet_credit:["➕","Wallet credit"],promo_bonus:["🎁","Promotional bonus"],admin_adjustment:["🛠️","PS Mart adjustment"],reward_reversal:["⚠️","Reward reversed"]};
 var FILTERS=[["all","All"],["credits","Credits"],["debits","Debits"],["cashback","Cashback"],["rewards","Rewards"],["referrals","Referrals"],["refunds","Refunds"]];
@@ -60,8 +60,8 @@ async function boot(){
   if(!au.data||!au.data.user){login();return;}
   UID=au.data.user.id;
   try{
-    var res=await Promise.all([dpRpc("wallet_summary"),dpRpc("customer_rewards_info").catch(function(){return null;})]);
-    S=res[0];R=res[1];
+    var res=await Promise.all([dpRpc("wallet_summary"),dpRpc("customer_rewards_info").catch(function(){return null;}),dpRpc("wallet_order_progress").catch(function(){return null;})]);
+    S=res[0];R=res[1];OP=res[2];
     if(S&&S.error)throw new Error(S.error);
     draw();await loadTx(true);
   }catch(e){document.getElementById("main").innerHTML='<div class="dp-msg bad">'+esc(e.message)+'</div><button class="dp-btn gold" onclick="location.reload()">Dobara try karein</button>';}
@@ -95,7 +95,22 @@ function progressHtml(){
     h+='<div class="w-bar"><i style="width:'+pct+'%"></i></div><div style="font-weight:700">'+n+'/'+esc(nx.orders_needed)+' orders · '+(nx.remaining===1?'Bas 1 order baaki':'Bas '+esc(nx.remaining)+' orders baaki')+'</div>'
      +'<div class="dp-hint">'+esc(nx.name)+': '+(nx.reward_type==="wallet"?dpInr(nx.amount)+' wallet me':esc(nx.gift_name||"Gift"))+'</div>';
   }else h+='<div class="w-bar"><i style="width:100%"></i></div><div style="font-weight:700">🎉 Aap sabse upar ke milestone par hain</div>';
-  h+='<div class="dp-hint">Sirf deliver ho chuke, bina cancel/return waale orders gine jaate hain. Reward apne aap wallet me aata hai.</div></div>';
+  h+='<div class="dp-hint">Sirf poore deliver ho chuke, bina cancel/return waale orders gine jaate hain. Reward apne aap wallet me aata hai.</div>'+orderBreakdown()+'</div>';
+  return h;
+}
+
+var WHY={counted:["✅","Gina gaya"],hold:["⏳","Hold period me"],in_progress:["📦","Abhi poora deliver nahi hua"],cancelled:["❌","Cancel hua, nahi ginta"],
+  before_start:["⛔","Rewards Club shuru hone se pehle ka order"],below_min:["⛔","Minimum order value se kam"],return:["↩️","Return request hui, nahi ginta"]};
+function orderBreakdown(){
+  if(!OP||OP.error||!OP.orders)return "";
+  if(!OP.orders.length)return '<div class="dp-hint" style="margin-top:8px">Abhi koi order nahi hai. Pehla order deliver hote hi progress shuru hogi.</div>';
+  var h='<div style="margin-top:10px;font-size:13px;font-weight:700;color:#3B2416">✅ Gine gaye: '+esc(OP.counted)+' · ⏳ Hold me: '+esc(OP.hold)+' · 📦 Deliver baaki: '+esc(OP.progress)+' · ❌ Nahi ginte: '+esc(OP.excluded)+'</div>';
+  h+='<details style="margin-top:6px"><summary style="cursor:pointer;color:#C9922E;font-weight:700;font-size:13px">Har order ki sthiti dekhein</summary>'
+   +OP.orders.map(function(o){var w=WHY[o.reason]||["•",o.reason];
+     var extra=o.reason==="hold"&&o.days_left?' ('+esc(o.days_left)+' din baaki)':'';
+     return '<div style="padding:6px 0;border-bottom:1px solid #eee3cc;font-size:13px">'+w[0]+' Order #'+esc(o.order_id)+' · '+dpInr(o.amount)+' · '+esc(w[1])+extra+'</div>';}).join("")
+   +'</details>'
+   +'<div class="dp-hint" style="margin-top:6px">Rule: order tab gina jata hai jab uske saare seller parts delivered hon aur '+esc(OP.hold_days)+' din ka hold period nikal jaye'+(Number(OP.min_order)>0?', aur order '+dpInr(OP.min_order)+' ya zyada ho':'')+'.</div>';
   return h;
 }
 
