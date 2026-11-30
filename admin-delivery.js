@@ -1,7 +1,7 @@
 /* PS Mart Admin - Delivery Management (naya file). Saare kaam server RPC se hote hain; har RPC admin check karta hai. */
 (function(){
   var root=null,TAB="req",PARTNERS=[];
-  var TABS=[["req","📝 Registration"],["part","👥 Partners"],["assign","🧾 Assign"],["mon","📡 Monitoring"],["earn","💵 Earnings"],["pay","💸 Weekly Payout"],["set","⚙️ Rates"],["audit","🔍 Audit"]];
+  var TABS=[["req","📝 Registration"],["part","👥 Partners"],["assign","🧾 Assign"],["mon","📡 Monitoring"],["earn","💵 Earnings"],["wd","🏧 Withdrawals"],["pay","💸 Weekly Payout"],["set","⚙️ Rates"],["audit","🔍 Audit"]];
   var E=dpEsc;
   function tbl(head,rows){return '<div class="dp-scroll"><table class="dp-table"><thead><tr>'+head.map(function(h){return '<th>'+E(h)+'</th>';}).join("")+'</tr></thead><tbody>'+(rows.length?rows.join(""):'<tr><td colspan="'+head.length+'">Kuch nahi mila</td></tr>')+'</tbody></table></div>';}
   function btn(t,fn,cls,args){var call=args?fn+"("+args.map(function(a){return E(JSON.stringify(a));}).join(",")+")":fn;return '<button class="dp-btn sm '+(cls||"")+'" onclick="'+call+'">'+E(t)+'</button>';}
@@ -20,7 +20,7 @@
     var body=document.getElementById("dpBody");if(!body)return;
     try{
       PARTNERS=await dpRpc("admin_dp_list",{p_status:null});
-      body.innerHTML=await ({req:vReq,part:vPart,assign:vAssign,mon:vMon,earn:vEarn,pay:vPay,set:vSet,audit:vAudit}[TAB])();
+      body.innerHTML=await ({req:vReq,part:vPart,assign:vAssign,mon:vMon,earn:vEarn,wd:vWd,pay:vPay,set:vSet,audit:vAudit}[TAB])();
     }catch(e){body.innerHTML='<div class="dp-msg bad">'+E(friendly(e.message))+'</div>';}
   }
   function friendly(m){
@@ -121,6 +121,29 @@
       await dpRpc("admin_dp_create_payout",{p_person:pid,p_start:s,p_end:e});alert("Payout record ban gaya (Pending).");adminDpTab("pay");
     }catch(x){err(x);}
   };
+
+
+  /* ---- Withdrawal requests (partner ne "Paise nikalein" dabaya) ---- */
+  async function vWd(){
+    var r=await dpRpc("admin_dp_withdrawals");
+    return '<h3>Withdrawal Requests</h3><div class="dp-hint">Approve dabane par is partner ki saari eligible kamayi ka payout record (Pending) ban jata hai. Phir paisa bhej kar "Weekly Payout" tab me UTR ke saath Mark Paid karein.</div>'
+    +tbl(["#","Partner","Amount (request ke waqt)","Status","Date","Action"],r.map(function(w){return '<tr><td>'+w.id+'</td><td><b>'+E(w.full_name||"—")+'</b><br>'+E(w.partner_code||"")+'</td><td>'+dpInr(w.amount)+'</td><td>'+E(w.status)+(w.admin_note?'<br><small>'+E(w.admin_note)+'</small>':'')+'</td><td>'+dpDate(w.requested_at)+'</td><td>'+(w.status==="pending"?btn("Approve","adminDpWdOk","green",[w.id,w.partner_code])+btn("Reject","adminDpWdNo","red",[w.id]):"")+'</td></tr>';}));
+  }
+  window.adminDpWdOk=async function(id,code){
+    var p=PARTNERS.find(function(x){return x.partner_code===code;});
+    if(!p)return alert("Partner nahi mila. Partners tab check karein.");
+    try{
+      var b=await dpRpc("admin_dp_bank",{p_id:p.id});
+      if(!b.added)return alert("Is partner ki bank details add nahi hain. Reject karke bata dein.");
+      var e=ymd(new Date(Date.now()+5.5*3600*1000)),el=await dpRpc("admin_dp_eligible",{p_person:p.id,p_start:"2020-01-01",p_end:e});
+      if(!Number(el.amount))return alert("Abhi eligible kamayi nahi hai. Reject kar dein.");
+      if(!confirm("Partner: "+p.full_name+"\nPayout: "+dpInr(el.amount)+" ("+el.count+" entries)\n\nAccount: "+b.account_name+"\nNumber: "+b.account_number+"\nIFSC: "+b.ifsc+(b.upi_id?"\nUPI: "+b.upi_id:"")+"\n\nOK = Approve karke payout record banayein"))return;
+      await dpRpc("admin_dp_create_payout",{p_person:p.id,p_start:"2020-01-01",p_end:e});
+      await dpRpc("admin_dp_withdraw_decide",{p_id:id,p_action:"approved",p_note:"Payout record ban gaya"});
+      alert("Approve ho gaya. Ab paisa bhejkar Weekly Payout tab me Mark Paid karein.");adminDpTab("pay");
+    }catch(x){err(x);}
+  };
+  window.adminDpWdNo=function(id){var n=prompt("Reject karne ki wajah (partner ko dikhegi):");if(n===null)return;act(function(){return dpRpc("admin_dp_withdraw_decide",{p_id:id,p_action:"rejected",p_note:n});});};
 
   /* ---- Weekly payout ---- */
   async function vPay(){

@@ -90,6 +90,7 @@ async function vHome(){
   +st("Total",d.total_deliveries)+st("Aaj",d.today_deliveries)+st("Is hafte",d.week_deliveries)+st("Baaki (active)",d.active_deliveries)+'</div>'
   +'<h3 style="font-family:Georgia,serif;margin:16px 0 8px">Kamayi</h3><div class="dp-grid">'
   +st("Total Earnings",dpInr(d.total_earnings),1)+st("Aaj",dpInr(d.today_earnings))+st("Is hafte",dpInr(d.week_earnings))+st("Pending Payment",dpInr(d.pending_payment),1)+st("Total Paid",dpInr(d.total_paid))+st("Incentives",dpInr(d.incentives))+'</div>'
+  +(Number(d.pending_payment)>=100?'<button class="dp-btn gold" style="margin-top:12px" onclick="go(\'pay\')">💸 Paise nikalein</button>':'')
   +'<div class="dp-card" style="margin-top:12px"><small>Agla payout period</small><br><b>'+dpDay(d.next_payout_period.start)+' – '+dpDay(d.next_payout_period.end)+'</b></div>';
 }
 function st(l,v,g){return '<div class="dp-stat'+(g?' gold':'')+'"><small>'+dpEsc(l)+'</small><b>'+dpEsc(v)+'</b></div>';}
@@ -209,12 +210,31 @@ async function vPay(){
   var d=await dpRpc("dp_dashboard");
   var r=await supabaseClient.from("delivery_payouts").select("id,period_start,period_end,amount,status,txn_ref,paid_at,created_at").order("id",{ascending:false}).limit(100);
   var rows=r.data||[];
+  var wds=[];try{wds=await dpRpc("dp_my_withdrawals")||[];}catch(_){}
+  var pend=wds.find(function(w){return w.status==="pending";});
   var h='<div class="dp-grid">'+st("Pending Payment",dpInr(d.pending_payment),1)+st("Total Paid",dpInr(d.total_paid))+'</div>'
   +'<div class="dp-card" style="margin-top:12px"><small>Agla payout period (weekly)</small><br><b>'+dpDay(d.next_payout_period.start)+' – '+dpDay(d.next_payout_period.end)+'</b></div>'
+  +'<div class="dp-card" style="margin-top:12px"><h3 style="margin:0 0 6px">💸 Paise nikalein (Withdraw)</h3>'
+  +'<div class="dp-hint">Available: <b>'+dpInr(d.pending_payment)+'</b>. Request bhejne par admin check karke aapke saved bank/UPI me paisa bhejega. Kam se kam ₹100 chahiye aur bank details Profile me save honi chahiye.</div><div id="wdMsg"></div>'
+  +(pend?'<div class="dp-msg info">Aapki ₹'+Number(pend.amount).toLocaleString("en-IN")+' ki request pending hai.</div><button class="dp-btn" onclick="wdCancel('+pend.id+')">Request wapas lein</button>'
+        :'<button class="dp-btn gold" onclick="wdRequest()">Withdrawal request bhejein</button>')
+  +(wds.length?'<h4 style="margin:14px 0 6px">Meri requests</h4>'+wds.map(function(w){return '<div class="dp-kv"><b>'+dpInr(w.amount)+' · '+({pending:"Pending",approved:"Approved - payout process me",rejected:"Reject hui",cancelled:"Wapas li"}[w.status]||dpEsc(w.status))+'</b>'+dpDate(w.requested_at)+(w.admin_note?' · '+dpEsc(w.admin_note):'')+'</div>';}).join(""):'')
+  +'</div>'
   +'<h3 style="font-family:Georgia,serif;margin:16px 0 8px">Payment History</h3>';
   if(!rows.length)h+='<div class="dp-card">Abhi koi payout nahi hua.</div>';
   rows.forEach(function(p){h+='<div class="dp-card" style="padding:12px"><div style="display:flex;justify-content:space-between"><b>'+dpInr(p.amount)+'</b>'+dpBadge(p.status)+'</div><div class="dp-hint">Period: '+dpDay(p.period_start)+' – '+dpDay(p.period_end)+'</div>'+(p.status==="paid"?'<div class="dp-hint">Paid: '+dpDate(p.paid_at)+'<br>Reference: <b>'+dpEsc(p.txn_ref)+'</b></div>':'<div class="dp-hint">Payment process ho raha hai. Paid tabhi dikhega jab admin transaction reference save karega.</div>')+'</div>';});
   main.innerHTML=h;
+}
+
+
+async function wdRequest(){
+  if(!confirm("Apni available kamayi ki withdrawal request bhejni hai?"))return;
+  try{await dpRpc("dp_request_withdrawal");await vPay();dpMsg("wdMsg","Request bhej di gayi. Admin check karke payout karega.","ok");}
+  catch(e){var m=String(e.message||e);if(/could not find the function|schema cache/i.test(m))m="Withdrawal ka SQL abhi run nahi hua (DELIVERY-WITHDRAW.sql).";dpMsg("wdMsg",m,"bad");}
+}
+async function wdCancel(id){
+  if(!confirm("Request wapas leni hai?"))return;
+  try{await dpRpc("dp_cancel_withdrawal",{p_id:id});await vPay();}catch(e){dpMsg("wdMsg",e.message,"bad");}
 }
 
 /* ---------- Profile ---------- */
