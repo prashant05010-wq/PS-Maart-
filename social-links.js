@@ -18,23 +18,26 @@
     var s=document.createElement("style");s.id="psSocialCss";
     s.textContent=".ps-social{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 12px}"
     +".ps-social small{width:100%;text-align:center;color:#bfae93;font-size:12px;letter-spacing:.3px}"
-    +".ps-social a{display:inline-flex!important;align-items:center;justify-content:center;width:38px;height:38px;margin:0!important;border-radius:50%;"
+    +".ps-social .ps-soc{display:inline-flex!important;align-items:center;justify-content:center;width:38px;height:38px;margin:0!important;border-radius:50%;"
     +"background:#000;color:#fff!important;border:1.5px solid #C9922E;text-decoration:none!important;transition:background .2s,color .2s,transform .2s}"
-    +".ps-social a svg{width:20px;height:20px;display:block}"
-    +".ps-social a:hover,.ps-social a:focus-visible{background:#C9922E;color:#000!important;transform:translateY(-2px)}";
+    +".ps-social .ps-soc svg{width:20px;height:20px;display:block}"
+    +".ps-social a.ps-soc:hover,.ps-social a.ps-soc:focus-visible{background:#C9922E;color:#000!important;transform:translateY(-2px)}"
+    +".ps-social .ps-soc.off{opacity:.5;cursor:default}";
     document.head.appendChild(s);
   }
   function build(links){
-    var keys=Object.keys(NAMES).filter(function(k){var u=links&&links[k];return u&&OK[k].test(u);});
-    if(!keys.length)return;
+    links=links||{};
     var host=document.querySelector(".footer-bottom")||document.querySelector("footer");
     if(!host||host.querySelector(".ps-social"))return;
     css();
     var box=document.createElement("div");box.className="ps-social";
     var lab=document.createElement("small");lab.textContent="Follow PS Mart";box.appendChild(lab);
-    keys.forEach(function(k){
-      var a=document.createElement("a");a.href=links[k];a.target="_blank";a.rel="noopener noreferrer";
-      a.setAttribute("aria-label","PS Mart on "+NAMES[k]);a.title=NAMES[k];a.innerHTML=ICONS[k];box.appendChild(a);
+    Object.keys(NAMES).forEach(function(k){
+      var u=links[k],live=u&&OK[k].test(u),a=document.createElement(live?"a":"span");
+      a.className="ps-soc";a.innerHTML=ICONS[k];a.title=NAMES[k]+(live?"":" - coming soon");
+      if(live){a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","PS Mart on "+NAMES[k]);}
+      else{a.setAttribute("aria-label",NAMES[k]+" coming soon");a.setAttribute("aria-disabled","true");a.classList.add("off");}
+      box.appendChild(a);
     });
     host.insertBefore(box,host.firstChild);
   }
@@ -43,8 +46,8 @@
     if(c&&Date.now()-c.t<300000){build(c.l);return;}
     fetch(URL_+"/rest/v1/rpc/get_social_links",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:"{}"})
       .then(function(r){return r.ok?r.json():null;})
-      .then(function(l){if(l&&typeof l==="object"){try{sessionStorage.setItem(CK,JSON.stringify({t:Date.now(),l:l}));}catch(_){}build(l);}})
-      .catch(function(){});
+      .then(function(l){if(l&&typeof l==="object"){try{sessionStorage.setItem(CK,JSON.stringify({t:Date.now(),l:l}));}catch(_){}build(l);}else build({});})
+      .catch(function(){build({});});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 })();
