@@ -199,6 +199,8 @@ input{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px;width:
 
     <button class="tab" onclick="showSection('commissionSection',this);adminCmInit()">💹 Commission</button>
 
+    <button class="tab" onclick="showSection('socialSection',this);adminSocInit()">🔗 Social Links</button>
+
     <button class="tab" onclick="showSection('referralSection',this);adminRefInit()">🤝 Referral</button>
 
     <button class="tab" onclick="showSection('rewardsSection',this);adminCrInit()">🎁 Customer Rewards</button>
@@ -404,6 +406,11 @@ input{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px;width:
 
 
   <!-- ================= DELIVERY MANAGEMENT ================= -->
+  <div id="socialSection" class="section hidden">
+    <h2>🔗 Social Links</h2>
+    <div id="socRoot">Loading...</div>
+  </div>
+
   <div id="commissionSection" class="section hidden">
     <h2>💹 Commission Management</h2>
     <div id="cmRoot">Loading...</div>
@@ -2579,6 +2586,7 @@ async function sendGiftCardToCustomer() {
 <script src="dp-common.js"></script>
 <script src="admin-delivery.js"></script>
 <script src="admin-commission.js"></script>
+<script src="admin-social.js"></script>
 <script src="admin-rewards.js"></script>
 <script src="admin-seller-rewards.js"></script>
 <script src="admin-coupons.js"></script>

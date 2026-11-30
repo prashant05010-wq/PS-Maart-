@@ -349,17 +349,10 @@ h2::after{content:"";display:block;width:64px;height:3px;background:var(--ggrad)
   var p=document.getElementById("cPhone"); p.textContent=c.phone||""; p.href="tel:"+(c.phoneLink||"");
   document.getElementById("cLoc").textContent=c.location||"";
 
-  /* social (sirf wahi dikhte hain jinka link bhara hai, aur sirf https links) */
-  var names={instagram:"Instagram",facebook:"Facebook",youtube:"YouTube",x:"X",linkedin:"LinkedIn"};
-  var s=document.getElementById("social"), any=false;
-  Object.keys(names).forEach(function(k){
-    var u=(B.social||{})[k];
-    if(u && /^https:\/\//i.test(u)){
-      var a=el("a",null,names[k]); a.href=u; a.rel="noopener"; a.target="_blank"; s.appendChild(a); any=true;
-    }
-  });
-  if(!any) s.style.display="none";
+  /* social links ab admin dashboard > Social Links se aate hain (social-links.js) */
+  var sb=document.getElementById("social"); if(sb) sb.style.display="none";
 })();
 </script>
+<script src="social-links.js" defer></script>
 </body>
 </html>
