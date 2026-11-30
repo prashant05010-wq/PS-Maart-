@@ -1,7 +1,7 @@
 /* PS Mart Admin - Delivery Management (naya file). Saare kaam server RPC se hote hain; har RPC admin check karta hai. */
 (function(){
   var root=null,TAB="req",PARTNERS=[];
-  var TABS=[["req","📝 Registration"],["part","👥 Partners"],["assign","🧾 Assign"],["mon","📡 Monitoring"],["earn","💵 Earnings"],["wd","🏧 Withdrawals"],["pay","💸 Weekly Payout"],["set","⚙️ Rates"],["audit","🔍 Audit"]];
+  var TABS=[["req","📝 Registration"],["part","👥 Partners"],["assign","🧾 Assign"],["auto","🤖 Auto Assign"],["mon","📡 Monitoring"],["earn","💵 Earnings"],["wd","🏧 Withdrawals"],["pay","💸 Weekly Payout"],["set","⚙️ Rates"],["audit","🔍 Audit"]];
   var E=dpEsc;
   function tbl(head,rows){return '<div class="dp-scroll"><table class="dp-table"><thead><tr>'+head.map(function(h){return '<th>'+E(h)+'</th>';}).join("")+'</tr></thead><tbody>'+(rows.length?rows.join(""):'<tr><td colspan="'+head.length+'">Kuch nahi mila</td></tr>')+'</tbody></table></div>';}
   function btn(t,fn,cls,args){var call=args?fn+"("+args.map(function(a){return E(JSON.stringify(a));}).join(",")+")":fn;return '<button class="dp-btn sm '+(cls||"")+'" onclick="'+call+'">'+E(t)+'</button>';}
@@ -20,7 +20,7 @@
     var body=document.getElementById("dpBody");if(!body)return;
     try{
       PARTNERS=await dpRpc("admin_dp_list",{p_status:null});
-      body.innerHTML=await ({req:vReq,part:vPart,assign:vAssign,mon:vMon,earn:vEarn,wd:vWd,pay:vPay,set:vSet,audit:vAudit}[TAB])();
+      body.innerHTML=await ({req:vReq,part:vPart,assign:vAssign,auto:vAuto,mon:vMon,earn:vEarn,wd:vWd,pay:vPay,set:vSet,audit:vAudit}[TAB])();
     }catch(e){body.innerHTML='<div class="dp-msg bad">'+E(friendly(e.message))+'</div>';}
   }
   function friendly(m){
@@ -86,6 +86,32 @@
     var d=prompt("Nayi delivery date/time (YYYY-MM-DD HH:MM, IST):",ymd(new Date(Date.now()+86400000))+" 11:00");if(!d)return;
     var t=new Date(d.replace(" ","T")+":00+05:30");if(isNaN(t))return alert("Date galat hai");
     var n=prompt("Note (optional):")||"";act(function(){return dpRpc("admin_dp_reschedule",{p_assignment_id:aid,p_when:t.toISOString(),p_note:n});});
+  };
+
+
+  /* ---- Auto Assign (admin ke bina order apne aap partner ko; admin jab chahe rok sakta hai) ---- */
+  async function vAuto(){
+    var g=await dpRpc("admin_dp_auto_get"),on=!!g.enabled;
+    return '<h3>🤖 Auto Assign</h3><div class="dp-card" style="max-width:560px"><div style="font-size:18px"><b>Abhi: '+(on?'🟢 ON':'🔴 OFF')+'</b></div>'
+    +'<div class="dp-hint">ON hone par seller ka label/QR banate hi order sabse kam active deliveries wale approved PS Mart partner ko apne aap assign ho jata hai. OFF karte hi auto-assign ruk jata hai. Admin ka Assign tab hamesha kaam karta hai.</div>'
+    +(on?btn("Auto Assign OFF karein","adminDpAutoSet","red",[false]):btn("Auto Assign ON karein","adminDpAutoSet","green",[true]))+' '
+    +(on?btn("Abhi ready orders assign karein","adminDpAutoRun","gold"):"")+'</div>'
+    +'<h4 style="margin-top:18px">⏸️ Hold (in par auto-assign nahi hoga, aap khud assign karenge)</h4>'
+    +tbl(["Type","Kis par","Note","Action"],(g.holds||[]).map(function(h){return '<tr><td>'+E({product:"Product",seller:"Seller",order:"Order"}[h.kind]||h.kind)+'</td><td>'+E(h.label||"")+'<br><small>'+E(h.ref)+'</small></td><td>'+E(h.note||"")+'</td><td>'+btn("Hold hatayein","adminDpAutoUnhold","red",[h.id])+'</td></tr>';}))
+    +'<div class="dp-card" style="max-width:560px;margin-top:12px"><h4 style="margin:0 0 6px">Naya hold lagayein</h4>'
+    +'<select class="dp-in" id="ahK"><option value="product">Product (Product ID)</option><option value="seller">Seller (seller ki user ID)</option><option value="order">Order (seller order ID, Assign tab me #ke baad ka number)</option></select>'
+    +'<input class="dp-in" id="ahR" placeholder="ID likhein" style="margin-top:8px"><input class="dp-in" id="ahN" placeholder="Note (optional)" maxlength="120" style="margin-top:8px">'
+    +'<div style="margin-top:10px">'+btn("Hold lagayein","adminDpAutoHold","gold")+'</div></div>'
+    +'<h4 style="margin-top:18px">Auto-assign ka record (last 30)</h4>'
+    +tbl(["Time","Order","Result"],(g.log||[]).map(function(l){return '<tr><td>'+dpDate(l.created_at)+'</td><td>#'+E(l.seller_order_id||"")+'</td><td>'+E(l.result||"")+'</td></tr>';}));
+  }
+  window.adminDpAutoSet=function(on){if(!confirm(on?"Auto Assign ON karna hai?":"Auto Assign OFF karna hai?"))return;act(function(){return dpRpc("admin_dp_auto_set",{p_enabled:on});});};
+  window.adminDpAutoHold=function(){var k=document.getElementById("ahK").value,r=document.getElementById("ahR").value,n=document.getElementById("ahN").value;act(function(){return dpRpc("admin_dp_auto_hold",{p_kind:k,p_ref:r,p_note:n});});};
+  window.adminDpAutoUnhold=function(id){act(function(){return dpRpc("admin_dp_auto_unhold",{p_id:id});});};
+  window.adminDpAutoRun=async function(){
+    try{var r=await dpRpc("admin_dp_auto_run");
+      alert("Assign hue: "+Number(r.assigned||0)+"\nHold me: "+Number(r.held||0)+"\nPartner nahi mila: "+Number(r.no_partner||0)+((r.errors&&r.errors.length)?"\n\nErrors:\n"+r.errors.join("\n"):"\n\nKoi error nahi"));
+    }catch(e){err(e);}draw();
   };
 
   /* ---- Monitoring ---- */
