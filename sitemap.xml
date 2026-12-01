@@ -1,72 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/about.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/products.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/products.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/seller-register.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/seller-register.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/coupons.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/coupons.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/gift-cards.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/gift-cards.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/contact.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/help-center.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/contact.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/terms.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/help-center.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/terms.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/policies.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/policies.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/privacy-center.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/privacy-center.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/seller-agreement.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/seller-agreement.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/grievance-policy.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/grievance-policy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://prashant05010-wq.github.io/PS-Mart-/return-refund-policy.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/return-refund-policy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
