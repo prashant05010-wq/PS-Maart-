@@ -1,4 +1,4 @@
-/* PS Mart - home-extra.js : home aur products page ki sajawat (sirf CSS aur discount tag, koi data nahi badalta). */
+/* PS Maart - home-extra.js : home aur products page ki sajawat (sirf CSS aur discount tag, koi data nahi badalta). */
 (function () {
   var css = [
     "body .home-product-grid .product,body .products .product{box-shadow:0 2px 12px rgba(59,36,22,.07);transition:transform .2s,box-shadow .2s,border-color .2s}",

@@ -1,4 +1,4 @@
-/* PS Mart - Admin: Seller KYC verify + TCS/TDS report. Har kaam server RPC (admin_kyc_*, admin_tax_*) se. dp-common.js zaruri. */
+/* PS Maart - Admin: Seller KYC verify + TCS/TDS report. Har kaam server RPC (admin_kyc_*, admin_tax_*) se. dp-common.js zaruri. */
 (function(){
   var ROOT, FILTER="pending", SEARCH="";
   function e(v){return dpEsc(v);}

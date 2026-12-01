@@ -1,4 +1,4 @@
-/* PS Mart - Admin: Seller Rewards (Founding Seller Program).
+/* PS Maart - Admin: Seller Rewards (Founding Seller Program).
    Koi secret key nahi. Har kaam server RPC (admin_sr_*) karta hai jo admin check karta hai. dp-common.js zaruri. */
 (function(){
   var ROOT, S=null, FILTER="", SEARCH="";

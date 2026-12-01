@@ -11,7 +11,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Delivery Confirm | PS Mart</title>
+<title>Delivery Confirm | PS Maart</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f6f1e7;color:#2a1a0e;font-family:Inter,"Segoe UI",Arial,sans-serif}
@@ -40,7 +40,7 @@ button:disabled{opacity:.6}
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
-<header>🚚 PS Mart Delivery</header>
+<header>🚚 PS Maart Delivery</header>
 <div class="box" id="box"><div class="card">Loading...</div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -67,7 +67,7 @@ async function loadDelivery(){
 function draw(d){
   var items=(d.items||[]).map(function(i){return esc(i.name||"Product")+" × "+Number(i.qty||1);}).join("<br>");
   var html='<div class="card"><h3>Order #'+esc(d.order_id)+'</h3>'
-    +'<div class="row"><b>Bhejne wala:</b> '+esc(d.shop_name||"PS Mart Seller")+'</div>'
+    +'<div class="row"><b>Bhejne wala:</b> '+esc(d.shop_name||"PS Maart Seller")+'</div>'
     +'<div class="row"><b>Saaman:</b><br>'+(items||"—")+'</div>'
     +'<div class="row"><b>👤 Customer:</b> '+esc(d.customer_name||"Customer")+'</div>'
     +(d.customer_phone?'<div class="row"><a href="tel:'+esc(String(d.customer_phone).replace(/[^\d+]/g,""))+'" style="display:inline-block;background:#43250f;color:#f0bd50;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700">📞 Call: '+esc(d.customer_phone)+'</a></div>':'<div class="row" style="color:#c62828">📞 Customer ka phone number nahi mila</div>')

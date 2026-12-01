@@ -1,4 +1,4 @@
-/* PS Mart dashboards ka premium look (customer profile, seller, admin, delivery). Sirf dikhawat: layout, data aur buttons ka kaam nahi badalta. */
+/* PS Maart dashboards ka premium look (customer profile, seller, admin, delivery). Sirf dikhawat: layout, data aur buttons ka kaam nahi badalta. */
 .card,.stat,.dp-card,.dp-stat{border:1px solid #e6dac3;border-radius:16px;box-shadow:0 6px 18px rgba(59,36,22,.08);transition:transform .2s,box-shadow .2s}
 .tab,.btn,.save-btn,.profile-btn,button.gold,.dp-btn,.refresh,.btn-sm{transition:transform .15s,box-shadow .2s,background .2s}
 .tab:active,.btn:active,.save-btn:active,.profile-btn:active,button.gold:active,.dp-btn:active,.btn-sm:active{transform:scale(.96)}

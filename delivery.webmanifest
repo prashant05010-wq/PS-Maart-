@@ -1,7 +1,7 @@
 {
-  "name": "PS Mart Delivery",
+  "name": "PS Maart Delivery",
   "short_name": "PS Delivery",
-  "description": "PS Mart delivery partners ke liye: parcel QR scan, OTP se delivery, kamayi aur payout.",
+  "description": "PS Maart delivery partners ke liye: parcel QR scan, OTP se delivery, kamayi aur payout.",
   "id": "psmart-delivery",
   "start_url": "delivery-dashboard.html",
   "scope": "./",

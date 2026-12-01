@@ -1,5 +1,5 @@
 /* =========================
-   PS MART + SUPABASE
+   PS MAART + SUPABASE
 ========================= */
 
 const SUPABASE_URL = "https://nctscffhnztscczjxhat.supabase.co";
@@ -463,7 +463,7 @@ function card(p) {
       <!-- SELLER -->
 
       <small>
-        PS Mart Seller
+        PS Maart Seller
       </small>
 
 
@@ -1028,7 +1028,7 @@ async function detail() {
       <div class="detail-info">
 
         <small>
-          PS Mart Seller
+          PS Maart Seller
         </small>
 
         <h1>
@@ -1084,7 +1084,7 @@ async function detail() {
           </h3>
 
           <div class="offer">
-            🏷️ Special price available on PS Mart
+            🏷️ Special price available on PS Maart
           </div>
 
           <div class="offer">
@@ -1160,7 +1160,7 @@ async function detail() {
 
           ${
             psEsc(p.description ||
-            "Premium quality product available on PS Mart.")
+            "Premium quality product available on PS Maart.")
           }
 
         </p>
@@ -1247,7 +1247,7 @@ async function detail() {
 
         <tr>
           <td>Seller</td>
-          <td>PS Mart Seller</td>
+          <td>PS Maart Seller</td>
         </tr>
         ${psExtraSpecRows(p)}
 
@@ -1265,7 +1265,7 @@ async function detail() {
       <div class="seller-box">
 
         <h3>
-          🏪 PS Mart Seller
+          🏪 PS Maart Seller
         </h3>
 
         <p>
@@ -1777,7 +1777,7 @@ async function renderCart() {
 }
 
 /* =========================
-   PS MART COUPON SYSTEM
+   PS MAART COUPON SYSTEM
 ========================= */
 
 let appliedCoupon = null;

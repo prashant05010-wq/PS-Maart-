@@ -1,4 +1,4 @@
-/* PS Mart Admin - Social Links (Facebook / Instagram / YouTube / X). Sirf admin; server RPC admin check karta hai. */
+/* PS Maart Admin - Social Links (Facebook / Instagram / YouTube / X). Sirf admin; server RPC admin check karta hai. */
 (function(){
   var E=dpEsc,F=[["facebook","Facebook","https://www.facebook.com/aapka-page"],["instagram","Instagram","https://www.instagram.com/aapka_id"],
                  ["youtube","YouTube","https://www.youtube.com/@aapka-channel"],["x","X (Twitter)","https://x.com/aapka_id"]];

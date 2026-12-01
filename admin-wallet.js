@@ -1,4 +1,4 @@
-/* PS Mart Admin - Customer Wallet. Har kaam server RPC se; har RPC server par is_admin() check karta hai. */
+/* PS Maart Admin - Customer Wallet. Har kaam server RPC se; har RPC server par is_admin() check karta hai. */
 (function(){
   var E=dpEsc,T="ov",SEARCH="",USER=null,FILTER="all",ADJ_KEY=null,CATS=null,EDIT=null;
   var TABS=[["ov","📊 Overview"],["wl","👛 Wallets"],["tx","🧾 Transactions"],["cb","💰 Cashback"]];
@@ -104,7 +104,7 @@
     var lat=function(v){return String(v==null?"":v).replace(/[^\x20-\x7E]/g,"?");};
     var rs=function(n){return "Rs. "+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});};
     doc.setFillColor(59,36,22);doc.rect(0,0,W,60,"F");
-    doc.setTextColor(240,189,80);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text("PS Mart - "+lat(title),36,28);
+    doc.setTextColor(240,189,80);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text("PS Maart - "+lat(title),36,28);
     doc.setFontSize(10);doc.setTextColor(255,243,207);doc.setFont("helvetica","normal");doc.text(lat(sub),36,46);
     doc.text("Generated: "+new Date().toLocaleString("en-IN")+"  |  Rows: "+r.length,W-36,46,{align:"right"});
     var cr=0,db=0;r.forEach(function(x){if(x.status==="completed"||x.status==="reversed"){if(x.direction==="credit")cr+=Number(x.amount);else db+=Number(x.amount);}});
@@ -115,7 +115,7 @@
       styles:{fontSize:7,cellPadding:3,textColor:[59,36,22],overflow:"linebreak"},headStyles:{fillColor:[59,36,22],textColor:[240,189,80]},alternateRowStyles:{fillColor:[247,241,232]},
       columnStyles:{0:{cellWidth:68},1:{cellWidth:72},4:{halign:"right",cellWidth:58,textColor:[27,122,47]},5:{halign:"right",cellWidth:58,textColor:[179,38,30]},7:{cellWidth:36}},margin:{left:36,right:36,bottom:34}});
     var n=doc.internal.getNumberOfPages();
-    for(var p=1;p<=n;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(124,106,88);doc.text("Confidential - PS Mart admin report",36,H-14);doc.text("Page "+p+" of "+n,W-36,H-14,{align:"right"});}
+    for(var p=1;p<=n;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(124,106,88);doc.text("Confidential - PS Maart admin report",36,H-14);doc.text("Page "+p+" of "+n,W-36,H-14,{align:"right"});}
     doc.save(fileName);
   }
   window.adminWlExport=async function(){

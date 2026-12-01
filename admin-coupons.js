@@ -1,4 +1,4 @@
-/* PS Mart - Admin: Coupons (list / add / edit / DELETE). Har kaam server RPC (admin_coupon*) se, jo admin check karta hai. dp-common.js zaruri. */
+/* PS Maart - Admin: Coupons (list / add / edit / DELETE). Har kaam server RPC (admin_coupon*) se, jo admin check karta hai. dp-common.js zaruri. */
 (function(){
   var ROOT, LIST=[], EDIT=null;
   function e(v){return dpEsc(v);}

@@ -1,4 +1,4 @@
-/* PS Mart Admin - Seller ki product delete requests. Faisla server function admin_decide_product_delete se hota hai
+/* PS Maart Admin - Seller ki product delete requests. Faisla server function admin_decide_product_delete se hota hai
    (jo server par admin check karta hai). dp-common.js (dpEsc, dpRpc) pehle load hona chahiye. */
 (function () {
   var E = window.dpEsc || function (v) { return String(v == null ? "" : v); };

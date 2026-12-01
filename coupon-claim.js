@@ -1,4 +1,4 @@
-/* PS Mart - ₹100 Coupon Card (coupons.html). Banner se aane par card popup me khulta hai (coupons.html#claim).
+/* PS Maart - ₹100 Coupon Card (coupons.html). Banner se aane par card popup me khulta hai (coupons.html#claim).
    Coupon database ka active coupon hai; asli check (min order, ek customer ek baar, limit) server par place_order me hota hai. */
 (function(){
   function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
@@ -42,7 +42,7 @@
       var amt=inr(c.discount_value);
       if(host)host.innerHTML='<div class="cc-hero"><div><div class="amt">'+amt+' OFF</div><small>'+esc(c.title||"")+'</small><span class="cc-code">'+esc(c.code)+'</span><small>'+esc(terms(c))+'</small></div><button class="cc-btn" id="ccClaim">Claim karein</button></div>';
       var ov=document.createElement("div");ov.className="cc-ov";
-      ov.innerHTML='<div class="cc-modal" role="dialog" aria-label="Coupon"><div class="top"><small>PS Mart Coupon</small><b>'+amt+' OFF</b></div><div class="body"><p><b>'+esc(c.title||"")+'</b></p><p>Code: <b>'+esc(c.code)+'</b></p><p style="font-size:12px;color:#7c6a58">'+esc(terms(c))+'</p><button class="cc-btn" id="ccGo" style="width:100%;margin-top:10px">Cart me use karein</button><br><button class="cc-x" id="ccClose">Baad me</button></div></div>';
+      ov.innerHTML='<div class="cc-modal" role="dialog" aria-label="Coupon"><div class="top"><small>PS Maart Coupon</small><b>'+amt+' OFF</b></div><div class="body"><p><b>'+esc(c.title||"")+'</b></p><p>Code: <b>'+esc(c.code)+'</b></p><p style="font-size:12px;color:#7c6a58">'+esc(terms(c))+'</p><button class="cc-btn" id="ccGo" style="width:100%;margin-top:10px">Cart me use karein</button><br><button class="cc-x" id="ccClose">Baad me</button></div></div>';
       document.body.appendChild(ov);
       function open(){ov.classList.add("on");}
       function close(){ov.classList.remove("on");}

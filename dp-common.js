@@ -1,4 +1,4 @@
-/* PS Mart - Delivery system common helpers. Koi secret key nahi. app.js se supabaseClient aata hai. */
+/* PS Maart - Delivery system common helpers. Koi secret key nahi. app.js se supabaseClient aata hai. */
 (function(){
   window.dpEsc=function(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");};
   window.dpInr=function(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});};

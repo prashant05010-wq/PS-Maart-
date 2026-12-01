@@ -1,4 +1,4 @@
-/* PS Mart - Admin: Gift Cards ka EDIT / DELETE (sabhi purane aur naye) + banner offer ki settings.
+/* PS Maart - Admin: Gift Cards ka EDIT / DELETE (sabhi purane aur naye) + banner offer ki settings.
    Har kaam server RPC se (admin_gift_*), jo admin check karta hai. dp-common.js zaruri. */
 (function(){
   var PROMO_BOX=null;

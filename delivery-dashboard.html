@@ -11,12 +11,12 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="theme-color" content="#3B2416"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PS Delivery"><link rel="apple-touch-icon" href="delivery-apple-touch-icon.png">
 <link rel="stylesheet" href="dp-style.css">
-<title>Delivery Dashboard | PS Mart</title>
+<title>Delivery Dashboard | PS Maart</title>
 <link rel="stylesheet" href="dash-premium.css?v=1">
 <script src="no-zoom.js"></script>
 </head>
 <body class="dp">
-<div class="dp-top"><b>🚚 PS Mart Delivery</b><div><span id="who" style="font-size:13px;margin-right:8px"></span><button onclick="logout()">Logout</button></div></div>
+<div class="dp-top"><b>🚚 PS Maart Delivery</b><div><span id="who" style="font-size:13px;margin-right:8px"></span><button onclick="logout()">Logout</button></div></div>
 <div class="dp-wrap" id="main"><div class="dp-card">Loading...</div></div>
 
 <nav class="dp-nav" id="nav" hidden>
@@ -107,7 +107,7 @@ async function vDeliv(){
 function card(x){
   var i=x.info||{},active=["assigned","scanned","rescheduled"].indexOf(x.status)>-1,ofd=x.order_status==="out_for_delivery";
   var h='<div class="dp-card" id="c'+x.assignment_id+'"><div style="display:flex;justify-content:space-between;gap:8px"><h3>Order #'+dpEsc(x.order_id)+'</h3>'+dpBadge(x.status)+'</div>'
-  +'<div class="dp-kv"><b>Delivery type</b>'+(x.delivery_type==="psmart"?"PS Mart Delivery":"Seller Delivery")+'</div>'
+  +'<div class="dp-kv"><b>Delivery type</b>'+(x.delivery_type==="psmart"?"PS Maart Delivery":"Seller Delivery")+'</div>'
   +'<div class="dp-kv"><b>Assigned</b>'+dpDate(x.assigned_at)+'</div>';
   if(x.status==="delivered")h+='<div class="dp-kv"><b>Delivered</b>'+dpDate(x.delivered_at)+'</div>'+(x.delivery_type==="psmart"?'<div class="dp-kv"><b>Earning</b>'+dpInr(x.earning)+'</div>':'');
   if(x.reschedule_at)h+='<div class="dp-msg info">🔁 Reschedule: '+dpDate(x.reschedule_at)+(x.reschedule_note?' – '+dpEsc(x.reschedule_note):'')+'</div>';
@@ -247,7 +247,7 @@ async function vProf(){
   +'<div class="dp-card"><h3>Bank details (payout ke liye)</h3><div id="bm"></div>'
   +(bank.added?'<div class="dp-kv"><b>Saved</b>'+dpEsc(bank.account_name)+' · A/c ••••'+dpEsc(bank.account_last4)+' · '+dpEsc(bank.ifsc)+(bank.upi_id?' · '+dpEsc(bank.upi_id):'')+'</div><div class="dp-hint">Badalne ke liye neeche naya bharein. Badalne par verification dobara hoga.</div>':'')
   +'<label class="dp-l" for="bn">Account holder ka naam</label><input class="dp-in" id="bn" maxlength="100"><label class="dp-l" for="ba">Account number</label><input class="dp-in" id="ba" inputmode="numeric" maxlength="18" autocomplete="off"><label class="dp-l" for="bi">IFSC</label><input class="dp-in" id="bi" maxlength="11" autocapitalize="characters"><label class="dp-l" for="bu">UPI ID (optional)</label><input class="dp-in" id="bu" maxlength="80"><button class="dp-btn gold" onclick="saveBank()">Bank details save karein</button></div>'
-  +'<div class="dp-card"><h3>Help &amp; Support</h3><div class="dp-kv">Delivery, payment ya account ki dikkat ke liye PS Mart support se sampark karein.</div><a class="dp-btn line" href="contact.html">Support se baat karein</a></div>'
+  +'<div class="dp-card"><h3>Help &amp; Support</h3><div class="dp-kv">Delivery, payment ya account ki dikkat ke liye PS Maart support se sampark karein.</div><a class="dp-btn line" href="contact.html">Support se baat karein</a></div>'
   +'<button class="dp-btn red" onclick="logout()">Logout</button>';
   main.innerHTML=h;
 }

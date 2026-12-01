@@ -1,5 +1,5 @@
 /* =====================================================================
-   PS Mart - BRAND DETAILS  (sirf PS Mart ke owner Prashant Kumar edit karein)
+   PS Maart - BRAND DETAILS  (sirf PS Maart ke owner Prashant Kumar edit karein)
    ---------------------------------------------------------------------
    Is ek file se About page ki ye cheezein badalti hain:
    contact, social links, timeline, future goals.
@@ -30,15 +30,15 @@ window.PSMART_BRAND = {
   timeline: [
     {
       date: "5 August 2026",
-      title: "PS Mart brand created",
-      text: "PS Mart was created as a brand by Prashant Kumar with the idea of connecting customers and sellers in one marketplace.",
+      title: "PS Maart brand created",
+      text: "PS Maart was created as a brand by Prashant Kumar with the idea of connecting customers and sellers in one marketplace.",
       status: "done",
       show: true
     },
     {
       date: "",
       title: "Website development started",
-      text: "Development of the PS Mart website began.",
+      text: "Development of the PS Maart website began.",
       status: "done",
       show: false            /* date confirm karke date bharein aur show:true karein */
     },
@@ -53,7 +53,7 @@ window.PSMART_BRAND = {
 
   /* Future goals - jo likhna ho yahan se badlein */
   goals: [
-    "Welcome more local and online sellers to the PS Mart marketplace.",
+    "Welcome more local and online sellers to the PS Maart marketplace.",
     "Add more product categories for customers to choose from.",
     "Keep improving the shopping, checkout and order experience.",
     "Strengthen customer and seller support."

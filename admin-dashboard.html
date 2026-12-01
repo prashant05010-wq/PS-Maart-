@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
-<title>PS Mart Admin Dashboard</title>
+<title>PS Maart Admin Dashboard</title>
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 
@@ -131,7 +131,7 @@ input{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px;width:
 
 <header>
 
-  <h2>👑 PS Mart Admin</h2>
+  <h2>👑 PS Maart Admin</h2>
 
   <button class="logout" onclick="logoutAdmin()">Logout</button>
 
@@ -210,7 +210,7 @@ input{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px;width:
     <button class="tab" onclick="showSection('kycSection',this);adminKycInit()">🧾 KYC &amp; Tax</button>
 
     <button class="tab" onclick="showSection('productSetupSection',this);adminPfInit()">🧩 Product Setup</button>
-    <button class="tab" onclick="showSection('assuredSection',this);adminAssuredInit()">PS MART ASSURED</button>
+    <button class="tab" onclick="showSection('assuredSection',this);adminAssuredInit()">PS MAART ASSURED</button>
     <button class="tab" onclick="showSection('delReqSection',this);adminDelReqInit()">Delete Requests</button>
 
   </div>
@@ -427,7 +427,7 @@ input{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px;width:
   </div>
 
   <div id="assuredSection" class="section hidden">
-    <h2>PS MART ASSURED</h2>
+    <h2>PS MAART ASSURED</h2>
     <div id="assuredRoot">Loading...</div>
   </div>
 
@@ -1448,7 +1448,7 @@ async function loadFinance(){
       </p>
 
       <p class="commission">
-        <b>PS Mart Commission:</b>
+        <b>PS Maart Commission:</b>
         ₹${commission.toFixed(2)}
       </p>
 
@@ -1940,7 +1940,7 @@ async function loadNotifications(){
 
   document.title =
     (unread ? "(" + unread + ") " : "") +
-    "PS Mart Admin Dashboard";
+    "PS Maart Admin Dashboard";
 
   if(!data || data.length === 0){
 

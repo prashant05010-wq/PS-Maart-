@@ -1,5 +1,5 @@
-/* PS Mart - assured.js
-   PS MART ASSURED ka reusable component: badge, product listing par chhota badge, product page par assurance section.
+/* PS Maart - assured.js
+   PS MAART ASSURED ka reusable component: badge, product listing par chhota badge, product page par assurance section.
    Badge SIRF un products par dikhta hai jinhe admin ne ps_assured table me chalu kiya hai.
    Koi secret key nahi. app.js ka supabaseClient use hota hai. */
 (function () {
@@ -54,7 +54,7 @@
   var uid = 0;
   function shield(px) {
     var g = "psag" + (++uid);
-    return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 48 56" role="img" aria-label="PS Mart Assured" xmlns="http://www.w3.org/2000/svg">' +
+    return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 48 56" role="img" aria-label="PS Maart Assured" xmlns="http://www.w3.org/2000/svg">' +
       '<defs><linearGradient id="' + g + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="#f7dd9b"/><stop offset=".5" stop-color="#e3b04b"/><stop offset="1" stop-color="#C9922E"/></linearGradient></defs>' +
       '<path d="M24 2 44 9v17c0 14-8.6 23.2-20 28C12.6 49.200 4 40 4 26V9z" fill="url(#' + g + ')"/>' +
@@ -65,7 +65,7 @@
   function badge(size, withSub) {
     var lg = size === "lg";
     return '<span class="psa-b' + (lg ? " lg" : "") + '">' + shield(lg ? 34 : 22) +
-      '<span class="t"><b>PS MART ASSURED</b>' + (withSub ? "" : "") + "</span></span>";
+      '<span class="t"><b>PS MAART ASSURED</b>' + (withSub ? "" : "") + "</span></span>";
   }
 
   function icon(kind) {
@@ -125,7 +125,7 @@
     if (info.return_eligible !== false) {
       rows += '<div class="psa-row"><span class="psa-ic">' + icon("ret") + '</span><div><h4>7 Days Return &amp; Support</h4>' +
         "<p>You can request a return within 7 days of delivery for eligible issues (damaged, defective, wrong or not as described). " +
-        "Every request is reviewed by PS Mart and is subject to approval. " +
+        "Every request is reviewed by PS Maart and is subject to approval. " +
         '<a href="policies.html#return">Return conditions</a></p></div></div>';
     } else {
       rows += '<div class="psa-row"><span class="psa-ic">' + icon("ret") + '</span><div><h4>Return not available for this product</h4>' +
@@ -133,10 +133,10 @@
     }
     if (info.verified_seller) {
       rows += '<div class="psa-row"><span class="psa-ic">' + icon("ver") + '</span><div><h4>Verified Seller</h4>' +
-        "<p>This seller has completed verification with PS Mart.</p></div></div>";
+        "<p>This seller has completed verification with PS Maart.</p></div></div>";
     }
     rows += '<div class="psa-row"><span class="psa-ic">' + icon("sup") + '</span><div><h4>Customer Support</h4>' +
-      '<p>Need help with an order? <a href="contact.html">Contact PS Mart support</a>.</p></div></div>';
+      '<p>Need help with an order? <a href="contact.html">Contact PS Maart support</a>.</p></div></div>';
     var note = info.return_note ? '<div class="psa-note"><b>Product note:</b> ' + esc(info.return_note) + "</div>" : "";
     return '<div class="psa-head">' + badge("lg", true) + '</div><div class="psa-rows">' + rows + "</div>" +
       (note ? '<div style="padding:0 14px 12px">' + note + "</div>" : "");
@@ -185,7 +185,7 @@
       tile("policies.html#return", icon("ret"), retOk ? "7-Day<br>Return" : "No<br>Return", false) +
       tile("policies.html#refund", icon("cod"), "Cash on<br>Delivery", false) +
       tile("policies.html#refund", icon("pay"), "Secure<br>Payment", false) +
-      (a ? tile("policies.html#assured", shield(30), "PS Mart<br>Assured", true)
+      (a ? tile("policies.html#assured", shield(30), "PS Maart<br>Assured", true)
          : tile("contact.html", icon("sup"), "Customer<br>Support", false));
 
     var parent = target ? target.parentNode : d;
@@ -195,7 +195,7 @@
     /* sirf zaruri chhoti lines (table nahi): Verified Seller aur product ka return note */
     var ex = "";
     if (a && a.verified_seller) {
-      ex += '<div class="psa-ex"><span class="psa-exi">' + icon("ver") + "</span><span><b>Verified Seller</b>. Seller verification completed with PS Mart.</span></div>";
+      ex += '<div class="psa-ex"><span class="psa-exi">' + icon("ver") + "</span><span><b>Verified Seller</b>. Seller verification completed with PS Maart.</span></div>";
     }
     if (a && a.return_note) {
       ex += '<div class="psa-ex"><span class="psa-exi">' + icon("ret") + "</span><span><b>Return note:</b> " + esc(a.return_note) + "</span></div>";

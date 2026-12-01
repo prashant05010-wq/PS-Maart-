@@ -1,4 +1,4 @@
-/* PS Mart - Homepage "Featured Sellers" strip. Admin jise feature kare wahi dikhta hai; program OFF ho ya list khali ho to kuch nahi dikhta. */
+/* PS Maart - Homepage "Featured Sellers" strip. Admin jise feature kare wahi dikhta hai; program OFF ho ya list khali ho to kuch nahi dikhta. */
 (function(){
   function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   async function run(){

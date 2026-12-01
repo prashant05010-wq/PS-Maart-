@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>if (window.top !== window.self) { window.top.location = window.self.location; }</script>
-<title>Invoice | PS Mart</title>
+<title>Invoice | PS Maart</title>
 <style>
 :root{--esp:#24150b;--brown:#43250f;--gold:#f0bd50;--gdeep:#c9922e;--page:#f6f1e7;--ink:#2a1a0e;--muted:#7c6a58;--line:#e6dac3;--green:#188038}
 *{box-sizing:border-box}
@@ -72,7 +72,7 @@ td{padding:10px;border-bottom:1px solid var(--line)}
 <script>
 /* ===== Yahan apni details bharein (khaali chhodo to nahi dikhegi) ===== */
 var COMPANY = {
-  name: "PS Mart",
+  name: "PS Maart",
   tagline: "Online Marketplace",
   gstin: "",          /* jaise: "09ABCDE1234F1Z5" */
   address: "",        /* jaise: "Lucknow, Uttar Pradesh" */
@@ -137,7 +137,7 @@ async function loadInvoice(){
   var disc=Math.max(0,sub-total);
 
   var m=String(order.payment_method||""),paid=order.payment_status==="paid"||/gift|wallet/i.test(m),cod=/^COD/i.test(m);
-  var payTxt=cod?"Cash on Delivery":/^UPI/i.test(m)?"UPI":/^ONLINE/i.test(m)?"Online":/gift/i.test(m)?"Gift Card":/wallet/i.test(m)?"PS Mart Wallet":(m||"—");
+  var payTxt=cod?"Cash on Delivery":/^UPI/i.test(m)?"UPI":/^ONLINE/i.test(m)?"Online":/gift/i.test(m)?"Gift Card":/wallet/i.test(m)?"PS Maart Wallet":(m||"—");
   var status=cod?{t:"Delivery par payment",w:true}:paid?{t:"Paid",w:false}:{t:"Payment baaki",w:true};
   var date=order.created_at?new Date(order.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}):"—";
   var invNo="INV-"+String(order.id).replace(/-/g,"").slice(0,8).toUpperCase();
@@ -148,7 +148,7 @@ async function loadInvoice(){
     +(COMPANY.address?'<small>'+esc(COMPANY.address)+'</small>':'')+'</div>'
     +'<div class="meta"><b>TAX INVOICE</b><br>Invoice No: <b>'+esc(invNo)+'</b><br>Date: '+esc(date)+'<br>Order ID: #'+esc(order.id)+'</div></div>'
     +'<div class="cols"><div><h4>Bill To / Ship To</h4><p><b>'+esc(custName)+'</b>\n'+esc(order.address||"Address not available")+'</p></div>'
-    +'<div><h4>Sold By</h4><p><b>'+esc((seller&&seller.shop_name)||"PS Mart Seller")+'</b>'+((seller&&seller.phone)?'\nPhone: '+esc(seller.phone):'')+'</p>'
+    +'<div><h4>Sold By</h4><p><b>'+esc((seller&&seller.shop_name)||"PS Maart Seller")+'</b>'+((seller&&seller.phone)?'\nPhone: '+esc(seller.phone):'')+'</p>'
     +'<h4 style="margin-top:12px">Payment</h4><p>'+esc(payTxt)+'</p><span class="paid '+(status.w?"w":"")+'">'+status.t+'</span></div></div>'
     +'<div class="tw"><table><thead><tr><th>#</th><th>Product</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     +'<div class="tot"><div><span>Subtotal</span><span>'+inr(sub)+'</span></div>'
@@ -156,7 +156,7 @@ async function loadInvoice(){
     +'<div><span>Delivery</span><span class="g">FREE</span></div>'
     +'<div class="big"><span>Total</span><span>'+inr(total)+'</span></div></div>'
     +'<div class="qrbox"><div id="qr"></div><small id="qrnote"></small></div>'
-    +'<div class="foot">Sabhi prices tax samet hain. Ye computer se bana invoice hai, signature ki zarurat nahi.<br>Dhanyavaad, PS Mart se kharidari ke liye!</div>';
+    +'<div class="foot">Sabhi prices tax samet hain. Ye computer se bana invoice hai, signature ki zarurat nahi.<br>Dhanyavaad, PS Maart se kharidari ke liye!</div>';
 
   /* QR: COD + UPI ID ho to payment QR, warna order QR */
   var qrText,qrNote;
@@ -174,7 +174,7 @@ async function loadInvoice(){
   document.getElementById("msg").hidden=true;
   document.getElementById("sheet").hidden=false;
   document.getElementById("bar").hidden=false;
-  document.title="Invoice "+invNo+" | PS Mart";
+  document.title="Invoice "+invNo+" | PS Maart";
 }
 loadInvoice();
 </script>

@@ -9,13 +9,13 @@
   gtag('config', 'G-RF64CHGYC8');
 </script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="dp-style.css">
-<title>Become a Delivery Partner | PS Mart</title>
+<title>Become a Delivery Partner | PS Maart</title>
 <script src="no-zoom.js"></script>
 </head>
 <body class="dp">
-<div class="dp-top"><b>🚚 PS Mart</b><a href="index.html">Home</a></div>
+<div class="dp-top"><b>🚚 PS Maart</b><a href="index.html">Home</a></div>
 <div class="dp-wrap">
-  <div class="dp-hero"><h1>Become a Delivery Partner</h1><p>PS Mart ke saath delivery karein aur har delivery par kamayein. Registration ke baad admin aapki details check karke approve karega.</p></div>
+  <div class="dp-hero"><h1>Become a Delivery Partner</h1><p>PS Maart ke saath delivery karein aur har delivery par kamayein. Registration ke baad admin aapki details check karke approve karega.</p></div>
   <div class="dp-card" id="formCard">
     <div id="msg"></div>
     <label class="dp-l" for="fn">Poora naam *</label><input class="dp-in" id="fn" maxlength="100" autocomplete="name">
@@ -28,8 +28,8 @@
     <label class="dp-l" for="pw2">Password dobara *</label><input class="dp-in" id="pw2" type="password" maxlength="72" autocomplete="new-password">
     <label class="dp-l" for="photo">Profile photo (optional, max 2 MB)</label><input class="dp-in" id="photo" type="file" accept="image/jpeg,image/png,image/webp">
     <label class="dp-l" for="idd">Pehchan patra - Aadhaar/DL/Voter ID (photo ya PDF, max 2 MB)</label><input class="dp-in" id="idd" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
-    <div class="dp-hint">Documents private rakhe jaate hain. Sirf PS Mart admin dekh sakta hai. Seller ya dusre partners ko kabhi nahi dikhte. Bank details approval ke baad login karke dashboard me surakshit tareeke se daalein.</div>
-    <label style="display:flex;gap:10px;margin-top:14px;font-size:14px"><input type="checkbox" id="agree" style="width:22px;height:22px"> Main PS Mart ki <a href="terms.html" target="_blank" rel="noopener">Terms</a> aur <a href="privacy-center.html" target="_blank" rel="noopener">Privacy</a> se sahmat hoon.</label>
+    <div class="dp-hint">Documents private rakhe jaate hain. Sirf PS Maart admin dekh sakta hai. Seller ya dusre partners ko kabhi nahi dikhte. Bank details approval ke baad login karke dashboard me surakshit tareeke se daalein.</div>
+    <label style="display:flex;gap:10px;margin-top:14px;font-size:14px"><input type="checkbox" id="agree" style="width:22px;height:22px"> Main PS Maart ki <a href="terms.html" target="_blank" rel="noopener">Terms</a> aur <a href="privacy-center.html" target="_blank" rel="noopener">Privacy</a> se sahmat hoon.</label>
     <button class="dp-btn gold" id="go" onclick="register()">Registration bhejein</button>
     <a class="dp-btn line" href="delivery-login.html">Pehle se account hai? Login</a>
   </div>
@@ -65,9 +65,9 @@ async function register(){
   b.disabled=true;b.textContent="Bhej rahe hain...";dpMsg(m,"");
   try{
     var r=await supabaseClient.auth.signUp({email:em,password:pw,options:{data:{ps_role:"delivery_partner",full_name:fn,mobile:mob,address:ad,city:ct,pin_code:pin}}});
-    if(r.error)throw new Error(/registered|exists/i.test(r.error.message)?"Ye email pehle se PS Mart par hai. Dusra email use karein.":"Registration nahi ho paya. Dobara koshish karein.");
+    if(r.error)throw new Error(/registered|exists/i.test(r.error.message)?"Ye email pehle se PS Maart par hai. Dusra email use karein.":"Registration nahi ho paya. Dobara koshish karein.");
     var u=r.data&&r.data.user;
-    if(u&&u.identities&&u.identities.length===0)throw new Error("Ye email pehle se PS Mart par hai. Dusra email use karein.");
+    if(u&&u.identities&&u.identities.length===0)throw new Error("Ye email pehle se PS Maart par hai. Dusra email use karein.");
     var note="";
     if(r.data.session&&u){
       try{

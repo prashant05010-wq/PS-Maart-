@@ -1,4 +1,4 @@
-/* PS Mart - shared helpers (data.js)
+/* PS Maart - shared helpers (data.js)
    Ye file products.html, index.html, cart.html aur product.html mein load hoti hai. */
 const PRODUCTS = [];
 

@@ -1,4 +1,4 @@
-/* PS Mart Admin - PS MART ASSURED control.
+/* PS Maart Admin - PS MAART ASSURED control.
    Har save server function admin_set_assured se hota hai, jo SERVER par admin check karta hai.
    Is file me koi secret key nahi. dp-common.js (dpEsc, dpRpc) pehle load hona chahiye. */
 (function () {
@@ -22,7 +22,7 @@
   function friendly(m) {
     m = String(m || "");
     if (/could not find the function|does not exist|schema cache|relation .* does not exist/i.test(m))
-      return "PS Mart Assured ka SQL abhi run nahi hua. ps-mart-assured.sql Supabase SQL Editor me run karein. (" + m + ")";
+      return "PS Maart Assured ka SQL abhi run nahi hua. ps-mart-assured.sql Supabase SQL Editor me run karein. (" + m + ")";
     return m;
   }
 
@@ -51,7 +51,7 @@
       '<span class="' + (on ? "as-on" : "as-off") + '">' + (on ? "ASSURED ON" : "Not assured") + "</span></div>" +
       '<div class="as-checks">' +
       '<label><input type="checkbox" class="f-assured"' + (on ? " checked" : "") + (ok || on ? "" : " disabled") + ">" +
-        "<span>PS MART ASSURED chalu karein" + (ok ? "" : "<small>Pehle product approve karein</small>") + "</span></label>" +
+        "<span>PS MAART ASSURED chalu karein" + (ok ? "" : "<small>Pehle product approve karein</small>") + "</span></label>" +
       '<label><input type="checkbox" class="f-ver"' + (a.verified_seller ? " checked" : "") + ">" +
         "<span>Verified Seller dikhayein<small>Tabhi tick karein jab seller ki verification sach me poori ho chuki ho.</small></span></label>" +
       '<label><input type="checkbox" class="f-ret"' + (a.return_eligible === false ? "" : " checked") + ">" +

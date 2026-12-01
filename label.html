@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>if (window.top !== window.self) { window.top.location = window.self.location; }</script>
-<title>Shipping Label | PS Mart</title>
+<title>Shipping Label | PS Maart</title>
 <style>
 :root{--esp:#24150b;--brown:#43250f;--gold:#f0bd50;--gdeep:#c9922e;--page:#f6f1e7;--ink:#2a1a0e;--muted:#7c6a58;--line:#e6dac3}
 *{box-sizing:border-box}
@@ -81,12 +81,12 @@ async function loadLabel(){
   var url=(BASE?BASE.replace(/\/?$/,"/")+"delivery.html?c="+encodeURIComponent(code):new URL("delivery.html?c="+encodeURIComponent(code),location.href).href);
 
   document.getElementById("label").innerHTML=
-    '<div class="top"><b>PS Mart</b><span>Order #'+esc(d.order_id)+'</span></div>'
+    '<div class="top"><b>PS Maart</b><span>Order #'+esc(d.order_id)+'</span></div>'
     +(d.payment_mode==="COD"?'<div class="pay cod">COD: '+inr(d.collect_amount)+' collect karein</div>':'<div class="pay pre">PREPAID: paisa nahi lena</div>')
     +'<div class="blk"><h4>Deliver to</h4><b style="font-size:16px">'+esc(d.customer_name||"Customer")+'</b><br>'
     +(d.customer_phone?'📞 <b>'+esc(d.customer_phone)+'</b><br>':'<span style="color:#c62828">📞 Phone number nahi diya gaya</span><br>')
     +esc(d.address||"Address nahi mila")+'</div>'
-    +'<div class="blk"><h4>From</h4>'+esc(d.shop_name||"PS Mart Seller")+(d.shop_phone?'<br>Phone: '+esc(d.shop_phone):'')+'</div>'
+    +'<div class="blk"><h4>From</h4>'+esc(d.shop_name||"PS Maart Seller")+(d.shop_phone?'<br>Phone: '+esc(d.shop_phone):'')+'</div>'
     +'<div class="blk"><h4>Items</h4>'+(items||"—")+'</div>'
     +((d.tracking_number||d.courier)?'<div class="blk"><h4>Courier</h4>'+esc(d.courier||"")+(d.tracking_number?' | '+esc(d.tracking_number):'')+'</div>':'')
     +'<div class="qr"><div id="qr"></div><code>'+esc(code)+'</code><small>Delivery boy: QR scan karke customer se OTP lein</small><small style="word-break:break-all;font-size:9px;opacity:.7">'+esc(url)+'</small></div>';

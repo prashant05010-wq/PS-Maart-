@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://checkout.razorpay.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.postalpincode.in https://api.razorpay.com https://lumberjack.razorpay.com https://lumberjack-cx.razorpay.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'">
 <script>if (window.top !== window.self) { window.top.location = window.self.location; }</script>
-<title>Checkout | PS Mart</title>
+<title>Checkout | PS Maart</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -94,7 +94,7 @@ button,input,select{font-family:inherit}
 <body>
 
 <div class="pm-head" role="banner">
-  <a class="pm-logo" href="index.html"><i>PS</i><span>PS Mart</span></a>
+  <a class="pm-logo" href="index.html"><i>PS</i><span>PS Maart</span></a>
   <div class="pm-links"><span style="font-size:14px">🔒 100% Secure Checkout</span><span id="count" style="display:none">0</span></div>
 </div>
 
@@ -125,7 +125,7 @@ button,input,select{font-family:inherit}
       <!-- GIFT CARD -->
       <div class="co-box" id="giftCardCheckoutBox">
         <h2>🎁 Gift Card</h2>
-        <p class="sub">PS Mart Gift Card hai? Is order par use kijiye.</p>
+        <p class="sub">PS Maart Gift Card hai? Is order par use kijiye.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <input id="checkoutGiftCardCode" type="text" placeholder="Enter gift card code" autocomplete="off" style="flex:1;min-width:200px;text-transform:uppercase">
           <button type="button" class="goldbtn" onclick="checkCheckoutGiftCard()">Apply</button>
@@ -135,7 +135,7 @@ button,input,select{font-family:inherit}
 
       <!-- WALLET -->
       <div class="co-box" id="walletCheckoutBox" style="display:none">
-        <h2>👛 PS Mart Wallet</h2>
+        <h2>👛 PS Maart Wallet</h2>
         <p class="sub" id="walletSub">Wallet balance se order ka poora ya kuch hissa chukayein.</p>
         <label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer">
           <input type="checkbox" id="useWallet" onchange="toggleWallet()" style="width:20px;height:20px"> Wallet balance use karein
@@ -304,7 +304,7 @@ function openRazorpay(orderId,prefill){
     var d=r.data,settled=false;
     var rzp=new Razorpay({
       key:d.key_id,amount:d.amount,currency:d.currency||"INR",order_id:d.razorpay_order_id,
-      name:"PS Mart",description:"Order #"+orderId,
+      name:"PS Maart",description:"Order #"+orderId,
       prefill:prefill||{},theme:{color:"#43250f"},
       handler:async function(resp){
         settled=true;

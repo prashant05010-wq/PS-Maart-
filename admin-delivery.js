@@ -1,4 +1,4 @@
-/* PS Mart Admin - Delivery Management (naya file). Saare kaam server RPC se hote hain; har RPC admin check karta hai. */
+/* PS Maart Admin - Delivery Management (naya file). Saare kaam server RPC se hote hain; har RPC admin check karta hai. */
 (function(){
   var root=null,TAB="req",PARTNERS=[];
   var TABS=[["req","📝 Registration"],["part","👥 Partners"],["assign","🧾 Assign"],["auto","🤖 Auto Assign"],["mon","📡 Monitoring"],["earn","💵 Earnings"],["wd","🏧 Withdrawals"],["pay","💸 Weekly Payout"],["set","⚙️ Rates"],["audit","🔍 Audit"]];
@@ -70,10 +70,10 @@
   async function vAssign(){
     var o=await dpRpc("admin_dp_ready_orders");
     var approved=PARTNERS.filter(function(p){return p.status==="approved";});
-    var opts='<option value="">Partner chuniye</option><optgroup label="PS Mart Partners">'+approved.filter(function(p){return !p.is_seller_person;}).map(function(p){return '<option value="psmart:'+p.id+'">'+E(p.full_name)+' ('+E(p.partner_code)+')</option>';}).join("")+'</optgroup><optgroup label="Seller ke delivery log">'+approved.filter(function(p){return p.is_seller_person;}).map(function(p){return '<option value="seller:'+p.id+'">'+E(p.full_name)+' ('+E(p.partner_code)+')</option>';}).join("")+'</optgroup>';
+    var opts='<option value="">Partner chuniye</option><optgroup label="PS Maart Partners">'+approved.filter(function(p){return !p.is_seller_person;}).map(function(p){return '<option value="psmart:'+p.id+'">'+E(p.full_name)+' ('+E(p.partner_code)+')</option>';}).join("")+'</optgroup><optgroup label="Seller ke delivery log">'+approved.filter(function(p){return p.is_seller_person;}).map(function(p){return '<option value="seller:'+p.id+'">'+E(p.full_name)+' ('+E(p.partner_code)+')</option>';}).join("")+'</optgroup>';
     var rows=o.map(function(r){
       var has=r.assignment_id;
-      return '<tr><td>#'+E(r.order_id)+'<br><small>'+E(r.status)+'</small></td><td>'+E(r.shop_name||"—")+'<br><small>Method: '+(r.seller_method==="own"?"Seller ka apna":"PS Mart")+'</small></td><td>'+(r.has_label?"✅ Label":"❌ Label nahi")+'</td><td>'+(has?E(r.partner_name||"")+'<br>'+dpBadge(r.assignment_status)+'<br><small>'+(r.delivery_type==="psmart"?"PS Mart":"Seller")+'</small>':"—")+'</td><td>'
+      return '<tr><td>#'+E(r.order_id)+'<br><small>'+E(r.status)+'</small></td><td>'+E(r.shop_name||"—")+'<br><small>Method: '+(r.seller_method==="own"?"Seller ka apna":"PS Maart")+'</small></td><td>'+(r.has_label?"✅ Label":"❌ Label nahi")+'</td><td>'+(has?E(r.partner_name||"")+'<br>'+dpBadge(r.assignment_status)+'<br><small>'+(r.delivery_type==="psmart"?"PS Maart":"Seller")+'</small>':"—")+'</td><td>'
       +(r.assignment_status==="delivered"?"Delivered":'<select class="dp-in" id="sel-'+E(r.seller_order_id)+'" style="padding:8px;font-size:14px">'+opts+'</select>'+btn(has?"Reassign":"Assign","adminDpAssign","gold",[r.seller_order_id,has?1:0])
       +(has&&(r.assignment_status==="failed"||r.assignment_status==="scanned"||r.assignment_status==="assigned")?btn("Reschedule","adminDpResched("+r.assignment_id+")","line"):""))+'</td></tr>';});
     return '<h3>Dispatch ke liye ready orders</h3><div class="dp-hint">Partner assign karne se pehle seller ne label/QR banaya hona chahiye.</div>'+tbl(["Order","Seller","Label","Abhi ka assignment","Action"],rows);
@@ -93,7 +93,7 @@
   async function vAuto(){
     var g=await dpRpc("admin_dp_auto_get"),on=!!g.enabled;
     return '<h3>🤖 Auto Assign</h3><div class="dp-card" style="max-width:560px"><div style="font-size:18px"><b>Abhi: '+(on?'🟢 ON':'🔴 OFF')+'</b></div>'
-    +'<div class="dp-hint">ON hone par seller ka label/QR banate hi order sabse kam active deliveries wale approved PS Mart partner ko apne aap assign ho jata hai. OFF karte hi auto-assign ruk jata hai. Admin ka Assign tab hamesha kaam karta hai.</div>'
+    +'<div class="dp-hint">ON hone par seller ka label/QR banate hi order sabse kam active deliveries wale approved PS Maart partner ko apne aap assign ho jata hai. OFF karte hi auto-assign ruk jata hai. Admin ka Assign tab hamesha kaam karta hai.</div>'
     +(on?btn("Auto Assign OFF karein","adminDpAutoSet","red",[false]):btn("Auto Assign ON karein","adminDpAutoSet","green",[true]))+' '
     +(on?btn("Abhi ready orders assign karein","adminDpAutoRun","gold"):"")+'</div>'
     +'<h4 style="margin-top:18px">⏸️ Hold (in par auto-assign nahi hoga, aap khud assign karenge)</h4>'
@@ -120,7 +120,7 @@
     var c=m.counts||{};
     var h='<h3>Delivery Monitoring</h3><div class="dp-grid">'+["assigned","scanned","delivered","failed","rescheduled"].map(function(k){return '<div class="dp-stat"><small>'+E(dpStatusLabel(k))+'</small><b>'+Number(c[k]||0)+'</b></div>';}).join("")+'</div>';
     h+='<h4>Deliveries</h4>'+tbl(["Order","Partner","Type","Status","QR scan","OTP galat","Time","Action"],(m.rows||[]).map(function(r){
-      return '<tr><td>#'+E(r.order_id)+'</td><td>'+E(r.partner_name)+'<br><small>'+E(r.partner_code)+'</small></td><td>'+(r.delivery_type==="psmart"?"PS Mart":"Seller")+'</td><td>'+dpBadge(r.status)+(r.fail_reason?'<br><small>'+E(r.fail_reason)+'</small>':'')+(r.reschedule_request?'<br><small>🔁 '+E(r.reschedule_request)+'</small>':'')+'</td><td>'+(r.scanned_at?dpDate(r.scanned_at):"—")+'</td><td>'+Number(r.otp_fails||0)+'</td><td>'+dpDate(r.delivered_at||r.assigned_at)+'</td><td>'+((r.status==="failed"||r.reschedule_request)?btn("Reschedule","adminDpResched("+r.id+")","line"):"")+'</td></tr>';}));
+      return '<tr><td>#'+E(r.order_id)+'</td><td>'+E(r.partner_name)+'<br><small>'+E(r.partner_code)+'</small></td><td>'+(r.delivery_type==="psmart"?"PS Maart":"Seller")+'</td><td>'+dpBadge(r.status)+(r.fail_reason?'<br><small>'+E(r.fail_reason)+'</small>':'')+(r.reschedule_request?'<br><small>🔁 '+E(r.reschedule_request)+'</small>':'')+'</td><td>'+(r.scanned_at?dpDate(r.scanned_at):"—")+'</td><td>'+Number(r.otp_fails||0)+'</td><td>'+dpDate(r.delivered_at||r.assigned_at)+'</td><td>'+((r.status==="failed"||r.reschedule_request)?btn("Reschedule","adminDpResched("+r.id+")","line"):"")+'</td></tr>';}));
     h+='<h4 style="margin-top:18px">QR / OTP / Event records</h4>'+tbl(["Time","Event","Order","Partner","Detail"],(ev||[]).map(function(e){return '<tr><td>'+dpDate(e.created_at)+'</td><td>'+E(e.event)+'</td><td>'+E(e.order_id||"—")+'</td><td>'+E(e.partner_name||"—")+'</td><td>'+E(e.reason||"")+'</td></tr>';}));
     return h;
   }

@@ -1,4 +1,4 @@
-/* PS Mart Admin - Commission Management + Referral Management (naya file).
+/* PS Maart Admin - Commission Management + Referral Management (naya file).
    Har kaam server RPC se hota hai; har RPC admin check karta hai. Buttons ke arguments JSON se safe bheje jate hain. */
 (function(){
   var E=dpEsc,CT="rates",RT="refs";
@@ -65,7 +65,7 @@
     function c(id,l,v){return '<label style="display:flex;gap:10px;margin-top:12px;font-weight:600"><input type="checkbox" id="'+id+'" '+(v?"checked":"")+' style="width:22px;height:22px"> '+l+'</label>';}
     return '<h3>Commission &amp; Referral Settings</h3><div class="dp-card" style="max-width:460px">'
     +c("sIE","Naye seller ka introductory offer chalu",s.intro_enabled)+n("sID","Offer ke din",s.intro_days)+n("sIR","Offer ke dauran commission %",s.intro_rate,0.1)
-    +c("sRE","Referral program chalu",s.referral_enabled)+n("sMP","Reward ke liye genuine approved products",s.milestone_products)+n("sMR","Milestone reward (₹)",s.milestone_reward,0.5)+n("sSP","Referrer ko PS Mart commission ka %",s.share_percent,0.1)+n("sSD","Commission sharing ke din",s.share_days)+n("sHD","Reward kitne din rukega (return window)",s.hold_days)+n("sMN","Minimum referral payout (₹)",s.min_payout,1)
+    +c("sRE","Referral program chalu",s.referral_enabled)+n("sMP","Reward ke liye genuine approved products",s.milestone_products)+n("sMR","Milestone reward (₹)",s.milestone_reward,0.5)+n("sSP","Referrer ko PS Maart commission ka %",s.share_percent,0.1)+n("sSD","Commission sharing ke din",s.share_days)+n("sHD","Reward kitne din rukega (return window)",s.hold_days)+n("sMN","Minimum referral payout (₹)",s.min_payout,1)
     +'<button class="dp-btn gold" onclick="adminCmSaveSet()">Save</button><div class="dp-hint">Badlav sirf aage ke naye sellers/orders par lagte hain. Har badlav audit log me likha jata hai.</div></div>';
   }
   window.adminCmSaveSet=function(){function v(i){return Number(document.getElementById(i).value);}act(function(){return dpRpc("admin_cm_set_settings",{p_intro_enabled:document.getElementById("sIE").checked,p_intro_days:v("sID"),p_intro_rate:v("sIR"),p_referral_enabled:document.getElementById("sRE").checked,p_milestone_products:v("sMP"),p_milestone_reward:v("sMR"),p_share_percent:v("sSP"),p_share_days:v("sSD"),p_hold_days:v("sHD"),p_min_payout:v("sMN")});},drawC);};

@@ -1,4 +1,4 @@
-/* PS Mart Admin - Product Setup: categories, subcategories, category-wise fields, products & variants.
+/* PS Maart Admin - Product Setup: categories, subcategories, category-wise fields, products & variants.
    Har kaam server RPC se; har RPC admin check karta hai. Buttons ke arguments JSON se safe bheje jate hain. */
 (function(){
   var E=dpEsc,T="prod",OV=null,CATSEL=null;

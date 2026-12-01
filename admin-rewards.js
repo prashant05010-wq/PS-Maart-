@@ -1,4 +1,4 @@
-/* PS Mart Admin - Customer Rewards (Refer & Earn + Rewards Club). Har kaam server RPC se; har RPC admin check karta hai. */
+/* PS Maart Admin - Customer Rewards (Refer & Earn + Rewards Club). Har kaam server RPC se; har RPC admin check karta hai. */
 (function(){
   var E=dpEsc,T="ov";
   function btn(t,fn,cls,args){var call=args?fn+"("+args.map(function(a){return E(JSON.stringify(a));}).join(",")+")":fn;return '<button class="dp-btn sm '+(cls||"")+'" onclick="'+call+'">'+E(t)+'</button>';}
