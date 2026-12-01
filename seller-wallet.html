@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'">
 <script>if (window.top !== window.self) { window.top.location = window.self.location; }</script>
-<title>Seller Wallet | PS Mart</title>
+<title>Seller Wallet | PS Maart</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -60,7 +60,7 @@ button:disabled{opacity:.6}
   <div class="card note">
     <b>Paisa kaise judta hai?</b><br>
     • Order deliver hone ke <b>7 din baad</b> (return ka samay khatam hone par) uska paisa aapke balance mein judta hai.<br>
-    • PS Mart ka <b>commission</b> kaat kar baaki paisa aapka hota hai.<br>
+    • PS Maart ka <b>commission</b> kaat kar baaki paisa aapka hota hai.<br>
     • Agar order par return request hai, to jab tak faisla na ho paisa nahi judta.<br>
     • <b>COD</b> order ka paisa aapko courier se milta hai, isliye uska commission aapke balance se katta hai.<br>
     • Withdraw request ke baad admin aapki UPI ID par paisa bhejkar request ko "paid" karte hain, aur aapko email aati hai.
@@ -87,7 +87,7 @@ async function load(){
    +'<div class="box"><span>Withdraw request mein</span><b>'+inr(x.reserved)+'</b></div>'
    +'<div class="box"><span>Ab tak mila</span><b>'+inr(x.paid)+'</b></div>'
    +'<div class="box"><span>COD commission (katega)</span><b>'+inr(x.cod_due)+'</b></div>'
-   +'<div class="box"><span>PS Mart commission (average)</span><b>'+esc(x.effective_rate!=null?x.effective_rate:x.rate)+'%</b></div>'
+   +'<div class="box"><span>PS Maart commission (average)</span><b>'+esc(x.effective_rate!=null?x.effective_rate:x.rate)+'%</b></div>'
    +'</div></div>';
   document.getElementById("withdrawCard").style.display="block";
   var h=await supabaseClient.from("payout_requests").select("*").order("id",{ascending:false}).limit(50);

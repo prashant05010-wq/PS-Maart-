@@ -11,7 +11,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="dp-style.css">
-<title>Refer &amp; Earn | PS Mart</title>
+<title>Refer &amp; Earn | PS Maart</title>
 <style>
 .re-hero{background:linear-gradient(135deg,#3B2416,#6b3f1f);color:#f0bd50;border-radius:18px;padding:22px 18px;text-align:center;margin-bottom:14px}
 .re-hero .big{font:700 30px Georgia,serif;margin:6px 0}.re-hero p{margin:4px 0;color:#ead9b8;font-size:15px}
@@ -61,22 +61,22 @@ function draw(){
     +'<div class="dp-card"><div class="re-code"><small>Aapka Referral Code</small><br><span>'+esc(D.code)+'</span></div>'
     +'<div class="dp-row"><button class="dp-btn gold" id="bCopy">📋 Link copy</button><button class="dp-btn green" id="bWa">WhatsApp</button></div><button class="dp-btn line" id="bShare" style="display:none">Aur tareeke se share karein</button>'
     +'<div class="re-steps"><div><b>1️⃣</b>Dost ko link bhejein</div><div><b>2️⃣</b>Dost sign up karke ₹'+esc(R.min_order)+'+ ka order kare</div><div><b>3️⃣</b>Order poora hote hi dono ko ₹ reward</div></div>'
-    +'<div class="dp-hint">Reward seedha aapke <a href="wallet.html" style="color:#C9922E;font-weight:700">PS Mart Wallet</a> me jama hota hai, checkout par use hota hai. Order deliver hone ke '+esc(R.hold_days)+' din baad (return window) bina cancel/return ke reward milta hai. Ek customer se max '+esc(R.cap)+' referrals par reward.</div></div>'
+    +'<div class="dp-hint">Reward seedha aapke <a href="wallet.html" style="color:#C9922E;font-weight:700">PS Maart Wallet</a> me jama hota hai, checkout par use hota hai. Order deliver hone ke '+esc(R.hold_days)+' din baad (return window) bina cancel/return ke reward milta hai. Ek customer se max '+esc(R.cap)+' referrals par reward.</div></div>'
     +'<div class="dp-grid"><div class="dp-stat"><small>Friends</small><b>'+D.stats.total+'</b></div><div class="dp-stat"><small>Order poora</small><b>'+D.stats.completed+'</b></div><div class="dp-stat"><small>Pending</small><b>'+D.stats.pending+'</b></div><div class="dp-stat gold"><small>Aapki kamayi</small><b>'+dpInr(D.stats.earned)+'</b></div></div>';
     h+='<h3 style="font-family:Georgia,serif;margin:14px 0 8px">Mere Friends</h3>'+(D.referrals.length?D.referrals.map(function(r){return '<div class="dp-card" style="padding:12px;display:flex;justify-content:space-between;align-items:center"><div><b>'+esc(r.name)+'</b><div class="dp-hint">Judne ki tarikh: '+dpDay(r.registered_at)+(r.completed_at?' · Order poora: '+dpDay(r.completed_at):'')+'</div></div>'+(r.status==="completed"?dpBadge("paid"):r.flagged?dpBadge("pending"):r.status==="blocked"?dpBadge("suspended"):dpBadge("pending"))+'</div>';}).join(""):'<div class="dp-card">Abhi koi friend nahi judha. Link share karein!</div>');
   }
   if(R.levels_enabled){
     var nx=D.next,cur=D.level,pct=nx?Math.min(100,Math.round(D.completed_orders/nx.orders_needed*100)):100;
-    h+='<h3 style="font-family:Georgia,serif;margin:18px 0 8px">🏆 PS Mart Rewards Club</h3><div class="dp-card"><div style="display:flex;justify-content:space-between;align-items:center"><div><small style="color:#7c6a58">Aapka level</small><div style="font:700 24px Georgia,serif">'+(cur?(ICON[cur.no]||"⭐")+' '+esc(cur.name):'Abhi shuruaat')+'</div></div><div style="text-align:right"><small style="color:#7c6a58">Poore order</small><div style="font:700 24px Georgia,serif">'+D.completed_orders+'</div></div></div>'
+    h+='<h3 style="font-family:Georgia,serif;margin:18px 0 8px">🏆 PS Maart Rewards Club</h3><div class="dp-card"><div style="display:flex;justify-content:space-between;align-items:center"><div><small style="color:#7c6a58">Aapka level</small><div style="font:700 24px Georgia,serif">'+(cur?(ICON[cur.no]||"⭐")+' '+esc(cur.name):'Abhi shuruaat')+'</div></div><div style="text-align:right"><small style="color:#7c6a58">Poore order</small><div style="font:700 24px Georgia,serif">'+D.completed_orders+'</div></div></div>'
     +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
     +(nx?'<div style="font-weight:700">Bas <span style="color:#C9922E">'+nx.remaining+' order aur</span> → '+esc(ICON[(D.levels.find(function(l){return l.name===nx.name;})||{}).level_no]||"🎁")+' '+esc(nx.name)+': '+(nx.reward_type==="wallet"?'₹'+esc(nx.amount)+' gift card':esc(nx.gift_name))+'</div>':'<div style="font-weight:700">🎉 Aap sabse upar ke level par hain!</div>')
     +'<div class="dp-hint">Sirf ₹'+esc(R.level_min_order)+' ya usse upar ke poore ho chuke orders gine jate hain (deliver hone ke '+esc(R.hold_days)+' din baad, bina cancel/return ke).</div></div>'
-    +'<div class="dp-card">'+D.levels.map(function(l){var st=l.reward_status;return '<div class="lv'+(l.reached?'':' locked')+'"><div class="ic">'+(ICON[l.level_no]||"⭐")+'</div><div style="flex:1"><b>'+esc(l.name)+'</b> · '+l.orders_needed+' orders<div class="dp-hint">'+(l.reward_type==="wallet"?'₹'+esc(l.amount)+' PS Mart gift card':'🎁 '+esc(l.gift_name)+' (ghar bhejenge)')+'</div></div><div>'+(l.reached?(st==="unlocked"?'<span class="dp-badge pending">Claim karein</span>':'<span class="dp-badge paid">Mil gaya</span>'):'🔒')+'</div></div>';}).join("")+'</div>';
+    +'<div class="dp-card">'+D.levels.map(function(l){var st=l.reward_status;return '<div class="lv'+(l.reached?'':' locked')+'"><div class="ic">'+(ICON[l.level_no]||"⭐")+'</div><div style="flex:1"><b>'+esc(l.name)+'</b> · '+l.orders_needed+' orders<div class="dp-hint">'+(l.reward_type==="wallet"?'₹'+esc(l.amount)+' PS Maart gift card':'🎁 '+esc(l.gift_name)+' (ghar bhejenge)')+'</div></div><div>'+(l.reached?(st==="unlocked"?'<span class="dp-badge pending">Claim karein</span>':'<span class="dp-badge paid">Mil gaya</span>'):'🔒')+'</div></div>';}).join("")+'</div>';
   }
   h+='<h3 style="font-family:Georgia,serif;margin:18px 0 8px">🎟️ Mere Rewards</h3>';
   h+=D.rewards.length?D.rewards.map(function(r){
     var title=r.reward_type==="wallet"?'₹'+esc(r.amount)+(r.gift_code?' gift card':' wallet reward'):esc(r.gift_name||"Gift");
-    var src={referral_friend:"Welcome reward",referral_referrer:"Refer & Earn",level:"Level "+(r.level_no||"")+" reward",admin:"PS Mart bonus"}[r.source]||r.source;
+    var src={referral_friend:"Welcome reward",referral_referrer:"Refer & Earn",level:"Level "+(r.level_no||"")+" reward",admin:"PS Maart bonus"}[r.source]||r.source;
     var body='<div class="dp-hint">'+esc(src)+' · '+dpDay(r.created_at)+'</div>';
     if(r.reward_type==="wallet"&&!r.gift_code){
       body+='<div class="dp-hint">Wallet me jama ho gaya ✓ <a href="wallet.html" style="color:#C9922E;font-weight:700">Wallet dekhein</a></div>';
@@ -87,15 +87,15 @@ function draw(){
       body+='<div class="dp-hint">Status: <b>'+esc(lab)+'</b>'+(r.note?' · '+esc(r.note):'')+'</div>'+(r.status==="unlocked"?'<button class="dp-btn gold sm" data-claim="'+r.id+'" data-gift="'+esc(r.gift_name||"Gift")+'">Address daalkar claim karein</button>':'');
     }
     return '<div class="dp-card" style="padding:12px"><div style="display:flex;justify-content:space-between"><b>'+title+'</b>'+dpBadge(r.status==="issued"||r.status==="delivered"?"paid":r.status==="cancelled"?"suspended":"pending")+'</div>'+body+'</div>';}).join(""):'<div class="dp-card">Abhi koi reward nahi. Order poore karein aur dosto ko bulayein!</div>';
-  h+='<div class="dp-hint" style="margin:14px 0">Rewards PS Mart ke niyamon ke hisab se hain. Galat tareeke (khud ke naam se baar-baar account, nakli order) par reward cancel ho sakta hai. Same address ya shak hone par admin jaanch karta hai.</div>';
+  h+='<div class="dp-hint" style="margin:14px 0">Rewards PS Maart ke niyamon ke hisab se hain. Galat tareeke (khud ke naam se baar-baar account, nakli order) par reward cancel ho sakta hai. Same address ya shak hone par admin jaanch karta hai.</div>';
   document.getElementById("main").innerHTML=h;
   document.querySelectorAll("[data-code]").forEach(function(b){b.onclick=function(){var c=b.dataset.code;navigator.clipboard?navigator.clipboard.writeText(c).then(function(){dpMsg("msg","Code copy ho gaya ✓","ok");}):prompt("Code:",c);};});
   document.querySelectorAll("[data-claim]").forEach(function(b){b.onclick=function(){openClaim(Number(b.dataset.claim),b.dataset.gift);};});
   if(R.referral_enabled){
-    var txt="PS Mart par shopping karein! Mere link se judein, pehle order par ₹"+R.friend_reward+" ka reward pao: "+link;
+    var txt="PS Maart par shopping karein! Mere link se judein, pehle order par ₹"+R.friend_reward+" ka reward pao: "+link;
     document.getElementById("bCopy").onclick=function(){navigator.clipboard?navigator.clipboard.writeText(link).then(function(){dpMsg("msg","Link copy ho gaya ✓","ok");}):prompt("Link:",link);};
     document.getElementById("bWa").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener");};
-    if(navigator.share){var b=document.getElementById("bShare");b.style.display="block";b.onclick=function(){navigator.share({title:"PS Mart",text:txt,url:link}).catch(function(){});};}
+    if(navigator.share){var b=document.getElementById("bShare");b.style.display="block";b.onclick=function(){navigator.share({title:"PS Maart",text:txt,url:link}).catch(function(){});};}
   }
 }
 function openClaim(id,name){claimId=id;document.getElementById("claimGift").textContent=name;dpMsg("cmsg","");document.getElementById("claimModal").classList.add("show");}

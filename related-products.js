@@ -1,4 +1,4 @@
-/* PS Mart - Related Products & Recommendations (product.html)
+/* PS Maart - Related Products & Recommendations (product.html)
    Sirf approved + in-stock + visible products. Koi fake data nahi.
    Existing supabaseClient reuse hota hai; koi nayi table / secret key nahi.
    Sections: Similar Products, More From This Category, You May Also Like,

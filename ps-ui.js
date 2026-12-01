@@ -1,5 +1,5 @@
 /* =====================================================
-   PS Mart - Marketplace UI  (ps-ui.js)
+   PS Maart - Marketplace UI  (ps-ui.js)
    Ye file app.js ke BAAD load hoti hai aur
    card() aur detail() ko clean marketplace style deti hai.
 ===================================================== */
@@ -232,10 +232,10 @@ function psInitSlider() {
 /* ===== SEO: product page ka title, description aur Product schema (JSON-LD) ===== */
 function psSeoProduct(p) {
   var name = String(p.name || "Product").trim();
-  var desc = String(p.description || ("Buy " + name + " online at PS Mart.")).replace(/\s+/g, " ").trim().slice(0, 160);
+  var desc = String(p.description || ("Buy " + name + " online at PS Maart.")).replace(/\s+/g, " ").trim().slice(0, 160);
   var img = (Array.isArray(p.image_urls) && p.image_urls[0]) || p.image_url || p.image || "";
   var url = location.origin + location.pathname + "?id=" + encodeURIComponent(p.id);
-  document.title = name + " | PS Mart";
+  document.title = name + " | PS Maart";
   function meta(attr, key, val) {
     var m = document.querySelector("meta[" + attr + "=\"" + key + "\"]");
     if (!m) { m = document.createElement("meta"); m.setAttribute(attr, key); document.head.appendChild(m); }
@@ -405,7 +405,7 @@ async function detail() {
         '<h2 style="font:700 26px \'Cormorant Garamond\',Georgia,serif;margin:18px 0 8px;color:#43250f">Delivery details</h2>' +
         '<div class="ps-row addr" onclick="openLocation()"><span>🏠 ' + addrText + '</span><a href="#" onclick="return false">›</a></div>' +
         '<div class="ps-row"><span>🚚 Free delivery available</span></div>' +
-        '<div class="ps-row"><span>🏪 Seller: PS Mart Seller</span></div>' +
+        '<div class="ps-row"><span>🏪 Seller: PS Maart Seller</span></div>' +
 
         '<div class="ps-stock">' + stock + '</div>' +
 
@@ -421,14 +421,14 @@ async function detail() {
 
     '<details class="ps-sec ps-wide ps-acc"><summary><h2>All details</h2><i class="ps-chev" aria-hidden="true"></i></summary>' +
       '<div class="ps-acc-body"><p style="font-size:14px;line-height:1.7;color:#333;margin:0">' +
-      psEsc(p.description || "Premium quality product available on PS Mart.") + '</p></div></details>' +
+      psEsc(p.description || "Premium quality product available on PS Maart.") + '</p></div></details>' +
 
     '<details class="ps-sec ps-wide ps-acc"><summary><h2>Specifications</h2><i class="ps-chev" aria-hidden="true"></i></summary>' +
       '<div class="ps-acc-body"><table class="spec-table">' +
         '<tr><td>Product Name</td><td>' + psEsc(p.name) + '</td></tr>' +
         '<tr><td>Category</td><td>' + (cats[Number(p.category_id)] || "General") + '</td></tr>' +
         '<tr><td>Availability</td><td>' + (inStock ? "In Stock" : "Out of Stock") + '</td></tr>' +
-        '<tr><td>Seller</td><td>PS Mart Seller</td></tr>' +
+        '<tr><td>Seller</td><td>PS Maart Seller</td></tr>' +
         psExtraSpecRows(p) +
       '</table></div></details>' +
 

@@ -11,7 +11,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="dp-style.css">
-<title>Seller Delivery | PS Mart</title>
+<title>Seller Delivery | PS Maart</title>
 <script src="no-zoom.js"></script>
 </head>
 <body class="dp">
@@ -20,7 +20,7 @@
   <div id="msg"></div>
   <div class="dp-card">
     <h2>Delivery method</h2>
-    <label style="display:flex;gap:10px;margin:10px 0"><input type="radio" name="m" value="psmart" style="width:20px;height:20px"> <span><b>PS Mart Delivery Partner</b><br><small>Admin aapke packed orders ke liye PS Mart partner assign karega.</small></span></label>
+    <label style="display:flex;gap:10px;margin:10px 0"><input type="radio" name="m" value="psmart" style="width:20px;height:20px"> <span><b>PS Maart Delivery Partner</b><br><small>Admin aapke packed orders ke liye PS Maart partner assign karega.</small></span></label>
     <label style="display:flex;gap:10px;margin:10px 0"><input type="radio" name="m" value="own" style="width:20px;height:20px"> <span><b>Mera apna delivery person</b><br><small>Aap apni team me se assign karenge. Unhe bhi QR scan + customer OTP zaruri hai.</small></span></label>
     <button class="dp-btn gold" onclick="savePref()">Save karein</button>
   </div>
@@ -57,7 +57,7 @@ async function load(){
     h+='<div class="dp-card"><div style="display:flex;justify-content:space-between"><h3>Order #'+dpEsc(r.order_id)+'</h3><span class="dp-badge '+dpEsc(r.status)+'">'+dpEsc(r.status)+'</span></div>'
     +(r.has_label?'':'<div class="dp-msg info">Pehle seller-orders se package label print karein (QR ke liye).</div>');
     if(has){
-      h+='<div class="dp-kv"><b>Assigned to</b>'+dpEsc(r.partner_name||"")+' ('+(mine?"Aapki team":"PS Mart")+')</div><div class="dp-kv"><b>Status</b>'+dpBadge(r.assignment_status)+'</div>';
+      h+='<div class="dp-kv"><b>Assigned to</b>'+dpEsc(r.partner_name||"")+' ('+(mine?"Aapki team":"PS Maart")+')</div><div class="dp-kv"><b>Status</b>'+dpBadge(r.assignment_status)+'</div>';
       if(r.fail_reason)h+='<div class="dp-msg bad">Delivery fail: '+dpEsc(r.fail_reason)+'</div>';
       if(r.reschedule_request)h+='<div class="dp-msg info">Partner ki reschedule request: '+dpEsc(r.reschedule_request)+'</div>';
       if(r.reschedule_at)h+='<div class="dp-hint">Reschedule: '+dpDate(r.reschedule_at)+'</div>';
@@ -65,10 +65,10 @@ async function load(){
         h+=sel(r.seller_order_id)+'<button class="dp-btn line sm" onclick="assign(\''+dpEsc(r.seller_order_id)+'\',1)">Reassign</button>';
         if(["failed","assigned","scanned"].indexOf(r.assignment_status)>-1)h+='<button class="dp-btn gold sm" onclick="resched('+r.assignment_id+')">Reschedule</button>';
       }
-      if(!mine&&r.assignment_status==="failed")h+='<div class="dp-hint">PS Mart delivery ko admin reschedule karega.</div>';
+      if(!mine&&r.assignment_status==="failed")h+='<div class="dp-hint">PS Maart delivery ko admin reschedule karega.</div>';
     }else if(PREF==="own"){
       h+=TEAM.length?sel(r.seller_order_id)+'<button class="dp-btn gold sm" onclick="assign(\''+dpEsc(r.seller_order_id)+'\',0)">Assign karein</button>':'<div class="dp-hint">Pehle upar team me delivery person jodein.</div>';
-    }else h+='<div class="dp-hint">PS Mart partner admin assign karega.</div>';
+    }else h+='<div class="dp-hint">PS Maart partner admin assign karega.</div>';
     h+='</div>';
   });
   document.getElementById("orders").innerHTML=h;

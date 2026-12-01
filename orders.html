@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://checkout.razorpay.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.postalpincode.in https://api.razorpay.com https://lumberjack.razorpay.com https://lumberjack-cx.razorpay.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'">
 <script>if (window.top !== window.self) { window.top.location = window.self.location; }</script>
-<title>My Orders | PS Mart</title>
+<title>My Orders | PS Maart</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -92,7 +92,7 @@ button,input,select{font-family:inherit}
 <body>
 
 <div class="pm-head" role="banner">
-  <a class="pm-logo" href="index.html"><i>PS</i><span>PS Mart</span></a>
+  <a class="pm-logo" href="index.html"><i>PS</i><span>PS Maart</span></a>
   <div class="pm-search">
     <input id="search" type="text" placeholder="Search for Products, Brands and More" onkeydown="if(event.key==='Enter') search()">
     <button onclick="search()" aria-label="Search">🔍</button>
@@ -342,7 +342,7 @@ async function payNow(orderId,btn){
   var d=r.data,settled=false;
   var rzp=new Razorpay({
     key:d.key_id,amount:d.amount,currency:d.currency||"INR",order_id:d.razorpay_order_id,
-    name:"PS Mart",description:"Order #"+orderId,
+    name:"PS Maart",description:"Order #"+orderId,
     prefill:{email:(user&&user.email)||""},theme:{color:"#43250f"},
     handler:async function(resp){
       settled=true;

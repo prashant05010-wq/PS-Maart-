@@ -1,4 +1,4 @@
-/* PS Mart - Seller Rewards & Achievements.
+/* PS Maart - Seller Rewards & Achievements.
    Koi secret key nahi. Sab hisaab server (RPC sr_my_rewards) karta hai; yahan sirf dikhaya jata hai. */
 (function(){
   function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
@@ -76,7 +76,7 @@
     h+='<div class="sr-card"><h3>Achievement history</h3>'+(d.history.length?'<div class="sr-scroll"><table class="sr-hist"><tr><th>Tarikh</th><th>Milestone</th><th>Reward</th><th>Status</th></tr>'
       +d.history.map(function(x){return '<tr><td>'+day(x.achieved_at)+'</td><td>'+esc(x.tier_name)+'<br><small>'+x.products_required+' products</small></td><td>'+(Number(x.reward_amount)>0?inr(x.reward_amount):"—")+'</td><td>'+statusPill(x)+'</td></tr>';}).join("")+'</table></div>':'<div class="sr-note">Abhi koi milestone nahi. Pehla milestone ke liye products upload karte rahiye.</div>')+'</div>';
 
-    h+='<div class="sr-note">Sirf admin-approved, live aur genuine products ginti me aate hain. Duplicate, copied, fake ya low-quality products ginti me nahi aate. Har reward admin verification, program ke niyam aur uplabdh budget par nirbhar hai. PS Mart orders ya sales ki koi guarantee nahi deta. Aap PS Mart ke saath apne dusre platforms par bhi bech sakte hain.</div>';
+    h+='<div class="sr-note">Sirf admin-approved, live aur genuine products ginti me aate hain. Duplicate, copied, fake ya low-quality products ginti me nahi aate. Har reward admin verification, program ke niyam aur uplabdh budget par nirbhar hai. PS Maart orders ya sales ki koi guarantee nahi deta. Aap PS Maart ke saath apne dusre platforms par bhi bech sakte hain.</div>';
     root.innerHTML=h;
   }
 

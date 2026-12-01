@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="dp-style.css">
-<title>My Wallet | PS Mart</title>
+<title>My Wallet | PS Maart</title>
 <style>
 :root{--w-brown:#3B2416;--w-gold:#C9922E;--w-cream:#F7F1E8}
 .w-hero{background:linear-gradient(135deg,#3B2416,#6b3f1f);color:#f0bd50;border-radius:20px;padding:22px 18px;margin-bottom:14px;position:relative;overflow:hidden;animation:wIn .4s ease both}
@@ -50,7 +50,7 @@
 <script>
 var UID=null,S=null,R=null,OP=null,FILTER="all",ROWS=[],PAGE=30,MORE=false;
 var TYPE={order_reward:["🏆","Order reward"],referral_reward:["🤝","Referral reward"],cashback:["💰","Cashback"],order_refund:["↩️","Order refund"],
-  wallet_debit:["🛍️","Wallet payment"],wallet_credit:["➕","Wallet credit"],promo_bonus:["🎁","Promotional bonus"],admin_adjustment:["🛠️","PS Mart adjustment"],reward_reversal:["⚠️","Reward reversed"]};
+  wallet_debit:["🛍️","Wallet payment"],wallet_credit:["➕","Wallet credit"],promo_bonus:["🎁","Promotional bonus"],admin_adjustment:["🛠️","PS Maart adjustment"],reward_reversal:["⚠️","Reward reversed"]};
 var FILTERS=[["all","All"],["credits","Credits"],["debits","Debits"],["cashback","Cashback"],["rewards","Rewards"],["referrals","Referrals"],["refunds","Refunds"]];
 function esc(v){return dpEsc(v);}
 function login(){document.getElementById("main").innerHTML='<div class="dp-card" style="text-align:center"><h2>My Wallet</h2><p>Apna wallet dekhne ke liye login karein.</p><a class="dp-btn gold" href="login.html">Login / Sign up</a></div>';}
@@ -81,7 +81,7 @@ function draw(){
   h+='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-family:Georgia,serif;margin:6px 0">Transactions</h3><button class="dp-btn line sm" id="stBtn" onclick="statement()">⬇️ Statement (PDF)</button></div>'
    +'<div class="w-chips" id="chips">'+FILTERS.map(function(f){return '<button class="w-chip'+(f[0]===FILTER?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join("")+'</div>'
    +'<div class="dp-card" id="txBox" style="padding:4px 14px"></div><div id="moreBox" style="text-align:center;margin:10px 0"></div>'
-   +'<div class="dp-hint" style="margin:14px 0">Wallet balance sirf PS Mart par shopping ke liye hai. Bank/UPI me nikalna abhi available nahi hai.</div>';
+   +'<div class="dp-hint" style="margin:14px 0">Wallet balance sirf PS Maart par shopping ke liye hai. Bank/UPI me nikalna abhi available nahi hai.</div>';
   document.getElementById("main").innerHTML=h;
   document.querySelectorAll(".w-chip").forEach(function(b){b.onclick=function(){FILTER=b.dataset.f;document.querySelectorAll(".w-chip").forEach(function(x){x.classList.toggle("on",x===b);});loadTx(true);};});
 }
@@ -169,7 +169,7 @@ async function statement(){
     try{var p=await supabaseClient.from("profiles").select("full_name").eq("id",UID).maybeSingle();name=(p.data&&p.data.full_name)||"";}catch(e){}
     var W=doc.internal.pageSize.getWidth();
     doc.setFillColor(59,36,22);doc.rect(0,0,W,64,"F");
-    doc.setTextColor(240,189,80);doc.setFont("helvetica","bold");doc.setFontSize(20);doc.text("PS Mart",36,30);
+    doc.setTextColor(240,189,80);doc.setFont("helvetica","bold");doc.setFontSize(20);doc.text("PS Maart",36,30);
     doc.setFontSize(12);doc.setTextColor(255,243,207);doc.text("Wallet Statement",36,49);
     doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(59,36,22);
     doc.text("Customer: "+lat(name||u.email||UID),36,86);
@@ -191,7 +191,7 @@ async function statement(){
       margin:{left:36,right:36,bottom:36}});
     var n=doc.internal.getNumberOfPages(),H=doc.internal.pageSize.getHeight();
     for(var pg=1;pg<=n;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(124,106,88);
-      doc.text("PS Mart Wallet - balance sirf PS Mart par shopping ke liye hai.",36,H-16);doc.text("Page "+pg+" of "+n,W-36,H-16,{align:"right"});}
+      doc.text("PS Maart Wallet - balance sirf PS Maart par shopping ke liye hai.",36,H-16);doc.text("Page "+pg+" of "+n,W-36,H-16,{align:"right"});}
     doc.save("ps-mart-wallet-statement.pdf");
     dpMsg("msg","Statement PDF download ho gayi ✓","ok");
   }catch(e){dpMsg("msg",e.message,"bad");}

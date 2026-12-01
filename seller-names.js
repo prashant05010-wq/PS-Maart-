@@ -1,4 +1,4 @@
-/* PS Mart - seller-names.js
+/* PS Maart - seller-names.js
    Har product card, product page aur order me us product ke ASLI seller ka naam dikhata hai.
    Naam Supabase ke function get_product_seller_names / get_seller_names se aata hai (sirf shop ka naam).
    Naam na mile to purana label waise hi rehta hai. Koi secret key nahi. */
@@ -65,7 +65,7 @@
     if (!name || c.querySelector(".psn-sold")) return;
     var smalls = c.querySelectorAll("small");
     for (var i = 0; i < smalls.length; i++) {
-      if ((smalls[i].textContent || "").trim() === "PS Mart Seller") {
+      if ((smalls[i].textContent || "").trim() === "PS Maart Seller") {
         smalls[i].textContent = "Sold by " + name; return;
       }
     }
@@ -81,11 +81,11 @@
     var d = document.getElementById("detail");
     if (!d || !name) return;
     var w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT, null, false), hits = [], n;
-    while ((n = w.nextNode())) { if (n.nodeValue.indexOf("PS Mart Seller") > -1) hits.push(n); }
+    while ((n = w.nextNode())) { if (n.nodeValue.indexOf("PS Maart Seller") > -1) hits.push(n); }
     hits.forEach(function (t) {
       var p = t.parentNode;
-      if (p && p.tagName === "SMALL" && t.nodeValue.trim() === "PS Mart Seller") t.nodeValue = "Sold by " + name;
-      else t.nodeValue = t.nodeValue.split("PS Mart Seller").join(name);
+      if (p && p.tagName === "SMALL" && t.nodeValue.trim() === "PS Maart Seller") t.nodeValue = "Sold by " + name;
+      else t.nodeValue = t.nodeValue.split("PS Maart Seller").join(name);
     });
   }
 
@@ -96,7 +96,7 @@
     /* detail */
     var pid = new URLSearchParams(location.search).get("id");
     var d = document.getElementById("detail");
-    var needDetail = d && pid && /PS Mart Seller/.test(d.textContent || "");
+    var needDetail = d && pid && /PS Maart Seller/.test(d.textContent || "");
     /* orders */
     var ords = [].slice.call(document.querySelectorAll("[data-psn-seller]:not([data-psn-done])"));
 

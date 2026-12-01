@@ -1,4 +1,4 @@
-/* PS Mart premium look: sirf halka CSS (transform + opacity). Blur ya bhaari effect nahi, taaki sasta Android phone bhi smooth chale. */
+/* PS Maart premium look: sirf halka CSS (transform + opacity). Blur ya bhaari effect nahi, taaki sasta Android phone bhi smooth chale. */
 .pm-rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
 .pm-rv.in{opacity:1;transform:none}
 /* navigation */

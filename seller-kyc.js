@@ -1,4 +1,4 @@
-/* PS Mart - Seller KYC (PAN / GST / bank) aur tax summary. Sab check server RPC me hota hai (seller_kyc_submit). */
+/* PS Maart - Seller KYC (PAN / GST / bank) aur tax summary. Sab check server RPC me hota hai (seller_kyc_submit). */
 (function(){
   function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
   function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});}
@@ -20,7 +20,7 @@
         +'<div class="sr-stat"><small>Bikri (shuru: '+esc(t.from)+')</small><b>'+inr(t.gross)+'</b></div>'
         +'<div class="sr-stat"><small>GST TCS (aapke GST account me credit)</small><b>'+inr(t.tcs)+'</b></div>'
         +'<div class="sr-stat"><small>Income-tax TDS (aapke PAN me credit)</small><b>'+inr(t.tds)+'</b></div></div>'
-        +'<div class="sr-note">Ye PS Mart ke hisaab se anumaan hai. TCS GST portal par aur TDS 26AS/AIS me dikhta hai. Final hisaab apne CA se milayein.</div></div>';
+        +'<div class="sr-note">Ye PS Maart ke hisaab se anumaan hai. TCS GST portal par aur TDS 26AS/AIS me dikhta hai. Final hisaab apne CA se milayein.</div></div>';
     }
     h+='<div class="sr-card"><h3>KYC aur bank jaankari</h3><small>Jaankari sahi rakhein. Galat jaankari par payout ruk sakta hai. Aadhaar number hum nahi maangte.</small>'
       +'<label>Kanooni naam (jaise PAN par hai)</label><input id="kLegal" value="'+esc(d.legal_name||"")+'" maxlength="100">'

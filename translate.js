@@ -1,5 +1,5 @@
 /* =====================================================
-   PS MART - translate-extra.js
+   PS MAART - translate-extra.js
    translate.js ke BAAD load karein. Isme:
    1) naye page ke text ke translations (19 languages)
    2) Hindi poori Devanagari mein
@@ -50,7 +50,7 @@ var PS_EXTRA = {
 "FREE": "मुफ़्त",
 "Search for Products, Brands and More": "प्रोडक्ट्स, ब्रांड्स और बहुत कुछ खोजें",
 "👤 Login": "👤 लॉगिन",
-"Sell on PS Mart": "PS Mart पर बेचें",
+"Sell on PS Maart": "PS Maart पर बेचें",
 "🛒 Cart": "🛒 कार्ट",
 "Delivery location": "डिलीवरी की जगह",
 "Select your location →": "अपनी लोकेशन चुनें →",
@@ -62,7 +62,7 @@ var PS_EXTRA = {
 "Home": "होम",
 "Grocery": "किराना",
 "Accessories": "एक्सेसरीज़",
-"PS MART EXCLUSIVE": "PS MART एक्सक्लूसिव",
+"PS MAART EXCLUSIVE": "PS MAART एक्सक्लूसिव",
 "Big Deals": "बड़े ऑफर",
 "Every Day": "हर दिन",
 "Shop Now →": "अभी खरीदें →",
@@ -866,7 +866,7 @@ var PS_DICT_CACHE = {};
   try{
     var q = new URLSearchParams(location.search).get("lang");
     if(q && (q === "English" || PS_LANG_CODES[q])){ localStorage.setItem("psmart-language", q); }
-    console.info("PS Mart translate-extra.js loaded. Language:", localStorage.getItem("psmart-language") || "English");
+    console.info("PS Maart translate-extra.js loaded. Language:", localStorage.getItem("psmart-language") || "English");
   }catch(e){}
 })();
 

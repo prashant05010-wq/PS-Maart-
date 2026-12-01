@@ -1,4 +1,4 @@
-/* PS Mart - PWA: service worker register + "Install app" bar
+/* PS Maart - PWA: service worker register + "Install app" bar
    Android/Chrome: asli Install button. iPhone (Safari): "Add to Home Screen" ka tip.
    Pehle se installed (standalone) ho to kuch nahi dikhta. Dismiss karne par 7 din tak dobara nahi. */
 (function () {
@@ -51,7 +51,7 @@
 
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault(); deferred = e;
-    show("PS Mart app install karein", "Home screen se seedha kholein, tez aur app jaisa.", "Install", function () {
+    show("PS Maart app install karein", "Home screen se seedha kholein, tez aur app jaisa.", "Install", function () {
       if (!deferred) return;
       deferred.prompt();
       deferred.userChoice.then(function () { deferred = null; remember(); hide(); }).catch(function () { hide(); });
@@ -65,7 +65,7 @@
   var isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
   if (isIOS && isSafari) {
     setTimeout(function () {
-      show("PS Mart ko Home Screen par rakhein", "Neeche Share button dabayein, phir \"Add to Home Screen\" chunein.", "", null);
+      show("PS Maart ko Home Screen par rakhein", "Neeche Share button dabayein, phir \"Add to Home Screen\" chunein.", "", null);
     }, 4000);
   }
 })();

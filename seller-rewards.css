@@ -1,4 +1,4 @@
-/* PS Mart - Seller Rewards & Achievements (scoped .sr-*). Brand: #3B2416 / #C9922E / #F7F1E8 */
+/* PS Maart - Seller Rewards & Achievements (scoped .sr-*). Brand: #3B2416 / #C9922E / #F7F1E8 */
 .sr-wrap{max-width:880px;margin:0 auto;padding:12px 12px 90px}
 .sr-hero{background:linear-gradient(135deg,#3B2416,#5a3520);color:#F7F1E8;border-radius:18px;padding:18px;display:flex;gap:16px;align-items:center;border:1px solid #C9922E;box-shadow:0 10px 26px rgba(59,36,22,.25)}
 .sr-hero h2{margin:0 0 2px;font:700 22px Georgia,serif;color:#f0bd50}

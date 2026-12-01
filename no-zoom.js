@@ -1,4 +1,4 @@
-/* PS Mart - Zoom lock (app jaisa): pinch-zoom, double-tap zoom aur Ctrl+scroll zoom band.
+/* PS Maart - Zoom lock (app jaisa): pinch-zoom, double-tap zoom aur Ctrl+scroll zoom band.
    Sirf zoom rokta hai; scroll, tap aur click normal chalte hain. */
 (function(){
   try{

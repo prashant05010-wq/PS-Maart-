@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'">
 <script>if (window.top !== window.self) { window.top.location = window.self.location; }</script>
-<title>Add Product | PS Mart</title>
+<title>Add Product | PS Maart</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ button:disabled{opacity:.6;cursor:wait}
 </head>
 <body>
 
-<header><h2>🏪 PS Mart — Seller</h2><a href="seller-dashboard.html">Dashboard</a></header>
+<header><h2>🏪 PS Maart — Seller</h2><a href="seller-dashboard.html">Dashboard</a></header>
 
 <div class="box">
 <h1>Add New Product</h1>
@@ -409,7 +409,7 @@ document.getElementById("productForm").addEventListener("submit", async function
     images.forEach(function(x){ URL.revokeObjectURL(x.url); });
     images = []; paint();
   }catch(err){
-    console.error("PS Mart product submit:", err);
+    console.error("PS Maart product submit:", err);
     if(uploaded.length){ try{ await supabaseClient.storage.from("product-images").remove(uploaded); }catch(x){} }
     var msg = (err && err.message) || "Pata nahi kya hua";
     if(/row-level security|violates/i.test(msg)) msg += " (ps-mart-product-fields.sql aur ps-mart-rls.sql run hui hain? Aap approved seller hain?)";

@@ -1,4 +1,4 @@
-/* PS Mart - Social icons (Facebook, Instagram, YouTube, X).
+/* PS Maart - Social icons (Facebook, Instagram, YouTube, X).
    Links admin dashboard > "Social Links" tab se set hote hain. Khali link wala icon nahi dikhta;
    koi bhi link na ho to kuch bhi nahi dikhta. Is file me koi secret nahi (anon key public hoti hai). */
 (function(){
@@ -31,11 +31,11 @@
     if(!host||host.querySelector(".ps-social"))return;
     css();
     var box=document.createElement("div");box.className="ps-social";
-    var lab=document.createElement("small");lab.textContent="Follow PS Mart";box.appendChild(lab);
+    var lab=document.createElement("small");lab.textContent="Follow PS Maart";box.appendChild(lab);
     Object.keys(NAMES).forEach(function(k){
       var u=links[k],live=u&&OK[k].test(u),a=document.createElement(live?"a":"span");
       a.className="ps-soc";a.innerHTML=ICONS[k];a.title=NAMES[k]+(live?"":" - coming soon");
-      if(live){a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","PS Mart on "+NAMES[k]);}
+      if(live){a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","PS Maart on "+NAMES[k]);}
       else{a.setAttribute("aria-label",NAMES[k]+" coming soon");a.setAttribute("aria-disabled","true");a.classList.add("off");}
       box.appendChild(a);
     });

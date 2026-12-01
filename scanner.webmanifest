@@ -1,7 +1,7 @@
 {
-  "name": "PS Mart Scanner",
+  "name": "PS Maart Scanner",
   "short_name": "PS Scanner",
-  "description": "PS Mart delivery partners ke liye: parcel scan karein, OTP se delivery poori karein.",
+  "description": "PS Maart delivery partners ke liye: parcel scan karein, OTP se delivery poori karein.",
   "id": "psmart-scanner",
   "start_url": "delivery-scan.html",
   "scope": "./",

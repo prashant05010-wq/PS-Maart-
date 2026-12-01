@@ -1,4 +1,4 @@
-/* PS Mart - ps-auth.js : login, signup, forgot/reset password ke liye shared helpers.
+/* PS Maart - ps-auth.js : login, signup, forgot/reset password ke liye shared helpers.
    Supabase ki PUBLIC (anon) key hi use hoti hai. Service role key kahin nahi. Password kahin save nahi hota.
    Session wahi purani Supabase session hai (app.js ke saath share hoti hai). */
 (function () {

@@ -1,4 +1,4 @@
-/* PS Mart - Smart Search Suggestions
+/* PS Maart - Smart Search Suggestions
    - Typing par suggestions (sirf approved + visible products)
    - Khali search box par: Recent searches (sirf is device me), Popular categories, Popular products (asli reviews ke hisaab se)
    - Spelling galti: kuch na mile to "Did you mean ...?" (site ke asli product words se)

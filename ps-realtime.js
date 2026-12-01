@@ -1,4 +1,4 @@
-/* PS Mart - ps-realtime.js
+/* PS Maart - ps-realtime.js
    Order/notification badalte hi page apne aap refresh ho (bina reload). Sirf wahi data aata hai jo RLS se user ko dikhna allowed hai.
    Use: <script src="ps-realtime.js" data-tables="orders,seller_orders,notifications"></script> */
 (function () {

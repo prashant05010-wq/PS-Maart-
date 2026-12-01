@@ -31,7 +31,7 @@
 .rf-sec{font:700 18px Georgia,serif;color:#3B2416;margin:18px 0 8px}
 
 </style>
-<title>Seller Refer &amp; Earn | PS Mart</title>
+<title>Seller Refer &amp; Earn | PS Maart</title>
 <script src="no-zoom.js"></script>
 </head>
 <body class="dp">
@@ -87,7 +87,7 @@ function drawOffer(){
 }
 function drawRates(){
   var r=INFO.rates;
-  document.getElementById("rates").innerHTML='<table class="dp-table"><thead><tr><th>Category</th><th>PS Mart commission</th></tr></thead><tbody>'+
+  document.getElementById("rates").innerHTML='<table class="dp-table"><thead><tr><th>Category</th><th>PS Maart commission</th></tr></thead><tbody>'+
     r.categories.map(function(c){return '<tr><td>'+esc(c.name)+'</td><td>'+esc(c.rate)+'%</td></tr>';}).join("")+'</tbody></table>';
 }
 function drawRecent(){
@@ -116,11 +116,11 @@ async function loadRef(){
    +'<div class="dp-kv"><b>Mera Referral Link</b><span id="lnk" style="font-size:13px;word-break:break-all">'+esc(link)+'</span></div>'
    +'<div class="dp-row"><button class="dp-btn gold" id="bCopy">📋 Link copy karein</button><button class="dp-btn green" id="bWa">WhatsApp par share</button></div>'
    +'<button class="dp-btn line" id="bShare" style="display:none">Aur tareeke se share karein</button>'
-   +(Number(R.share_percent)>0?'<details style="margin-top:10px"><summary style="cursor:pointer;color:#C9922E;font-weight:700;font-size:13px">Extra: commission share (alag niyam)</summary><div class="dp-hint">Referred seller ki normal commission shuru hone ke baad pehle '+esc(R.share_days)+' din tak PS Mart ki commission ka <b>'+esc(R.share_percent)+'%</b> bhi aapko milta hai. Ye paisa PS Mart ki apni commission me se hai, referred seller ki kamayi me se nahi kata jata.</div></details>':'');
+   +(Number(R.share_percent)>0?'<details style="margin-top:10px"><summary style="cursor:pointer;color:#C9922E;font-weight:700;font-size:13px">Extra: commission share (alag niyam)</summary><div class="dp-hint">Referred seller ki normal commission shuru hone ke baad pehle '+esc(R.share_days)+' din tak PS Maart ki commission ka <b>'+esc(R.share_percent)+'%</b> bhi aapko milta hai. Ye paisa PS Maart ki apni commission me se hai, referred seller ki kamayi me se nahi kata jata.</div></details>':'');
   document.getElementById("bCopy").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(link).then(function(){dpMsg("msg","Link copy ho gaya ✓","ok");},function(){prompt("Link copy karein:",link);});if(!navigator.clipboard)prompt("Link copy karein:",link);};
-  var txt="PS Mart par seller banein! Pehle "+R.intro_days+" din 0% commission. Mere link se register karein: "+link;
+  var txt="PS Maart par seller banein! Pehle "+R.intro_days+" din 0% commission. Mere link se register karein: "+link;
   document.getElementById("bWa").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener");};
-  if(navigator.share){var b=document.getElementById("bShare");b.style.display="block";b.onclick=function(){navigator.share({title:"PS Mart Seller",text:txt,url:link}).catch(function(){});};}
+  if(navigator.share){var b=document.getElementById("bShare");b.style.display="block";b.onclick=function(){navigator.share({title:"PS Maart Seller",text:txt,url:link}).catch(function(){});};}
 
   var h='<div class="rf-sec">Referral Statistics</div><div class="dp-grid">'
    +st("Total Referrals",s.total)+st("Pending",s.pending)+st("Approved",s.approved)+st(need+" Products Complete",s.milestone_done)+st("Eligible ₹"+rew+" Rewards",s.eligible_rewards)+'</div>';

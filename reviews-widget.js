@@ -1,4 +1,4 @@
-/* PS Mart - reviews-widget.js
+/* PS Maart - reviews-widget.js
    Product page par "Ratings & Reviews" me asli reviews dikhata hai (ps_reviews table se).
    Review na mile ya table padh na paye to purana "No reviews yet" box waise hi rehta hai.
    Koi secret key nahi. app.js ka supabaseClient use hota hai. */

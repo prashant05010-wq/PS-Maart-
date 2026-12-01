@@ -1,4 +1,4 @@
-/* PS Mart premium.js: scroll animation aur loading skeleton. Koi data ya login ko nahi chhuta. */
+/* PS Maart premium.js: scroll animation aur loading skeleton. Koi data ya login ko nahi chhuta. */
 (function () {
   function reveal() {
     if (!("IntersectionObserver" in window)) return;

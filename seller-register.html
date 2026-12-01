@@ -14,7 +14,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'">
   <script>if (window.top !== window.self) { window.top.location = window.self.location; }</script>
 
-  <title>Become a Seller | PS Mart</title>
+  <title>Become a Seller | PS Maart</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -42,7 +42,7 @@
   </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="no-zoom.js"></script>
-<meta name="description" content="Sell on PS Mart as an additional platform alongside your existing channels. Register as a seller and list your products. No exclusivity required.">
+<meta name="description" content="Sell on PS Maart as an additional platform alongside your existing channels. Register as a seller and list your products. No exclusivity required.">
 </head>
 
 <body>
@@ -50,7 +50,7 @@
 <div class="box">
 
   <h1>Become a Seller</h1>
-  <p class="sub">PS Mart par apni dukaan register kijiye</p>
+  <p class="sub">PS Maart par apni dukaan register kijiye</p>
 
   <h3>1. Dukaan ki jaankari</h3>
 
@@ -80,7 +80,7 @@
       <input type="text" id="gstin" maxlength="15" placeholder="15 akshar ka GST number" style="text-transform:uppercase">
     </div>
   </div>
-  <p class="hint">Ye jaankari sirf PS Mart admin dekhta hai. Isse hum pakka karte hain ki seller asli hai.</p>
+  <p class="hint">Ye jaankari sirf PS Maart admin dekhta hai. Isse hum pakka karte hain ki seller asli hai.</p>
 
   <h3>3. Pickup / Dukaan ka pata</h3>
 
@@ -115,7 +115,7 @@
   <div class="terms">
     <b>Seller ke niyam (sankshep):</b><br>
     • Sirf asli aur sahi vivaran wale products bechiye. Nakli ya galat jaankari par account band ho sakta hai.<br>
-    • Har bikri par PS Mart ka commission lagta hai. Commission % admin dashboard se tay hota hai.<br>
+    • Har bikri par PS Maart ka commission lagta hai. Commission % admin dashboard se tay hota hai.<br>
     • Customer ko deliver hone ke 7 din tak return ka haq hai.<br>
     • Deliver hone ke 7 din baad hi paisa aapke wallet mein judta hai, jise aap withdraw kar sakte hain.<br>
     • Aapka account admin ki approval ke baad hi chalu hoga.
@@ -153,10 +153,10 @@ function val(id){ return document.getElementById(id).value.trim(); }
     var r = await supabaseClient.rpc("public_commission_rates");
     if(r.error || !r.data) throw new Error("x");
     var d = r.data, esc2 = function(v){ return String(v).replace(/[&<>"]/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); };
-    var h = "<b>PS Mart commission (category-wise):</b><br>" + d.categories.map(function(c){ return "• " + esc2(c.name) + ": " + esc2(c.rate) + "%"; }).join("<br>");
+    var h = "<b>PS Maart commission (category-wise):</b><br>" + d.categories.map(function(c){ return "• " + esc2(c.name) + ": " + esc2(c.rate) + "%"; }).join("<br>");
     h += "<br>Commission sirf product ki bikri keemat par lagta hai (shipping, tax aur COD charge par nahi). Cancel par koi commission nahi, return/refund par commission wapas.";
-    if(d.intro.enabled) h += "<br><br><b>🎉 Naye seller offer:</b> approval ke baad pehle " + esc2(d.intro.days) + " din PS Mart commission " + esc2(d.intro.rate) + "%. Uske baad upar wala category-wise commission lagta hai. (Payment gateway/delivery jaise doosre charges, agar lagu hon, alag hain.) Ek mobile number se offer ek hi baar milta hai.";
-    if(d.referral.enabled) h += "<br><br><b>🤝 Refer &amp; Earn:</b> approved seller ko referral code milta hai. Refer kiye seller ke " + esc2(d.referral.milestone_products) + " asli approved products live hone par ₹" + esc2(d.referral.reward) + ", aur uski commission shuru hone ke baad " + esc2(d.referral.share_days) + " din tak PS Mart ki commission ka " + esc2(d.referral.share_percent) + "% (ye PS Mart ki commission se hai, aapse alag se nahi katta). Payout admin ke payment confirm karne ke baad hi \"Paid\" hota hai.";
+    if(d.intro.enabled) h += "<br><br><b>🎉 Naye seller offer:</b> approval ke baad pehle " + esc2(d.intro.days) + " din PS Maart commission " + esc2(d.intro.rate) + "%. Uske baad upar wala category-wise commission lagta hai. (Payment gateway/delivery jaise doosre charges, agar lagu hon, alag hain.) Ek mobile number se offer ek hi baar milta hai.";
+    if(d.referral.enabled) h += "<br><br><b>🤝 Refer &amp; Earn:</b> approved seller ko referral code milta hai. Refer kiye seller ke " + esc2(d.referral.milestone_products) + " asli approved products live hone par ₹" + esc2(d.referral.reward) + ", aur uski commission shuru hone ke baad " + esc2(d.referral.share_days) + " din tak PS Maart ki commission ka " + esc2(d.referral.share_percent) + "% (ye PS Maart ki commission se hai, aapse alag se nahi katta). Payout admin ke payment confirm karne ke baad hi \"Paid\" hota hai.";
     box.innerHTML = h;
   }catch(e){ box.innerHTML = "Commission category ke hisab se lagta hai. Rates admin tay karta hai."; }
 })();
