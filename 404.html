@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PS Maart</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://prashant05010-wq.github.io/PS-Maart-/">
 <script>
+/* Purane address ke har link (jaise /PS-Mart-/products.html) ko naye address ke usi page par bhejta hai */
 (function () {
-  var p = location.pathname.replace(/^\/PS-Mart-\//, "/PS-Maart-/");
-  if (p.indexOf("/PS-Maart-/") !== 0) p = "/PS-Maart-/";
-  location.replace(location.origin + p + location.search + location.hash);
+  var m = location.pathname.match(/^\/[^\/]+\/(.*)$/);
+  var rest = m ? m[1] : "";
+  location.replace("https://prashant05010-wq.github.io/PS-Maart-/" + rest + location.search + location.hash);
 })();
 </script>
 </head>
