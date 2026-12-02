@@ -21,4 +21,4 @@ Disallow: /my-support.html
 Disallow: /invoice.html
 Disallow: /label.html
 
-Sitemap: https://prashant05010-wq.github.io/PS-Maart-/sitemap.xml
+Sitemap: https://psmaart.in/sitemap.xml
