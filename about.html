@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>About PS Maart | Our Story, Founder and Marketplace</title>
-<meta name="description" content="Learn about PS Maart, an online shopping and multi-vendor marketplace connecting customers with local and online sellers. Founded by Prashant Kumar, Lucknow, India.">
+<meta name="description" content="PS Maart is an e-commerce marketplace founded in 2026 and headquartered in Lucknow, Uttar Pradesh, India, connecting customers, sellers and delivery partners.">
 <link rel="canonical" href="https://psmaart.in/about.html">
 
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -25,7 +25,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PS Maart">
 <meta property="og:title" content="About PS Maart | Our Story, Founder and Marketplace">
-<meta property="og:description" content="PS Maart is an online shopping and multi-vendor marketplace connecting customers with local and online sellers.">
+<meta property="og:description" content="PS Maart is an e-commerce marketplace founded in 2026 and headquartered in Lucknow, Uttar Pradesh, India, connecting customers, sellers and delivery partners.">
 <meta property="og:url" content="https://psmaart.in/about.html">
 <meta property="og:image" content="https://psmaart.in/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About PS Maart | Our Story, Founder and Marketplace">
-<meta name="twitter:description" content="PS Maart is an online shopping and multi-vendor marketplace connecting customers with local and online sellers.">
+<meta name="twitter:description" content="PS Maart is an e-commerce marketplace founded in 2026 and headquartered in Lucknow, Uttar Pradesh, India, connecting customers, sellers and delivery partners.">
 <meta name="twitter:image" content="https://psmaart.in/og-image.jpg">
 
 <script type="application/ld+json">
@@ -45,6 +45,7 @@
       "@id": "https://psmaart.in/about.html#webpage",
       "url": "https://psmaart.in/about.html",
       "name": "About PS Maart",
+      "description": "PS Maart is an e-commerce marketplace founded in 2026 and headquartered in Lucknow, Uttar Pradesh, India, connecting customers, sellers and delivery partners.",
       "isPartOf": { "@id": "https://psmaart.in/#website" },
       "about": { "@id": "https://psmaart.in/#organization" }
     },
@@ -163,6 +164,19 @@ h2::after{content:"";display:block;width:64px;height:3px;background:var(--ggrad)
 .social a:hover{background:var(--gold);color:#fff}
 .btn{display:inline-block;margin-top:18px;background:var(--ggrad);color:var(--esp);padding:11px 22px;border-radius:8px;font-weight:700;text-decoration:none}
 
+/* at a glance + audience cards */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:0}
+.glance div{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--cream)}
+.glance dt{color:var(--muted);font-size:13px}
+.glance dd{margin:2px 0 0;font-weight:600;color:var(--brown)}
+.glance a{text-decoration:none}.glance a:hover{color:var(--gold);text-decoration:underline}
+#community{border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:22px}
+.card h3{font:700 24px var(--serif);color:var(--brown);margin:0 0 8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .btn{margin-top:14px}
+
 /* footer */
 .ft{background:var(--esp);color:#cdbda3;padding:30px 0;font-size:14px}
 .ft .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
@@ -175,7 +189,7 @@ h2::after{content:"";display:block;width:64px;height:3px;background:var(--ggrad)
   .hero .badge{display:none}
   .fgrid{grid-template-columns:1fr;gap:28px}
   .fphoto{max-width:340px;margin:auto}
-  .two,.steps{grid-template-columns:1fr}
+  .two,.steps,.cards{grid-template-columns:1fr}
   .two{gap:6px}
   section{padding:40px 0}
 }
@@ -206,18 +220,35 @@ h2::after{content:"";display:block;width:64px;height:3px;background:var(--ggrad)
   <div class="wrap">
     <div>
       <h1>About PS Maart</h1>
-      <p class="tag">Big Deals. Local Sellers. Better Shopping.</p>
-      <p>PS Maart is an online shopping and multi-vendor marketplace in India. We aim to connect customers with local and online sellers through one convenient marketplace.</p>
+      <p class="tag">Shop Smart. Shop PS Maart.</p>
+      <p>PS Maart is an e-commerce marketplace founded in 2026 and headquartered in Lucknow, Uttar Pradesh, India. Starting with Lucknow, PS Maart aims to expand its marketplace across India by connecting customers, sellers and delivery partners through a convenient online shopping platform.</p>
     </div>
     <img class="badge" src="logo.svg" width="170" height="170" alt="PS Maart logo">
   </div>
 </div>
+
+<section class="alt" id="glance">
+  <div class="wrap">
+    <h2>PS Maart at a Glance</h2>
+    <dl class="glance">
+      <div><dt>Brand name</dt><dd>PS Maart</dd></div>
+      <div><dt>Business</dt><dd>E-commerce marketplace</dd></div>
+      <div><dt>Founder</dt><dd>Prashant Kumar</dd></div>
+      <div><dt>Founded</dt><dd>2026</dd></div>
+      <div><dt>Headquarters</dt><dd>Lucknow, Uttar Pradesh, India</dd></div>
+      <div><dt>Starting market</dt><dd>Lucknow</dd></div>
+      <div><dt>Future expansion</dt><dd>Across India</dd></div>
+      <div><dt>Website</dt><dd><a href="https://psmaart.in/">psmaart.in</a></dd></div>
+    </dl>
+  </div>
+</section>
 
 <section id="story">
   <div class="wrap prose">
     <h2>Our Story</h2>
     <p>PS Maart began as an idea to make online shopping simpler and closer to the people who sell. Many local sellers have good products but find it hard to reach customers online, and many customers want one place where they can find those products.</p>
     <p>PS Maart is our answer to that. It is an emerging marketplace where sellers can list their products and customers can browse, save favourites, add items to a cart and place orders.</p>
+    <p>PS Maart was founded in 2026 in Lucknow, Uttar Pradesh. We are starting with Lucknow and aim to grow the marketplace across India, step by step.</p>
     <p>PS Maart is a young brand and we are still growing. We will share our progress honestly as it happens.</p>
   </div>
 </section>
@@ -273,6 +304,29 @@ h2::after{content:"";display:block;width:64px;height:3px;background:var(--ggrad)
   </div>
 </section>
 
+<section id="community">
+  <div class="wrap">
+    <h2>Who PS Maart Is For</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Customers</h3>
+        <p>Browse categories, search for products, save favourites to a wishlist, use the cart and keep track of your orders. Sign in securely with an email OTP. Coupons and gift cards can be used where they are offered.</p>
+        <a class="btn" href="products.html">Start shopping</a>
+      </article>
+      <article class="card">
+        <h3>Sellers</h3>
+        <p>Register your shop with your business and identity details. The PS Maart team reviews every seller application, and approved sellers can add products and manage their orders from the seller dashboard.</p>
+        <a class="btn" href="seller-register.html">Become a seller</a>
+      </article>
+      <article class="card">
+        <h3>Delivery Partners</h3>
+        <p>Delivery partners register with their details and an ID document, and are approved by the PS Maart team before they start. Approved partners use their own dashboard to handle deliveries.</p>
+        <a class="btn" href="delivery-register.html">Become a delivery partner</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="model">
   <div class="wrap">
     <h2>Our Marketplace Model</h2>
@@ -315,7 +369,7 @@ h2::after{content:"";display:block;width:64px;height:3px;background:var(--ggrad)
 
 <footer class="ft">
   <div class="wrap">
-    <span>&copy; 2026 PS Maart &bull; Big Deals. Local Sellers. Better Shopping.</span>
+    <span>&copy; 2026 PS Maart &bull; Shop Smart. Shop PS Maart.</span>
     <nav aria-label="Footer">
       <a href="index.html">Home</a><a href="products.html">Shop</a><a href="terms.html">Terms</a><a href="policies.html">Policies</a><a href="privacy-center.html">Privacy</a><a href="contact.html">Contact</a>
     </nav>
