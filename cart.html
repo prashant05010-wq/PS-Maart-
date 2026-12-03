@@ -64,6 +64,21 @@ button,input{font-family:inherit}
 .summary .goldbtn{display:block;text-align:center;margin-top:14px;background:var(--ggrad);color:var(--esp)}
 @media(max-width:850px){.cartlayout{grid-template-columns:1fr}.summary{position:static}}
 @media(max-width:560px){.cartrow{grid-template-columns:80px 1fr;gap:12px}.cartrow .pic{width:80px;height:80px}.cartrow>button:last-child{grid-column:1/-1}}
+.cart-hero{grid-column:1/-1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0 0 22px;box-shadow:0 8px 24px rgba(59,36,22,.1)}
+.cart-hero img{display:block;width:100%;height:auto;aspect-ratio:1600/609;object-fit:cover}
+.cart-hero h2{margin:18px 0 4px;font:700 30px var(--serif);color:var(--brown)}
+.cart-hero p{margin:0;color:var(--muted);font-size:15px;padding:0 14px}
+.cart-promo{display:block;margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(59,36,22,.1)}
+.cart-promo img{display:block;width:100%;height:auto;aspect-ratio:1600/609;object-fit:cover}
+.cs-sec{margin-top:26px}
+.cs-sec h2{margin:0 0 14px;font:700 clamp(24px,3vw,32px) var(--serif);color:var(--brown)}
+.home-product-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.home-product-grid .product{min-width:0}
+.home-more{text-align:center;margin:18px 0 4px}
+.home-more button{padding:11px 30px;border:1.5px solid var(--gdeep);border-radius:24px;background:#fff;color:var(--brown);font-weight:700;font-size:14px;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:1100px){.home-product-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:800px){.home-product-grid{grid-template-columns:repeat(2,1fr);gap:12px}.cart-hero h2{font-size:24px}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="no-zoom.js"></script>
@@ -89,6 +104,7 @@ button,input{font-family:inherit}
 <div class="pm-wrap">
   <h1 class="pm-title">My Cart</h1>
   <div id="cart" class="cartlayout"></div>
+  <div id="cartExtra"></div>
 </div>
 <div class="pm-foot"><div><b>PS Maart</b><br>Better Products • Better Life</div>
   <div><a href="index.html">Home</a><a href="products.html">Products</a><a href="cart.html">Cart</a><a href="orders.html">My Orders</a></div></div>
@@ -98,9 +114,13 @@ button,input{font-family:inherit}
   <a href="profile.html"><span>👤</span>Account</a>
   <a href="cart.html" class="on"><span>🛒</span>Cart</a>
 </div>
+<script src="search-open.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="ps-ui.js"></script>
+<script src="assured.js"></script>
+<script src="cart-extra.js"></script>
 <script src="translate.js"></script>
 <script src="translate-extra.js"></script>
 </body>

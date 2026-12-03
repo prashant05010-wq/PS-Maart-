@@ -1388,19 +1388,13 @@ async function renderCart() {
   if (!c.length) {
 
     e.innerHTML = `
-
-      <div class="empty">
-
-        Your cart is empty 🛒
-
-        <br><br>
-
-        <a href="products.html">
-          Continue Shopping
+      <div class="cart-hero">
+        <a href="products.html" aria-label="Start shopping on PS Maart">
+          <img src="home-img-9.webp" width="1600" height="609" alt="Big deals, better shopping - PS Maart">
         </a>
-
+        <h2>Your cart is empty</h2>
+        <p>Add products you love - great deals are waiting for you.</p>
       </div>
-
     `;
 
     return;
