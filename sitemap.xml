@@ -1,85 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://psmaart.in/</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/about.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://psmaart.in/products.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/products.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/seller-register.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/about.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/seller-register.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/coupons.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/contact.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/help-center.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/coupons.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/gift-cards.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/gift-cards.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/contact.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/browser-faqs.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/help-center.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/questions.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/terms.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/reviews.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/feedback.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/information.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/policies.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/license.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/terms.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/privacy-center.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/policies.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/seller-agreement.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/privacy-center.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/grievance-policy.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/seller-agreement.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://psmaart.in/return-refund-policy.html</loc>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/grievance-policy.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://prashant05010-wq.github.io/PS-Maart-/return-refund-policy.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
