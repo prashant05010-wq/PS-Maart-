@@ -74,10 +74,6 @@ body{margin:0;background:var(--cream);color:#21170f;font-family:Inter,"Segoe UI"
       <div class="sp-list" id="spRecent"></div>
     </section>
 
-    <section class="sp-sec">
-      <div class="sp-h"><h2>Popular categories</h2></div>
-      <div class="sp-cats" id="spCats"></div>
-    </section>
 
     <div id="spSuggest"></div>
   </div>
@@ -136,9 +132,6 @@ body{margin:0;background:var(--cream);color:#21170f;font-family:Inter,"Segoe UI"
     if (row) go(row.getAttribute("data-q"));
   });
   $("spRecentClear").addEventListener("click", function () { try { S.clearRecent(); } catch (e) {} renderRecent(); });
-  $("spCats").innerHTML = CATS.map(function (c) {
-    return '<a class="sp-cat" href="products.html?cat=' + c.id + '"><span>' + c.icon + "</span>" + esc(c.name) + "</a>";
-  }).join("");
 
   /* ---------- Live suggestions ---------- */
   async function fetchProducts(q) {
