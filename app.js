@@ -1388,20 +1388,16 @@ async function renderCart() {
   if (!c.length) {
 
     e.innerHTML = `
-
-      <div class="empty">
-
-        Your cart is empty 🛒
-
-        <br><br>
-
-        <a href="products.html">
-          Continue Shopping
-        </a>
-
+      <div class="empty cart-empty">
+        <img class="ce-img" src="empty-cart.svg" alt="Your cart is empty" width="320" height="234">
+        <h2 class="ce-title">Your cart is empty!</h2>
+        <p class="ce-sub">Add items you love &mdash; great deals from local sellers are waiting for you.</p>
+        <a href="products.html" class="ce-btn">Continue Shopping</a>
       </div>
-
+      <div id="cartSuggest" class="ce-suggest"></div>
     `;
+
+    if (window.PSSuggest) PSSuggest.mount("#cartSuggest", { limit: 10, title: "Suggested for you" });
 
     return;
 

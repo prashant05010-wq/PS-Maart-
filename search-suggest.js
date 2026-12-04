@@ -79,6 +79,28 @@
 
   /* ================= browser part ================= */
   var input = typeof document !== "undefined" ? document.getElementById("search") : null;
+
+  /* Flipkart jaisa: header search par click/tap karte hi poora Search page (search.html) khulta hai.
+     Neeche wala purana dropdown ab sirf tab chalega jab search.html par ho (wahan #search nahi hota). */
+  if (input && !/(^|\/)search\.html$/i.test(location.pathname)) {
+    var openPage = function () {
+      var v = String(input.value || "").trim();
+      try { input.blur(); } catch (e) {}
+      location.href = "search.html" + (v ? "?q=" + encodeURIComponent(v) : "");
+    };
+    input.setAttribute("readonly", "readonly");
+    input.setAttribute("autocomplete", "off");
+    input.style.cursor = "pointer";
+    input.addEventListener("focus", openPage);
+    input.addEventListener("click", openPage);
+    var origSearch = window.search;
+    window.search = function () {
+      if (String(input.value || "").trim() && typeof origSearch === "function") return origSearch();
+      openPage();
+    };
+    return;
+  }
+
   if (!input || typeof supabaseClient === "undefined") return;
 
   /* ---------- styles ---------- */
