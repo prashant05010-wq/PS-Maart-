@@ -218,6 +218,7 @@ body .home-product-grid .pc-price del{font-size:12.5px;color:#8b7d6b}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script src="no-zoom.js"></script>
+<link rel="preload" as="image" href="home-img-9.webp" fetchpriority="high">
 <link rel="stylesheet" href="home-3d.css">
 </head>
 <body>
@@ -244,37 +245,6 @@ body .home-product-grid .pc-price del{font-size:12.5px;color:#8b7d6b}
 </div>
 
 <main class="ps-main">
-<!-- ===== PREMIUM HERO (sirf dikhawat; koi data nahi) ===== -->
-<section class="h3d-hero" aria-label="Welcome to PS Maart">
-  <div class="h3d-copy">
-    <p class="h3d-title"><span>Shop Smart.</span><span>Shop PS Maart.</span></p>
-    <p class="h3d-sub">An online marketplace from Lucknow, India, bringing customers, sellers and delivery partners together.</p>
-    <div class="h3d-cta">
-      <a class="h3d-btn gold" href="products.html">Shop now</a>
-      <a class="h3d-btn ghost" href="seller-register.html">Sell on PS Maart</a>
-    </div>
-    <div class="h3d-quick">
-      <a href="coupons.html">Coupons</a>
-      <a href="gift-cards.html">Gift cards</a>
-      <a href="refer-earn.html">Refer &amp; Earn</a>
-    </div>
-  </div>
-  <div class="h3d-stage" aria-hidden="true">
-    <div class="h3d-world">
-      <div class="h3d-disc"></div>
-      <div class="h3d-item h3d-cube-pos" style="--d:.05s"><div class="h3d-float" style="--t:7s"><div class="h3d-cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div></div>
-      <div class="h3d-item h3d-bag" style="--d:.25s"><div class="h3d-float" style="--t:6s;--fd:-1s"><svg viewBox="0 0 120 150" focusable="false"><defs><linearGradient id="h3dBagG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d5b2"/></linearGradient></defs><path d="M40 52V38a20 20 0 0 1 40 0v14" fill="none" stroke="#C9922E" stroke-width="6" stroke-linecap="round"/><path d="M16 48h88l8 90a9 9 0 0 1-9 10H17a9 9 0 0 1-9-10z" fill="url(#h3dBagG)"/><path d="M104 48l8 90a9 9 0 0 1-9 10h-10l4-100z" fill="#3B2416" opacity=".10"/><circle cx="60" cy="98" r="23" fill="#3B2416"/><circle cx="60" cy="98" r="19.5" fill="none" stroke="#f0bd50" stroke-width="1.6"/><text x="60" y="106" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="23" fill="#f0bd50">PS</text></svg></div></div>
-      <div class="h3d-item h3d-gift" style="--d:.4s"><div class="h3d-float" style="--t:6.6s;--fd:-2.4s"><svg viewBox="0 0 110 122" focusable="false"><defs><linearGradient id="h3dGiftG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dd9b"/><stop offset="1" stop-color="#C9922E"/></linearGradient></defs><rect x="10" y="52" width="90" height="64" rx="7" fill="url(#h3dGiftG)"/><rect x="4" y="38" width="102" height="22" rx="7" fill="#f0bd50"/><rect x="48" y="38" width="14" height="78" fill="#3B2416"/><path d="M55 38C40 8 14 14 24 31c6 8 22 7 31 7z" fill="#F7F1E8"/><path d="M55 38C70 8 96 14 86 31c-6 8-22 7-31 7z" fill="#e6d5b2"/><circle cx="55" cy="38" r="7" fill="#f7dd9b"/></svg></div></div>
-      <div class="h3d-item h3d-coin c1" style="--d:.55s"><span>PS</span></div>
-      <div class="h3d-item h3d-coin c2" style="--d:.65s"><span>PS</span></div>
-      <div class="h3d-item h3d-coin c3" style="--d:.75s"><span>PS</span></div>
-      <div class="h3d-item h3d-chip p1" style="--d:.5s"><div class="h3d-float" style="--t:5.4s;--fd:-.8s"><img src="home-img-2.webp" alt="" width="74" height="74" decoding="async"></div></div>
-      <div class="h3d-item h3d-chip p2" style="--d:.6s"><div class="h3d-float" style="--t:6.2s;--fd:-3s"><img src="home-img-4.webp" alt="" width="74" height="74" decoding="async"></div></div>
-      <div class="h3d-item h3d-chip p3" style="--d:.7s"><div class="h3d-float" style="--t:5.8s;--fd:-1.6s"><img src="home-img-6.webp" alt="" width="74" height="74" decoding="async"></div></div>
-    </div>
-  </div>
-</section>
-
 
 <!-- ===== CATEGORIES (real product photos; fallback icon until a photo loads) ===== -->
 <section class="cat-section" aria-label="Shop by category">
@@ -296,7 +266,7 @@ body .home-product-grid .pc-price del{font-size:12.5px;color:#8b7d6b}
   <div class="promo-viewport" id="promoViewport">
     <div class="promo-track" id="promoTrack">
 
-      <a class="promo-slide" href="products.html" draggable="false" aria-label="Shop Now: Big Deals, Better Shopping on PS Maart" style="--dy:26%;--mx:64%"><img src="home-img-9.webp" alt="" width="1600" height="609" draggable="false" decoding="async"></a>
+      <a class="promo-slide" href="products.html" draggable="false" aria-label="Shop Now: Big Deals, Better Shopping on PS Maart" style="--dy:26%;--mx:64%"><img src="home-img-9.webp" alt="" width="1600" height="609" draggable="false" decoding="async" fetchpriority="high"></a>
 
       <a class="promo-slide" href="coupons.html" draggable="false" aria-label="Explore Offers: Save More on Every Order" style="--dy:41%;--mx:53%"><img src="home-img-10.webp" alt="" width="1600" height="609" draggable="false" decoding="async"></a>
 
@@ -323,23 +293,6 @@ body .home-product-grid .pc-price del{font-size:12.5px;color:#8b7d6b}
 
 <div class="section-head"><h2>Flash Deals</h2><a href="products.html">View All →</a></div>
 <div id="flashDeals" class="home-product-grid"></div>
-<!-- ===== PS MAART ASSURED ===== -->
-<section class="h3d-block" data-h3d-reveal aria-labelledby="h3dAssuredT">
-  <div class="h3d-assured">
-    <div class="h3d-shield" aria-hidden="true"><svg viewBox="0 0 140 160" focusable="false"><defs><linearGradient id="h3dShG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dd9b"/><stop offset=".5" stop-color="#f0bd50"/><stop offset="1" stop-color="#C9922E"/></linearGradient></defs><path d="M70 6l58 22v50c0 36-26 64-58 76C38 142 12 114 12 78V28z" fill="url(#h3dShG)" stroke="#3B2416" stroke-width="3"/><path d="M70 20l45 17v41c0 29-20 52-45 62-25-10-45-33-45-62V37z" fill="#3B2416"/><path d="M48 64l16 16 30-34" fill="none" stroke="#f7dd9b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="112" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="10" letter-spacing="1.2" fill="#f0bd50">ASSURED</text></svg></div>
-    <div>
-      <h2 id="h3dAssuredT">PS Maart Assured</h2>
-      <p>Look for the PS Maart Assured badge on selected products. It is enabled by the PS Maart team.</p>
-      <ul>
-        <li>Seller verification details on the product page</li>
-        <li>Clear return conditions before you buy</li>
-        <li>PS Maart support if you need help</li>
-      </ul>
-      <a class="h3d-link" href="products.html">Browse products</a>
-    </div>
-  </div>
-</section>
-
 <!-- ===== SELLER / DELIVERY PARTNER / REFERRAL ===== -->
 <section class="h3d-block" data-h3d-reveal aria-labelledby="h3dGrowT">
   <h2 id="h3dGrowT">Grow with PS Maart</h2>

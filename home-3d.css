@@ -94,7 +94,7 @@ body .cat-tile:hover .cat-img,body .cat-tile:focus-visible .cat-img{transform:tr
 .cat-row.h3d-in .cat-tile:nth-child(6){animation-delay:.25s}.cat-row.h3d-in .cat-tile:nth-child(7){animation-delay:.30s}
 .cat-row.h3d-in .cat-tile:nth-child(8){animation-delay:.35s}
 @keyframes h3d-pop{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
-.cat-section{margin-top:28px}
+.cat-section{margin-top:6px}
 
 /* ---------- promo carousel frame ---------- */
 body .promo-viewport{border-radius:18px}
