@@ -124,6 +124,7 @@ button,input,select{font-family:inherit}
 <script src="app.js"></script>
 <script src="search-suggest.js"></script>
 <script src="seller-names.js"></script>
+<script src="order-tracking.js"></script>
 <script>
 var DELIVERY_DAYS = (window.PSMART_CONFIG&&PSMART_CONFIG.deliveryDays)||5;   /* config.js se */
 var STATUS_LIST = ["placed","confirmed","packed","shipped","out_for_delivery","delivered"];
@@ -214,6 +215,7 @@ function renderOrders(){
     box.innerHTML='<div class="empty"><h2 style="margin:0 0 8px">Is filter mein koi order nahi</h2></div>';return;
   }
   box.innerHTML=list.map(orderCard).join("");
+  if(window.PSTrack)PSTrack.observe(box);
 }
 
 function orderCard(order){
@@ -230,21 +232,15 @@ function orderCard(order){
   }).join("");
 
   var ships=STATE.sellerOrders.filter(function(s){return String(s.order_id)===String(order.id);});
-  var shipHtml=(ships.length?ships:[{status:os==="cancelled"?"cancelled":"placed"}]).map(function(so){
-    return '<div class="ship"><h3>🚚 Shipment Tracking</h3>'
-      +'<span class="badge b-'+esc(so.status||"placed")+'">'+statusLabel(so.status)+'</span>'
-      +(so.tracking_number?'<div class="track-info">📦 Tracking Number: <b>'+esc(so.tracking_number)+'</b></div>':'')
-      +(so.shipping_provider?'<div class="track-info">🏢 Courier: <b>'+esc(so.shipping_provider)+'</b></div>':'')
-      +timeline(so.status)+'</div>';
+  var ctxT={orderId:order.id,createdAt:order.created_at};
+  var shipList=ships.length?ships:[{id:null,status:os,events:(STATE.orderEvents||[]).filter(function(e){return String(e.order_id)===String(order.id);}),updated_at:""}];
+  var shipHtml=shipList.map(function(so,ix){
+    return '<div class="ship">'+PSTrack.shipmentHtml(so,ctxT,{title:shipList.length>1?"Shipment "+(ix+1)+" of "+shipList.length:"Shipment Tracking"})+'</div>';
   }).join("");
 
   var pay=paymentInfo(order);
   var date=order.created_at?fmtDate(order.created_at,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Date not available";
-  var eta="";
-  if(order.created_at&&os!=="delivered"&&os!=="cancelled"){
-    var d=new Date(order.created_at);d.setDate(d.getDate()+DELIVERY_DAYS);
-    eta='<div class="eta">🚚 Expected delivery: <b>'+fmtDate(d)+'</b></div>';
-  }
+  var eta="";   /* delivery ki tareekh sirf tab dikhegi jab asli record me ho - guess nahi */
   var payBtn=(/^ONLINE/i.test(String(order.payment_method||""))&&order.payment_status!=="paid"&&os!=="cancelled")
     ?'<button class="goldbtn" style="margin-top:14px" data-id="'+esc(order.id)+'" onclick="payNow(this.dataset.id,this)">💳 Abhi Pay Karein</button>':"";
   var rr=(STATE.returns||[]).find(function(x){return String(x.order_id)===String(order.id);});
@@ -274,6 +270,7 @@ function orderCard(order){
     +'<p><span class="badge '+pay.cls+'">'+pay.text+'</span></p>'
     +(pay.utr?'<p style="color:var(--muted)">UTR: '+esc(pay.utr)+'</p>':'')+'</div></div>'
     +otpHtml+shipHtml+payBtn+retHtml
+    +'<a class="goldbtn" style="margin-top:14px;margin-right:8px" href="track-order.html?id='+encodeURIComponent(order.id)+'">📍 Track Order</a>'
     +'<a class="goldbtn" style="margin-top:14px;margin-right:8px" href="invoice.html?order='+encodeURIComponent(order.id)+'">🧾 Invoice</a>'
     +cancel+'</div></div>';
 }
@@ -305,8 +302,12 @@ async function loadOrders(silent){
   if(pids.length){var pr=await supabaseClient.from("products").select("*").in("id",pids);products=pr.data||[];}
   var so=await supabaseClient.from("seller_orders").select("*").in("order_id",ids);
   if(so.error) console.log("Seller orders error:",so.error);
-  var rq=await supabaseClient.from("return_requests").select("order_id,status,admin_note").in("order_id",ids.map(String));
+  var rq=await supabaseClient.from("return_requests").select("order_id,status,admin_note,created_at,updated_at").in("order_id",ids.map(String));
+  var ev=await supabaseClient.from("order_status_events").select("order_id,seller_order_id,status,created_at").in("order_id",ids).order("created_at",{ascending:true});
   STATE={orders:o.data,items:items,products:products,sellerOrders:so.data||[],returns:(rq&&rq.data)||[],otps:{}};
+  var evs=(ev&&!ev.error&&ev.data)||[];
+  STATE.sellerOrders.forEach(function(sh){sh.events=evs.filter(function(e){return e.seller_order_id!=null&&String(e.seller_order_id)===String(sh.id);});});
+  STATE.orderEvents=evs.filter(function(e){return e.seller_order_id==null;});
   var need=o.data.filter(function(x){return STATE.sellerOrders.some(function(s){return String(s.order_id)===String(x.id)&&s.status==="out_for_delivery";});});
   for(var k=0;k<need.length;k++){
     try{

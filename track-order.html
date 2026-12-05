@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.postalpincode.in https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Track Order | PS Maart</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--brown:#43250f;--gold:#c9922e;--cream:#f7f1e8;--muted:#8c7865}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:#21170f;font-family:Inter,"Segoe UI",Arial,sans-serif;padding-bottom:40px}
+.tk-top{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#43250f,#24150b);border-bottom:2px solid var(--gold);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.tk-bar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;color:#f7dd9b}
+.tk-back{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#f7dd9b;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.tk-back:active{background:rgba(255,255,255,.12)}
+.tk-bar h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.2px}
+.tk-wrap{max-width:960px;margin:0 auto;padding:16px 14px 0}
+.tk-card{background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(67,37,15,.05)}
+.tk-card h2{margin:0 0 10px;font-size:15px;color:var(--brown)}
+.tk-sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.tk-id{font-size:20px;font-weight:800;color:var(--brown)}
+.tk-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.tk-row{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #f3ead7}
+.tk-row:first-of-type{border-top:0}
+.tk-img{flex:0 0 52px;width:52px;height:52px;border-radius:10px;background:#f8f3e9;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px}
+.tk-img img{width:100%;height:100%;object-fit:cover}
+.tk-rn{min-width:0;font-size:14px}
+.tk-rn a{color:#21170f;text-decoration:none;font-weight:600}
+.tk-rn small{display:block;color:var(--muted)}
+.tk-banner{border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:14px;font-weight:600;background:#fdecea;color:#b3261e;border:1px solid #f3b8b3}
+.tk-otp{margin-top:12px;background:#fff7e2;border:1px dashed #c9922e;border-radius:12px;padding:12px;text-align:center;font-size:13.5px;color:#5c4a38}
+.tk-otp b{display:block;font-size:30px;letter-spacing:7px;color:var(--brown);margin:4px 0}
+.tk-grid{display:grid;gap:14px}
+.tk-msg{background:#fff;border:1px dashed #e3c277;border-radius:14px;padding:40px 18px;text-align:center;color:var(--muted)}
+.tk-msg h2{margin:0 0 8px;color:var(--brown)}
+.tk-btn{display:inline-block;margin-top:14px;padding:11px 24px;border-radius:999px;background:linear-gradient(135deg,#f9e2a2,#c9922e);color:#24150b;font-weight:700;text-decoration:none}
+.tk-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.tk-card .pst-ret{margin-top:0;padding-top:0;border-top:0}
+.tk-skel{height:140px;border-radius:14px;background:linear-gradient(100deg,#f1e9d6 30%,#faf5ea 50%,#f1e9d6 70%);background-size:200% 100%;animation:tksk 1.2s linear infinite;margin-bottom:14px}
+@keyframes tksk{to{background-position:-200% 0}}
+@media(min-width:760px){.tk-wrap{padding:22px 20px 0}.tk-grid.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="tk-top">
+  <div class="tk-bar">
+    <a class="tk-back" href="orders.html" aria-label="Back to orders">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <h1>Track Order</h1>
+  </div>
+</header>
+
+<main class="tk-wrap" id="tk"><div class="tk-skel"></div><div class="tk-skel"></div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="order-tracking.js"></script>
+<script>
+(function () {
+  "use strict";
+  var box = document.getElementById("tk");
+  var T = window.PSTrack;
+  var esc = T.esc, key = T.key;
+  var id = "";
+  try { id = new URLSearchParams(location.search).get("id") || ""; } catch (e) {}
+
+  function inr(n) { return "\u20B9" + Number(n || 0).toLocaleString("en-IN"); }
+
+  function msg(title, text, btn, href) {
+    box.innerHTML = '<div class="tk-msg"><h2>' + esc(title) + "</h2><p>" + esc(text) + "</p>" +
+      (btn ? '<a class="tk-btn" href="' + esc(href) + '">' + esc(btn) + "</a>" : "") + "</div>";
+  }
+
+  function payText(o) {
+    var m = String(o.payment_method || ""), p = String(o.payment_status || "").toLowerCase();
+    if (/^COD/i.test(m)) return p === "paid" ? "Cash on Delivery \u2013 Paid" : "Cash on Delivery \u2013 pay " + inr(o.total_amount) + " on delivery";
+    if (/gift/i.test(m)) return "Paid with Gift Card";
+    if (/wallet/i.test(m)) return "Paid with Wallet";
+    if (p === "paid") return "Payment received";
+    return "Payment pending";
+  }
+
+  function itemRows(items, products) {
+    return items.map(function (it) {
+      var p = products.find(function (x) { return String(x.id) === String(it.product_id); });
+      if (!p) return "";
+      var img = p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy">' : "\uD83D\uDECD\uFE0F";
+      return '<div class="tk-row"><div class="tk-img">' + img + '</div><div class="tk-rn"><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + "</a><small>Qty " + Number(it.quantity || 1) + " \u00B7 " + inr(it.price) + "</small></div></div>";
+    }).join("");
+  }
+
+  function render(d) {
+    var o = d.order, ctx = { orderId: o.id, createdAt: o.created_at };
+    var ov = T.overall(o, d.ships);
+    var ships = d.ships.length ? d.ships : [{
+      id: null, status: key(o.status) || "placed", events: d.orderEvents, synthetic: true,
+      updated_at: "", tracking_number: "", shipping_provider: ""
+    }];
+    var cancelEv = d.orderEvents.filter(function (e) { return key(e.status) === "cancelled"; }).pop();
+
+    var html = '<div class="tk-card"><div class="tk-sum"><div><div class="tk-id">Order #' + esc(o.id) + "</div>" +
+      '<div class="tk-sub">' + (o.created_at ? "Placed on " + esc(T.fmt(o.created_at)) : "Order date not available") + "</div></div>" +
+      "<div>" + T.badgeHtml(ov) + '</div></div><div class="tk-sub" style="margin-top:10px">' + esc(payText(o)) + " \u00B7 Total " + inr(o.total_amount) + "</div></div>";
+
+    if (key(o.status) === "cancelled") {
+      html += '<div class="tk-banner">This order has been cancelled' + (cancelEv ? " on " + esc(T.fmt(cancelEv.created_at)) : "") + ".</div>";
+    }
+
+    html += '<div class="tk-grid' + (ships.length > 1 ? "" : "") + '">';
+    ships.forEach(function (sh, i) {
+      var mine = d.ships.length ? d.items.filter(function (it) { return String(it.seller_id) === String(sh.seller_id); }) : d.items;
+      var title = ships.length > 1 ? "Shipment " + (i + 1) + " of " + ships.length : "Shipment";
+      html += '<div class="tk-card"><h2>Items in this shipment</h2>' + itemRows(mine, d.products) + T.shipmentHtml(sh, ctx, { title: title }) + "</div>";
+    });
+    html += "</div>";
+
+    html += '<div class="tk-card"><h2>Delivery details</h2><div class="tk-sub" style="font-size:14px;color:#21170f">' + esc(o.address || "Address not available") + "</div>";
+    d.otps.forEach(function (x) {
+      html += '<div class="tk-otp">Your Delivery OTP<b>' + esc(x.otp) + "</b>Share this OTP with the delivery person only when the parcel is in your hand.</div>";
+    });
+    html += "</div>";
+
+    if (d.ret) html += '<div class="tk-card">' + T.returnHtml(d.ret) + "</div>";
+
+    html += '<div class="tk-links"><a class="tk-btn" href="orders.html">All Orders</a>' +
+      '<a class="tk-btn" href="invoice.html?order=' + encodeURIComponent(o.id) + '">Invoice</a></div>';
+
+    box.innerHTML = html;
+    T.observe(box);
+  }
+
+  async function refresh(first) {
+    try {
+      var d = await T.load(id);
+      if (d.error === "login") return msg("Please login", "Apna order track karne ke liye login kijiye.", "Login", "login.html");
+      if (d.error === "notfound") return msg("Order not found", "Ye order aapke account me nahi mila.", "My Orders", "orders.html");
+      if (d.error) return msg("Could not load", d.message || "Thodi der baad dobara try karein.", "My Orders", "orders.html");
+      render(d);
+    } catch (e) {
+      if (first) msg("Could not load", "Thodi der baad dobara try karein.", "My Orders", "orders.html");
+    }
+  }
+
+  refresh(true);
+  setInterval(function () { if (!document.hidden && id) refresh(false); }, 45000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && id) refresh(false); });
+})();
+</script>
+</body>
+</html>
