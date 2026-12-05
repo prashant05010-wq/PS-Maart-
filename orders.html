@@ -234,7 +234,8 @@ function orderCard(order){
   var ships=STATE.sellerOrders.filter(function(s){return String(s.order_id)===String(order.id);});
   var ctxT={orderId:order.id,createdAt:order.created_at};
   var shipList=ships.length?ships:[{id:null,status:os,events:(STATE.orderEvents||[]).filter(function(e){return String(e.order_id)===String(order.id);}),updated_at:""}];
-  var shipHtml=shipList.map(function(so,ix){
+  /* deliver ho chuke order me list me timeline nahi - sirf "Delivered" badge; poora tracking "Track Order" par */
+  var shipHtml=os==="delivered"?"":shipList.map(function(so,ix){
     return '<div class="ship">'+PSTrack.shipmentHtml(so,ctxT,{title:shipList.length>1?"Shipment "+(ix+1)+" of "+shipList.length:"Shipment Tracking"})+'</div>';
   }).join("");
 
