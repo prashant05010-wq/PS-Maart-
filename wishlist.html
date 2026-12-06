@@ -141,110 +141,130 @@ const supabaseClient = supabase.createClient(
   SUPABASE_KEY
 );
 
+function localWishIds(){
+ try{var a=JSON.parse(localStorage.getItem("wishlist")||"[]");return Array.isArray(a)?a.map(String):[];}catch(e){return [];}
+}
+
 async function loadWishlist(){
 
-  const container = document.getElementById("wishlistContainer");
+ const container = document.getElementById("wishlistContainer");
 
-  const { data: userData } =
-    await supabaseClient.auth.getUser();
+ const { data: userData } =
+  await supabaseClient.auth.getUser();
 
-  const user = userData.user;
+ const user = userData.user;
 
-  if(!user){
-    container.innerHTML = `
-      <div class="empty">
-        <h2>Please Login</h2>
-        <p>Login to see your wishlist.</p>
-        <a href="login.html">Login</a>
-      </div>
-    `;
-    return;
-  }
-
+ /* 1) Supabase wishlist table (agar login hai aur table maujood hai) */
+ let rows = [];
+ if(user){
   const { data, error } = await supabaseClient
-    .from("wishlist")
-    .select(`
-      id,
-      product_id,
-      products (
-        id,
-        name,
-        price,
-        old_price,
-        image_url
-      )
-    `)
-    .eq("user_id", user.id);
+   .from("wishlist")
+   .select(`
+    id,
+    product_id,
+    products (
+     id,
+     name,
+     price,
+     old_price,
+     image_url
+    )
+   `)
+   .eq("user_id", user.id);
 
-  if(error){
-    console.error(error);
+  if(error){ console.error(error); }
+  else{ rows = (data || []).filter(r => r.products); }
+ }
 
-    container.innerHTML = `
-      <div class="empty">
-        <h2>Wishlist setup required</h2>
-        <p>Please create the wishlist table in Supabase first.</p>
-      </div>
-    `;
+ /* 2) Browser mein save kiye hue hearts (products page ka heart yahin save hota hai) */
+ const have = new Set(rows.map(r => String(r.products.id)));
+ const extraIds = localWishIds().filter(id => !have.has(id));
+ let localProducts = [];
+ if(extraIds.length){
+  const { data, error } = await supabaseClient
+   .from("products")
+   .select("id,name,price,old_price,image_url")
+   .eq("status","approved")
+   .in("id", extraIds);
+  if(!error && data){ localProducts = data; }
+ }
 
-    return;
-  }
+ const items = rows.map(r => ({ p: r.products, dbId: r.id }))
+  .concat(localProducts.map(p => ({ p: p, dbId: null })));
 
-  if(!data || data.length === 0){
-    container.innerHTML = `
-      <div class="empty">
-        <h2>Your wishlist is empty ❤️</h2>
-        <p>Add products to your wishlist.</p>
-        <a href="products.html">Continue Shopping</a>
-      </div>
-    `;
-    return;
-  }
-
-  container.innerHTML = `
-    <div class="wishlist-grid">
-      ${data.map(item => {
-
-        const p = item.products;
-
-        return `
-          <div class="wishlist-card">
-
-            <img src="${psSafe(p.image_url || 'https://via.placeholder.com/300')}" alt="">
-
-            <h3>${psSafe(p.name)}</h3>
-
-            <div>
-              <span class="price">₹${p.price}</span>
-
-              ${
-                p.old_price
-                ? `<span class="old-price">₹${p.old_price}</span>`
-                : ""
-              }
-            </div>
-
-            <div class="wishlist-buttons">
-
-              <button
-                class="view-btn"
-                onclick="viewProduct('${p.id}')">
-                View
-              </button>
-
-              <button
-                class="remove-btn"
-                onclick="removeWishlist('${item.id}')">
-                Remove
-              </button>
-
-            </div>
-
-          </div>
-        `;
-
-      }).join("")}
+ if(!items.length){
+  if(!user){
+   container.innerHTML = `
+    <div class="empty">
+     <h2>Your wishlist is empty</h2>
+     <p>Tap the heart on any product to save it here. Login to keep your wishlist on your account.</p>
+     <a href="products.html">Continue Shopping</a> &nbsp;|&nbsp; <a href="login.html">Login</a>
     </div>
-  `;
+   `;
+  }else{
+   container.innerHTML = `
+    <div class="empty">
+     <h2>Your wishlist is empty ❤️</h2>
+     <p>Add products to your wishlist.</p>
+     <a href="products.html">Continue Shopping</a>
+    </div>
+   `;
+  }
+  return;
+ }
+
+ container.innerHTML = `
+  <div class="wishlist-grid">
+   ${items.map(item => {
+
+    const p = item.p;
+    const hasOld = p.old_price && Number(p.old_price) > Number(p.price);
+
+    return `
+     <div class="wishlist-card">
+
+      ${p.image_url
+       ? `<img src="${psSafe(p.image_url)}" alt="${psSafe(p.name)}">`
+       : `<div style="height:190px;display:flex;align-items:center;justify-content:center;font-size:54px">🛍️</div>`}
+
+      <h3>${psSafe(p.name)}</h3>
+
+      <div>
+       <span class="price">₹${Number(p.price).toLocaleString("en-IN")}</span>
+       ${hasOld ? `<span class="old-price">₹${Number(p.old_price).toLocaleString("en-IN")}</span>` : ""}
+      </div>
+
+      <div class="wishlist-buttons">
+
+       <button
+        class="view-btn"
+        onclick="viewProduct('${psSafe(p.id)}')">
+        View
+       </button>
+
+       <button
+        class="remove-btn"
+        onclick="${item.dbId ? `removeWishlist('${psSafe(item.dbId)}')` : `removeLocalWish('${psSafe(p.id)}')`}">
+        Remove
+       </button>
+
+      </div>
+
+     </div>
+    `;
+
+   }).join("")}
+  </div>
+ `;
+}
+
+
+function removeLocalWish(id){
+ try{
+  const list = localWishIds().filter(x => x !== String(id));
+  localStorage.setItem("wishlist", JSON.stringify(list));
+ }catch(e){}
+ loadWishlist();
 }
 
 

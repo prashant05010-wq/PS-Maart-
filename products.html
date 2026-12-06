@@ -133,6 +133,7 @@ button,input,select{font-family:inherit}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="no-zoom.js"></script>
+<link rel="stylesheet" href="discover.css">
 </head>
 <body>
 
@@ -168,8 +169,12 @@ button,input,select{font-family:inherit}
       <option value="popular">Popular</option>
       <option value="low">Price: Low to High</option>
       <option value="high">Price: High to Low</option>
+ <option value="new">Newest</option>
+ <option value="discount">Biggest discount</option>
     </select>
   </div>
+
+  <div class="dc-chips" id="dcChips" aria-label="Active filters"></div>
 
   <div class="pm-shop">
 
@@ -192,7 +197,12 @@ button,input,select{font-family:inherit}
         <label><input type="checkbox" class="price-filter" value="1000-5000" onchange="renderProducts()"> ₹1,000–₹5,000</label>
         <label><input type="checkbox" class="price-filter" value="5001-" onchange="renderProducts()"> ₹5,000+</label>
       </div>
-      <button class="pm-clear" onclick="clearPrice()">Clear price filter</button>
+      <p>Availability &amp; offers</p>
+ <div class="pm-prices">
+ <label><input type="checkbox" id="dcStock" onchange="renderProducts()"> In stock only</label>
+ <label><input type="checkbox" id="dcOffer" onchange="renderProducts()"> On offer</label>
+ </div>
+ <button class="pm-clear" onclick="clearPrice()">Clear price filter</button>
     </div>
 
     <div id="products" class="grid"></div>
@@ -215,6 +225,7 @@ button,input,select{font-family:inherit}
 <script src="search-suggest.js"></script>
   <script src="ps-ui.js"></script>
 <script src="assured.js"></script>
+<script src="discover.js" defer></script>
 <script src="home-extra.js"></script>
 <script src="translate.js"></script>
 <script src="translate-extra.js"></script>
