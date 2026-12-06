@@ -46,20 +46,14 @@ button,input{font-family:inherit}
 .pm-mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#cdbda3;text-decoration:none;font-size:11px;gap:3px}
 .pm-mnav a.on{color:var(--gold);font-weight:700}.pm-mnav span{font-size:24px;line-height:25px}.pm-foot{display:none}}
 
-.cartlayout{display:grid;grid-template-columns:1fr 370px;gap:18px;align-items:start}
-.cartlayout>div:first-child{display:flex;flex-direction:column;gap:12px}
+.cartlayout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
+.cartlayout>div:first-child{display:flex;flex-direction:column;gap:12px;min-width:0}
 .cartlayout .empty{grid-column:1/-1}
-.cartlayout .cart-empty{display:flex;flex-direction:column;align-items:center;padding:34px 20px 38px;border:0;background:linear-gradient(180deg,#fffaf0,#fff);box-shadow:0 6px 24px rgba(67,37,15,.08);color:#21170f}
-.cart-empty .ce-img{display:block;margin:0 auto 6px;width:min(320px,78%);height:auto}
-.cart-empty .ce-title{margin:6px 0 6px;font:700 30px 'Cormorant Garamond',Georgia,serif;color:#43250f}
-.cart-empty .ce-sub{margin:0 auto;max-width:420px;color:#8c7865;font-size:15px;line-height:1.5}
-.cartlayout .cart-empty .ce-btn{display:inline-block;width:auto;min-width:240px;max-width:100%;margin-top:18px;padding:13px 34px;border-radius:999px;font-size:16px;box-shadow:0 6px 14px rgba(201,146,46,.35)}
-.cartlayout .ce-suggest{grid-column:1/-1}
-
 .cartlayout .empty .goldbtn,.cartlayout .empty a{display:inline-block;margin-top:10px;text-decoration:none;background:var(--ggrad);color:var(--esp);padding:12px 22px;border-radius:8px;font-weight:700}
-.cartrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center}
+.cartrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center}
 .cartrow .pic{width:110px;height:110px;background:var(--cream);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:36px;overflow:hidden}
 .cartrow p{margin:5px 0;font-size:14px;color:var(--muted)}.cartrow b{color:var(--brown)}
+.cartrow,.cartrow>div,.summary{min-width:0}.cartrow b,.cartrow p,.summary p{overflow-wrap:anywhere}.cartrow img{max-width:100%}
 .cartrow button{border:1px solid var(--gdeep);background:var(--cream);color:var(--brown);border-radius:8px;padding:7px 13px;font-weight:700;cursor:pointer}
 .cartrow button:hover{background:var(--gsoft)}
 .cartrow>button:last-child{border-color:#d9b5b0;background:#fff;color:#a33a2f;font-size:13px}
@@ -69,8 +63,8 @@ button,input{font-family:inherit}
 .summary input{padding:10px;border:1px solid var(--gdeep);border-radius:8px;outline:0}
 .summary button{background:var(--brown);color:var(--gold);border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
 .summary .goldbtn{display:block;text-align:center;margin-top:14px;background:var(--ggrad);color:var(--esp)}
-@media(max-width:850px){.cartlayout{grid-template-columns:1fr}.summary{position:static}}
-@media(max-width:560px){.cartrow{grid-template-columns:80px 1fr;gap:12px}.cartrow .pic{width:80px;height:80px}.cartrow>button:last-child{grid-column:1/-1}}
+@media(max-width:850px){.cartlayout{grid-template-columns:minmax(0,1fr)}.summary{position:static}}
+@media(max-width:560px){.cartrow{grid-template-columns:80px minmax(0,1fr);gap:12px}.cartrow .pic{width:80px;height:80px}.cartrow>button:last-child{grid-column:1/-1}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="no-zoom.js"></script>
@@ -108,8 +102,6 @@ button,input{font-family:inherit}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
-<script src="search-suggest.js"></script>
-<script src="suggest-products.js"></script>
 <script src="translate.js"></script>
 <script src="translate-extra.js"></script>
 </body>
