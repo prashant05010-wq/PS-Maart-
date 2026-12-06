@@ -164,7 +164,7 @@ button,input,select{font-family:inherit}
 <div class="pm-wrap">
 
   <div class="pm-top">
-    <div><h1 id="title">All Products</h1><small id="resultCount"></small></div>
+    <div><h1 id="title">All Products</h1></div>
     <select id="sort" onchange="renderProducts()">
       <option value="popular">Popular</option>
       <option value="low">Price: Low to High</option>
@@ -243,12 +243,6 @@ function clearPrice(){document.querySelectorAll(".price-filter").forEach(functio
   document.querySelectorAll("[data-cat]").forEach(function(a){if(a.getAttribute("data-cat")===cat&&(cat||a.closest("#pmNav")))a.classList.add("on");});
 })();
 
-/* result count (updates after every render) */
-(function(){
-  var box=document.getElementById("products"),out=document.getElementById("resultCount");
-  function upd(){var n=box.querySelectorAll(".product").length;out.textContent=n?("Showing "+n+" product"+(n>1?"s":"")):"";}
-  new MutationObserver(upd).observe(box,{childList:true});
-})();
 </script>
 </body>
 </html>

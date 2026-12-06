@@ -91,7 +91,7 @@ function syncWishlistHearts(){
   var w=getWishlist();
   document.querySelectorAll('button[onclick*="toggleWishlist"]').forEach(function(b){
     var m=(b.getAttribute("onclick")||"").match(/toggleWishlist\('([^']+)'/);
-    if(m){b.textContent=w.indexOf(m[1])>-1?"♥":"♡";}
+    if(m){var t=w.indexOf(m[1])>-1?"\u2665":"\u2661";if(b.textContent!==t){b.textContent=t;}}
   });
 }
 document.addEventListener("DOMContentLoaded",function(){
